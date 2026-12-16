@@ -64,3 +64,23 @@
         image: 'images/ten-anh-chia-se.jpg', // Hoặc 'video/ten-video.mp4'
         fallbackImg: 'https://placehold.co/700x450/D97706/FFFFFF?text=Goc+Chia+Se+ABC'
       },
+web_trungtamABC/
+├── index.html                  # Giao diện Trang chủ công khai (chỉ chứa HTML/CSS)
+├── admin.html                  # Giao diện Trang quản trị CMS (chỉ chứa HTML/CSS)
+├── images/                     # Kho ảnh tĩnh của website (logo, ảnh bìa, ảnh giáo viên...)
+├── video/                      # Kho video tĩnh mẫu của website
+│
+├── js/                         # Toàn bộ mã nguồn xử lý logic
+│   ├── config/
+│   │   └── env.js              # Cấu hình kết nối Supabase & Cloudinary
+│   ├── api/                    # Tầng giao tiếp dữ liệu (chỉ gọi API, không chạm vào HTML)
+│   │   ├── auth.api.js         # API đăng nhập, xác thực OTP (AAL2) & đăng xuất
+│   │   ├── media.api.js        # API nén ảnh WebP (Supabase) & upload video (Cloudinary)
+│   │   ├── news.api.js         # API Thêm / Sửa / Xóa / Lấy bài viết & thống kê hệ thống
+│   │   └── teachers.api.js     # API Thêm / Sửa / Xóa / Lấy hồ sơ giáo viên
+│   └── pages/                  # Tầng điều khiển giao diện từng trang cụ thể
+│       ├── home.page.js        # Logic điều khiển trang index.html
+│       └── admin.page.js       # Logic điều khiển trang admin.html
+│
+└── backend/
+    └── schema.sql              # Nơi lưu trữ mã SQL tạo bảng & phân quyền của Supabase
