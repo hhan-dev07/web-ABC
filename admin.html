@@ -11,7 +11,7 @@
 </head>
 <body class="bg-amber-50/40 min-h-screen text-slate-800 font-sans">
 
-  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <!-- MÀN HÌNH ĐĂNG NHẬP & XÁC THỰC OTP -->
   <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-lg border border-amber-100 p-8">
       <div class="text-center mb-6">
@@ -19,9 +19,10 @@
           <i class="fa-solid fa-shield-halved"></i>
         </div>
         <h1 class="text-2xl font-bold text-slate-800">Quản Trị Trung Tâm ABC</h1>
-        <p class="text-sm text-slate-500 mt-1">Đăng nhập bằng tài khoản Admin được cấp</p>
+        <p id="login-subtitle" class="text-sm text-slate-500 mt-1">Đăng nhập bằng tài khoản Admin được cấp</p>
       </div>
 
+      <!-- BƯỚC 1: NHẬP EMAIL & MẬT KHẨU -->
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Email quản trị</label>
@@ -36,9 +37,55 @@
         <p id="login-error" class="text-sm text-red-600 hidden"></p>
         <button type="submit" id="login-btn"
           class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-xl transition shadow cursor-pointer">
-          Đăng nhập hệ thống
+          Tiếp tục xác thực OTP
         </button>
       </form>
+
+      <!-- BƯỚC 2A: THIẾT LẬP MÃ QR LẦN ĐẦU (NẾU CHƯA CÀI GOOGLE AUTHENTICATOR) -->
+      <div id="mfa-enroll-box" class="hidden space-y-4">
+        <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
+          <p class="font-bold"><i class="fa-solid fa-qrcode mr-1"></i> Thiết lập bảo mật 2 lớp lần đầu</p>
+          <p>Mở ứng dụng <strong>Google Authenticator</strong> trên điện thoại, quét mã QR bên dưới rồi nhập 6 số hiển thị trên app để hoàn tất.</p>
+        </div>
+        <div class="flex justify-center bg-white p-3 rounded-xl border border-slate-200">
+          <img id="mfa-qr-img" src="" alt="QR Code OTP" class="w-44 h-44 object-contain" />
+        </div>
+        <div class="text-center">
+          <p class="text-[11px] text-slate-400">Hoặc nhập mã thủ công: <code id="mfa-secret-code" class="font-mono font-bold text-slate-700 select-all"></code></p>
+        </div>
+        <form id="mfa-enroll-form" class="space-y-3">
+          <input type="text" id="mfa-enroll-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required
+            placeholder="Nhập mã OTP 6 chữ số"
+            class="w-full text-center tracking-[0.4em] font-mono text-xl font-bold px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
+          <p id="mfa-enroll-error" class="text-sm text-red-600 hidden"></p>
+          <button type="submit" id="mfa-enroll-btn"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl transition shadow cursor-pointer">
+            Kích hoạt OTP & Vào quản trị
+          </button>
+        </form>
+      </div>
+
+      <!-- BƯỚC 2B: NHẬP MÃ OTP 6 SỐ KHI ĐĂNG NHẬP -->
+      <form id="mfa-verify-form" class="hidden space-y-4">
+        <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-800">
+          <i class="fa-solid fa-mobile-screen-button mr-1"></i> Mở ứng dụng <strong>Google Authenticator</strong> trên điện thoại và nhập mã 6 số của <strong>Trung Tâm ABC</strong>.
+        </div>
+        <div>
+          <input type="text" id="mfa-verify-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required
+            placeholder="000000"
+            class="w-full text-center tracking-[0.4em] font-mono text-2xl font-bold px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
+        </div>
+        <p id="mfa-verify-error" class="text-sm text-red-600 hidden"></p>
+        <button type="submit" id="mfa-verify-btn"
+          class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-xl transition shadow cursor-pointer">
+          Xác nhận mã OTP
+        </button>
+        <button type="button" onclick="handleLogout()"
+          class="w-full text-xs text-slate-500 hover:text-red-600 py-1 cursor-pointer">
+          Đăng nhập bằng tài khoản khác
+        </button>
+      </form>
+
       <div class="mt-6 text-center">
         <a href="index.html" class="text-sm text-amber-600 hover:underline">
           <i class="fa-solid fa-arrow-left mr-1"></i> Quay lại trang chủ
@@ -46,6 +93,7 @@
       </div>
     </div>
   </div>
+
 
   <!-- BẢNG ĐIỀU KHIỂN QUẢN TRỊ -->
   <div id="dashboard-section" class="hidden">
@@ -396,20 +444,82 @@
     }
 
     // 1. KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP KHI MỞ TRANG
-    async function checkAuth() {
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (session) {
-        document.getElementById('login-section').classList.add('hidden');
-        document.getElementById('dashboard-section').classList.remove('hidden');
-        document.getElementById('user-badge').textContent = `Đang đăng nhập: ${session.user.email}`;
-        await Promise.all([loadSystemStats(), loadPosts(), loadTeachersAdmin()]);
+        let currentMfaFactorId = null;
+
+    function showLoginSubView(viewName) {
+      document.getElementById('login-form').classList.add('hidden');
+      document.getElementById('mfa-enroll-box').classList.add('hidden');
+      document.getElementById('mfa-verify-form').classList.add('hidden');
+
+      if (viewName === 'enroll') {
+        document.getElementById('login-subtitle').textContent = 'Bước 2/2: Thiết lập mã xác thực OTP';
+        document.getElementById('mfa-enroll-box').classList.remove('hidden');
+      } else if (viewName === 'verify') {
+        document.getElementById('login-subtitle').textContent = 'Bước 2/2: Nhập mã OTP bảo mật';
+        document.getElementById('mfa-verify-form').classList.remove('hidden');
+        document.getElementById('mfa-verify-code').focus();
       } else {
-        document.getElementById('login-section').classList.remove('hidden');
-        document.getElementById('dashboard-section').classList.add('hidden');
+        document.getElementById('login-subtitle').textContent = 'Đăng nhập bằng tài khoản Admin được cấp';
+        document.getElementById('login-form').classList.remove('hidden');
       }
     }
 
-    // Xử lý đăng nhập
+    async function checkAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+
+      if (!session) {
+        document.getElementById('login-section').classList.remove('hidden');
+        document.getElementById('dashboard-section').classList.add('hidden');
+        showLoginSubView('password');
+        return;
+      }
+
+      const { data: aalData, error: aalError } = await supabaseClient.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aalError) {
+        console.error('Lỗi kiểm tra MFA:', aalError.message);
+        return;
+      }
+
+      if (aalData.currentLevel === 'aal2') {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('dashboard-section').classList.remove('hidden');
+        document.getElementById('user-badge').textContent = `Đang đăng nhập (Bảo mật OTP): ${session.user.email}`;
+        await Promise.all([loadSystemStats(), loadPosts(), loadTeachersAdmin()]);
+        return;
+      }
+
+      document.getElementById('login-section').classList.remove('hidden');
+      document.getElementById('dashboard-section').classList.add('hidden');
+
+      const { data: factorsData } = await supabaseClient.auth.mfa.listFactors();
+      const verifiedFactor = factorsData?.totp?.find(f => f.status === 'verified');
+
+      if (verifiedFactor) {
+        currentMfaFactorId = verifiedFactor.id;
+        showLoginSubView('verify');
+      } else {
+        const unverifiedFactors = factorsData?.all?.filter(f => f.status === 'unverified') || [];
+        for (const f of unverifiedFactors) {
+          await supabaseClient.auth.mfa.unenroll({ factorId: f.id });
+        }
+
+        const { data: enrollData, error: enrollErr } = await supabaseClient.auth.mfa.enroll({
+          factorType: 'totp',
+          friendlyName: 'Admin Trung Tam ABC'
+        });
+
+        if (enrollErr) {
+          alert('Không thể khởi tạo mã QR OTP: ' + enrollErr.message);
+          return;
+        }
+
+        currentMfaFactorId = enrollData.id;
+        document.getElementById('mfa-qr-img').src = enrollData.totp.qr_code;
+        document.getElementById('mfa-secret-code').textContent = enrollData.totp.secret;
+        showLoginSubView('enroll');
+      }
+    }
+
     document.getElementById('login-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const email = document.getElementById('admin-email').value.trim();
@@ -419,11 +529,11 @@
 
       errEl.classList.add('hidden');
       btn.disabled = true;
-      btn.textContent = 'Đang xác thực...';
+      btn.textContent = 'Đang kiểm tra mật khẩu...';
 
       const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
       btn.disabled = false;
-      btn.textContent = 'Đăng nhập hệ thống';
+      btn.textContent = 'Tiếp tục xác thực OTP';
 
       if (error) {
         errEl.textContent = 'Sai email hoặc mật khẩu quản trị. Vui lòng thử lại.';
@@ -433,10 +543,65 @@
       }
     });
 
+    document.getElementById('mfa-enroll-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('mfa-enroll-code').value.trim();
+      const errEl = document.getElementById('mfa-enroll-error');
+      const btn = document.getElementById('mfa-enroll-btn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Đang kích hoạt...';
+
+      const { error } = await supabaseClient.auth.mfa.challengeAndVerify({
+        factorId: currentMfaFactorId,
+        code
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Kích hoạt OTP & Vào quản trị';
+
+      if (error) {
+        errEl.textContent = 'Mã OTP chưa đúng hoặc đã hết hạn. Vui lòng nhập 6 số mới nhất trên điện thoại.';
+        errEl.classList.remove('hidden');
+      } else {
+        document.getElementById('mfa-enroll-code').value = '';
+        checkAuth();
+      }
+    });
+
+    document.getElementById('mfa-verify-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const code = document.getElementById('mfa-verify-code').value.trim();
+      const errEl = document.getElementById('mfa-verify-error');
+      const btn = document.getElementById('mfa-verify-btn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Đang xác thực OTP...';
+
+      const { error } = await supabaseClient.auth.mfa.challengeAndVerify({
+        factorId: currentMfaFactorId,
+        code
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Xác nhận mã OTP';
+
+      if (error) {
+        errEl.textContent = 'Mã OTP không chính xác. Vui lòng kiểm tra lại 6 chữ số trên điện thoại.';
+        errEl.classList.remove('hidden');
+      } else {
+        document.getElementById('mfa-verify-code').value = '';
+        checkAuth();
+      }
+    });
+
     async function handleLogout() {
       await supabaseClient.auth.signOut();
       checkAuth();
     }
+
 
     // 2. TẢI THỐNG KÊ DUNG LƯỢNG & TỔNG QUAN
     async function loadSystemStats() {
