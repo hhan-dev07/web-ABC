@@ -393,9 +393,9 @@ function buildNewsMediaHTML(mediaUrl, fallbackImg, title, isModal = false) {
         return `<iframe src="https://drive.google.com/file/d/${driveMatch[1]}/preview" title="${safeTitle}" class="w-full h-full border-0" allow="autoplay" loading="lazy"></iframe>`;
     }
 
-    // 3. Hỗ trợ video MP4/WebM
-    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
-        return `<video src="${url}" poster="${fallbackImg}" controls ${isModal ? 'autoplay' : ''} playsinline preload="metadata" class="w-full h-full object-cover"></video>`;
+    // 3. Hỗ trợ video từ Cloudinary hoặc file MP4/WebM/MOV
+    if (/\/video\/upload\//i.test(url) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
+        return `<video src="${url}" controls ${isModal ? 'autoplay' : ''} playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>`;
     }
 
     // 4. Mặc định hiển thị hình ảnh (WebP từ Supabase hoặc ảnh nội bộ)
@@ -403,6 +403,7 @@ function buildNewsMediaHTML(mediaUrl, fallbackImg, title, isModal = false) {
     const hoverClass = isModal ? '' : 'group-hover:scale-105 transition-transform duration-500';
     return `<img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallbackImg}';" alt="${safeTitle}" class="w-full h-full object-cover ${hoverClass}" />`;
 }
+
 
 async function fetchNewsFromSupabase() {
     if (typeof supabaseClient === 'undefined') return;

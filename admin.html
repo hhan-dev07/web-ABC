@@ -41,7 +41,7 @@
         </button>
       </form>
 
-      <!-- BƯỚC 2A: THIẾT LẬP MÃ QR LẦN ĐẦU (NẾU CHƯA CÀI GOOGLE AUTHENTICATOR) -->
+      <!-- BƯỚC 2A: THIẾT LẬP MÃ QR LẦN ĐẦU -->
       <div id="mfa-enroll-box" class="hidden space-y-4">
         <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1">
           <p class="font-bold"><i class="fa-solid fa-qrcode mr-1"></i> Thiết lập bảo mật 2 lớp lần đầu</p>
@@ -94,7 +94,6 @@
     </div>
   </div>
 
-
   <!-- BẢNG ĐIỀU KHIỂN QUẢN TRỊ -->
   <div id="dashboard-section" class="hidden">
     <!-- Thanh tiêu đề trên -->
@@ -124,7 +123,6 @@
     <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
       <!-- KHU VỰC THỐNG KÊ HỆ THỐNG & DUNG LƯỢNG -->
       <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <!-- Dung lượng Storage -->
         <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex justify-between items-center mb-2">
             <span class="text-sm font-medium text-slate-500">Kho lưu trữ ảnh (1 GB Free)</span>
@@ -134,10 +132,9 @@
           <div class="w-full bg-slate-100 h-2.5 rounded-full mt-3 overflow-hidden">
             <div id="storage-bar" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
           </div>
-          <p id="storage-note" class="text-xs text-slate-500 mt-2">Ảnh bài viết & chân dung nén WebP siêu nhẹ</p>
+          <p id="storage-note" class="text-xs text-slate-500 mt-2">Ảnh nén WebP (Supabase) • Video lưu Cloudinary</p>
         </div>
 
-        <!-- Dung lượng Database -->
         <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex justify-between items-center mb-2">
             <span class="text-sm font-medium text-slate-500">Cơ sở dữ liệu (500 MB Free)</span>
@@ -150,7 +147,6 @@
           <p class="text-xs text-slate-500 mt-2">Lưu trữ bài viết & hồ sơ đội ngũ giáo viên</p>
         </div>
 
-        <!-- Thống kê bài viết & giáo viên -->
         <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex justify-between items-center mb-2">
             <span class="text-sm font-medium text-slate-500">Tổng quan nội dung đã đăng</span>
@@ -181,7 +177,6 @@
 
       <!-- ==================== TAB 1: QUẢN LÝ TIN TỨC & SỰ KIỆN ==================== -->
       <div id="panel-news" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Cột trái: Form thêm/sửa bài viết (5 cột) -->
         <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
           <div class="flex items-center justify-between mb-4">
             <h2 id="post-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -232,21 +227,28 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
             </div>
 
-            <!-- Chọn ảnh upload hoặc dán link video -->
+            <!-- Chọn ảnh / video upload hoặc dán link ngoài -->
             <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-3">
               <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">
-                  <i class="fa-solid fa-image text-amber-600 mr-1"></i> Tải ảnh bìa (Tự động nén nhẹ)
+                  <i class="fa-solid fa-photo-film text-amber-600 mr-1"></i> Tải Ảnh bìa hoặc Video hoạt động (Tối đa 100MB)
                 </label>
-                <input type="file" id="post-image" accept="image/*"
+                <input type="file" id="post-image" accept="image/*,video/mp4,video/webm,video/quicktime"
                   class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+                <p class="text-[11px] text-slate-500 mt-1">• Chọn <strong>Ảnh</strong>: tự động nén WebP siêu nhẹ lưu vào Supabase.<br>• Chọn <strong>Video</strong>: tự động tải thẳng lên Cloudinary không tốn dung lượng Supabase.</p>
                 <p id="post-edit-image-hint" class="text-xs text-amber-700 mt-1 hidden"></p>
-                <p id="compress-status" class="text-xs text-emerald-700 mt-1 hidden"></p>
+                <p id="compress-status" class="text-xs text-emerald-700 font-medium mt-1 hidden"></p>
+                <div id="video-upload-progress-wrap" class="hidden mt-2">
+                  <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                    <div id="video-upload-progress-bar" class="bg-amber-500 h-full transition-all duration-200" style="width: 0%"></div>
+                  </div>
+                  <p id="video-upload-progress-text" class="text-[11px] text-amber-800 mt-1">Đang tải video lên Cloudinary: 0%</p>
+                </div>
               </div>
 
               <div class="border-t border-amber-200/70 pt-2.5">
                 <label class="block text-xs font-medium text-slate-600 mb-1">
-                  Hoặc dán link Video YouTube / Google Drive (nếu không tải ảnh lên):
+                  Hoặc dán link Video YouTube / Google Drive (nếu không tải tệp lên):
                 </label>
                 <input type="url" id="post-external-url" placeholder="https://www.youtube.com/watch?v=..."
                   class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white" />
@@ -260,7 +262,6 @@
           </form>
         </section>
 
-        <!-- Cột phải: Danh sách bài viết đã đăng (7 cột) -->
         <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -283,7 +284,6 @@
 
       <!-- ==================== TAB 2: QUẢN LÝ ĐỘI NGŨ GIÁO VIÊN ==================== -->
       <div id="panel-teachers" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Cột trái: Form thêm/sửa giáo viên (5 cột) -->
         <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
           <div class="flex items-center justify-between mb-4">
             <h2 id="teacher-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
@@ -354,7 +354,6 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
             </div>
 
-            <!-- Upload ảnh chân dung giáo viên -->
             <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-2">
               <label class="block text-sm font-medium text-slate-700">
                 <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Ảnh chân dung Thầy / Cô (Tự động nén WebP)
@@ -372,7 +371,6 @@
           </form>
         </section>
 
-        <!-- Cột phải: Danh sách giáo viên trên Supabase (7 cột) -->
         <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
@@ -413,8 +411,8 @@
 
     let cachedPosts = [];
     let cachedTeachers = [];
+    let currentMfaFactorId = null;
 
-    // CHUYỂN TAB QUẢN LÝ
     function switchAdminTab(tabName) {
       const btnNews = document.getElementById('admin-tab-news');
       const btnTeachers = document.getElementById('admin-tab-teachers');
@@ -443,9 +441,6 @@
       }
     }
 
-    // 1. KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP KHI MỞ TRANG
-        let currentMfaFactorId = null;
-
     function showLoginSubView(viewName) {
       document.getElementById('login-form').classList.add('hidden');
       document.getElementById('mfa-enroll-box').classList.add('hidden');
@@ -464,6 +459,7 @@
       }
     }
 
+    // 1. KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP & CẤP ĐỘ XÁC THỰC OTP (AAL2)
     async function checkAuth() {
       const { data: { session } } = await supabaseClient.auth.getSession();
 
@@ -602,7 +598,6 @@
       checkAuth();
     }
 
-
     // 2. TẢI THỐNG KÊ DUNG LƯỢNG & TỔNG QUAN
     async function loadSystemStats() {
       const [{ data, error }, { count: teacherCount }] = await Promise.all([
@@ -642,7 +637,7 @@
       `;
     }
 
-    // 3. HÀM NÉN ẢNH TỰ ĐỘNG SANG WEBP
+    // 3. HÀM NÉN ẢNH TỰ ĐỘNG SANG WEBP & HÀM UPLOAD VIDEO CLOUDINARY
     function compressImageToWebP(file, maxWidth = 1200, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -674,9 +669,52 @@
               quality
             );
           };
-          img.onerror = reject;
+          img.onerror = () => reject(new Error('Tệp ảnh không hợp lệ hoặc bị hỏng.'));
         };
-        reader.onerror = reject;
+        reader.onerror = () => reject(new Error('Không thể đọc tệp từ máy tính.'));
+      });
+    }
+
+    function uploadVideoToCloudinary(file, onProgress) {
+      return new Promise((resolve, reject) => {
+        if (typeof CLOUDINARY_CONFIG === 'undefined' || !CLOUDINARY_CONFIG.cloudName) {
+          return reject(new Error('Chưa cấu hình CLOUDINARY_CONFIG trong tệp supabase-config.js'));
+        }
+        if (file.size > 100 * 1024 * 1024) {
+          return reject(new Error('Dung lượng video vượt quá 100MB. Vui lòng nén nhẹ video trước khi tải lên.'));
+        }
+
+        const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CONFIG.cloudName}/video/upload`;
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', url, true);
+
+        xhr.upload.onprogress = (event) => {
+          if (event.lengthComputable && typeof onProgress === 'function') {
+            const percent = Math.round((event.loaded / event.total) * 100);
+            onProgress(percent);
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            const res = JSON.parse(xhr.responseText);
+            const optimizedUrl = res.secure_url.replace('/upload/', '/upload/f_auto,q_auto/');
+            resolve(optimizedUrl);
+          } else {
+            let errMsg = 'Lỗi tải video lên Cloudinary';
+            try {
+              errMsg = JSON.parse(xhr.responseText).error?.message || errMsg;
+            } catch (_) {}
+            reject(new Error(errMsg));
+          }
+        };
+
+        xhr.onerror = () => reject(new Error('Mất kết nối mạng khi đang tải video lên Cloudinary.'));
+        xhr.send(formData);
       });
     }
 
@@ -699,7 +737,7 @@
       const hint = document.getElementById('post-edit-image-hint');
       hint.textContent = post.media_url
         ? 'Đang giữ ảnh/video hiện tại. Chỉ chọn tệp mới nếu muốn thay đổi.'
-        : 'Bài viết chưa có ảnh bìa. Bạn có thể tải ảnh mới lên.';
+        : 'Bài viết chưa có ảnh/video. Bạn có thể tải tệp mới lên.';
       hint.classList.remove('hidden');
 
       document.getElementById('post-form-heading').innerHTML = '<i class="fa-solid fa-pen text-amber-500"></i> Chỉnh Sửa Bài Viết';
@@ -716,6 +754,7 @@
       document.getElementById('post-author').value = 'Ban Học Thuật ABC';
       document.getElementById('post-edit-image-hint').classList.add('hidden');
       document.getElementById('compress-status').classList.add('hidden');
+      document.getElementById('video-upload-progress-wrap').classList.add('hidden');
       document.getElementById('post-form-heading').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i> Đăng Bài Viết Mới';
       document.getElementById('submit-post-btn').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Xuất bản bài viết';
       document.getElementById('cancel-edit-post-btn').classList.add('hidden');
@@ -725,6 +764,9 @@
       e.preventDefault();
       const btn = document.getElementById('submit-post-btn');
       const statusEl = document.getElementById('compress-status');
+      const progressWrap = document.getElementById('video-upload-progress-wrap');
+      const progressBar = document.getElementById('video-upload-progress-bar');
+      const progressText = document.getElementById('video-upload-progress-text');
 
       const editId = document.getElementById('edit-post-id').value;
       const oldUrl = document.getElementById('edit-post-old-url').value || null;
@@ -735,43 +777,65 @@
       const summary = document.getElementById('post-summary').value.trim();
       const content = document.getElementById('post-content').value.trim();
       const author = document.getElementById('post-author').value.trim();
-      const imageFile = document.getElementById('post-image').files[0];
+      const selectedFile = document.getElementById('post-image').files[0];
       const externalUrl = document.getElementById('post-external-url').value.trim();
 
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý & lưu...';
+      progressWrap.classList.add('hidden');
 
       try {
         let mediaUrl = externalUrl || oldUrl;
         let filePath = externalUrl ? null : oldPath;
 
-        if (imageFile) {
-          const originalKB = (imageFile.size / 1024).toFixed(0);
-          const compressedBlob = await compressImageToWebP(imageFile);
-          const compressedKB = (compressedBlob.size / 1024).toFixed(0);
+        if (selectedFile) {
+          const isVideo = selectedFile.type.startsWith('video/') || /\.(mp4|mov|webm|avi)$/i.test(selectedFile.name);
 
-          statusEl.textContent = `Đã nén ảnh: ${originalKB} KB → ${compressedKB} KB (WebP)`;
-          statusEl.classList.remove('hidden');
+          if (isVideo) {
+            const sizeMB = (selectedFile.size / (1024 * 1024)).toFixed(1);
+            progressWrap.classList.remove('hidden');
+            progressBar.style.width = '0%';
+            progressText.textContent = `Đang tải video (${sizeMB} MB) lên Cloudinary: 0%`;
 
-          const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.webp`;
-          filePath = `${category}/${fileName}`;
+            mediaUrl = await uploadVideoToCloudinary(selectedFile, (percent) => {
+              progressBar.style.width = `${percent}%`;
+              progressText.textContent = `Đang tải video (${sizeMB} MB) lên Cloudinary: ${percent}%`;
+            });
 
-          const { error: uploadError } = await supabaseClient.storage
-            .from('news-media')
-            .upload(filePath, compressedBlob, { contentType: 'image/webp' });
+            if (oldPath) {
+              await supabaseClient.storage.from('news-media').remove([oldPath]);
+            }
+            filePath = null;
 
-          if (uploadError) throw uploadError;
+            statusEl.textContent = `Đã tải video lên Cloudinary thành công (${sizeMB} MB)!`;
+            statusEl.classList.remove('hidden');
+          } else {
+            const originalKB = (selectedFile.size / 1024).toFixed(0);
+            const compressedBlob = await compressImageToWebP(selectedFile);
+            const compressedKB = (compressedBlob.size / 1024).toFixed(0);
 
-          // Xóa ảnh cũ trên Storage nếu đang sửa bài và có upload ảnh mới
-          if (oldPath) {
-            await supabaseClient.storage.from('news-media').remove([oldPath]);
+            statusEl.textContent = `Đã nén ảnh: ${originalKB} KB → ${compressedKB} KB (WebP)`;
+            statusEl.classList.remove('hidden');
+
+            const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.webp`;
+            filePath = `${category}/${fileName}`;
+
+            const { error: uploadError } = await supabaseClient.storage
+              .from('news-media')
+              .upload(filePath, compressedBlob, { contentType: 'image/webp' });
+
+            if (uploadError) throw uploadError;
+
+            if (oldPath) {
+              await supabaseClient.storage.from('news-media').remove([oldPath]);
+            }
+
+            const { data: publicUrlData } = supabaseClient.storage
+              .from('news-media')
+              .getPublicUrl(filePath);
+
+            mediaUrl = publicUrlData.publicUrl;
           }
-
-          const { data: publicUrlData } = supabaseClient.storage
-            .from('news-media')
-            .getPublicUrl(filePath);
-
-          mediaUrl = publicUrlData.publicUrl;
         } else if (externalUrl && oldPath) {
           await supabaseClient.storage.from('news-media').remove([oldPath]);
         }
@@ -795,7 +859,7 @@
         loadSystemStats();
         loadPosts();
       } catch (err) {
-        alert('Có lỗi xảy ra: ' + err.message);
+        alert('Có lỗi xảy ra: ' + (err?.message || err));
       } finally {
         btn.disabled = false;
         btn.innerHTML = editId
@@ -835,13 +899,18 @@
         const cat = CATEGORY_LABELS[post.category] || { text: post.category, badge: 'bg-slate-100 text-slate-700' };
         const dateStr = new Date(post.created_at).toLocaleDateString('vi-VN');
         const safePath = post.file_path ? `'${post.file_path}'` : 'null';
+        const isVideoUrl = post.media_url && (/\/video\/upload\//i.test(post.media_url) || /\.(mp4|webm|mov)(\?|$)/i.test(post.media_url));
+
+        let thumbHtml = `<div class="w-20 h-20 rounded-lg bg-amber-50 text-amber-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-newspaper text-2xl"></i></div>`;
+        if (isVideoUrl) {
+          thumbHtml = `<div class="w-20 h-20 rounded-lg bg-slate-900 text-amber-400 flex flex-col items-center justify-center flex-shrink-0 text-xs font-bold gap-1"><i class="fa-solid fa-circle-play text-2xl"></i><span>VIDEO</span></div>`;
+        } else if (post.media_url) {
+          thumbHtml = `<img src="${post.media_url}" alt="" class="w-20 h-20 object-cover rounded-lg flex-shrink-0 bg-slate-100" onerror="this.style.display='none'" />`;
+        }
 
         return `
           <div class="p-4 rounded-xl border border-slate-200 hover:border-amber-300 transition flex gap-3.5 items-start">
-            ${post.media_url
-              ? `<img src="${post.media_url}" alt="" class="w-20 h-20 object-cover rounded-lg flex-shrink-0 bg-slate-100" onerror="this.style.display='none'" />`
-              : `<div class="w-20 h-20 rounded-lg bg-amber-50 text-amber-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-newspaper text-2xl"></i></div>`
-            }
+            ${thumbHtml}
             <div class="flex-1 min-w-0">
               <div class="flex items-center gap-2 flex-wrap mb-1">
                 <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${cat.text}</span>
@@ -866,7 +935,7 @@
     }
 
     async function deletePost(id, filePath) {
-      if (!confirm('Bạn có chắc chắn muốn xóa bài viết này? (Ảnh đính kèm cũng sẽ được xóa để tiết kiệm dung lượng)')) return;
+      if (!confirm('Bạn có chắc chắn muốn xóa bài viết này?')) return;
 
       if (filePath) {
         await supabaseClient.storage.from('news-media').remove([filePath]);
@@ -1000,7 +1069,7 @@
         loadSystemStats();
         loadTeachersAdmin();
       } catch (err) {
-        alert('Có lỗi xảy ra: ' + err.message);
+        alert('Có lỗi xảy ra: ' + (err?.message || err));
       } finally {
         btn.disabled = false;
         btn.innerHTML = editId
@@ -1089,7 +1158,7 @@
       }
     }
 
-    // 7. XUẤT FILE SAO LƯU JSON DỰ PHÒNG (CẢ TIN TỨC & GIÁO VIÊN)
+    // 7. XUẤT FILE SAO LƯU JSON DỰ PHÒNG
     async function exportBackupJSON() {
       const [newsRes, teachersRes] = await Promise.all([
         supabaseClient.from('news_posts').select('*').order('created_at', { ascending: false }),
@@ -1115,7 +1184,6 @@
       URL.revokeObjectURL(url);
     }
 
-    // Khởi chạy kiểm tra đăng nhập
     checkAuth();
   </script>
 </body>
