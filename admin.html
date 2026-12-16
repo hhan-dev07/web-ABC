@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Trị Nội Dung - TRUNG TÂM ABC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+</head>
+<body class="bg-amber-50/40 min-h-screen text-slate-800 font-sans">
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+  <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-lg border border-amber-100 p-8">
+      <div class="text-center mb-6">
+        <div class="w-14 h-14 bg-amber-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h1 class="text-2xl font-bold text-slate-800">Quản Trị Trung Tâm ABC</h1>
+        <p class="text-sm text-slate-500 mt-1">Đăng nhập bằng tài khoản Admin được cấp</p>
+      </div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Email quản trị</label>
+          <input type="email" id="admin-email" required placeholder="admin@trungtamabc.edu.vn"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
+          <input type="password" id="admin-password" required placeholder="••••••••"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
+        </div>
+        <p id="login-error" class="text-sm text-red-600 hidden"></p>
+        <button type="submit" id="login-btn"
+          class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-xl transition shadow cursor-pointer">
+          Đăng nhập hệ thống
+        </button>
+      </form>
+      <div class="mt-6 text-center">
+        <a href="index.html" class="text-sm text-amber-600 hover:underline">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Quay lại trang chủ
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- BẢNG ĐIỀU KHIỂN QUẢN TRỊ -->
+  <div id="dashboard-section" class="hidden">
+    <!-- Thanh tiêu đề trên -->
+    <header class="bg-white border-b border-amber-100 sticky top-0 z-20">
+      <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center font-bold text-lg">ABC</span>
+          <div>
+            <h1 class="font-bold text-slate-800 leading-tight">Hệ Thống Quản Trị Nội Dung Trung Tâm ABC</h1>
+            <p id="user-badge" class="text-xs text-slate-500"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportBackupJSON()" class="px-3.5 py-2 text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition cursor-pointer">
+            <i class="fa-solid fa-download mr-1"></i> Sao lưu JSON
+          </button>
+          <a href="index.html" target="_blank" class="px-3.5 py-2 text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 rounded-xl font-medium transition">
+            <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Xem Web
+          </a>
+          <button onclick="handleLogout()" class="px-3.5 py-2 text-sm bg-red-50 hover:bg-red-100 text-red-600 rounded-xl font-medium transition cursor-pointer">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i> Đăng xuất
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+      <!-- KHU VỰC THỐNG KÊ HỆ THỐNG & DUNG LƯỢNG -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Dung lượng Storage -->
+        <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-medium text-slate-500">Kho lưu trữ ảnh (1 GB Free)</span>
+            <i class="fa-solid fa-hard-drive text-amber-500"></i>
+          </div>
+          <div class="text-2xl font-bold text-slate-800" id="storage-text">Đang tải...</div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full mt-3 overflow-hidden">
+            <div id="storage-bar" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p id="storage-note" class="text-xs text-slate-500 mt-2">Ảnh bài viết & chân dung nén WebP siêu nhẹ</p>
+        </div>
+
+        <!-- Dung lượng Database -->
+        <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-medium text-slate-500">Cơ sở dữ liệu (500 MB Free)</span>
+            <i class="fa-solid fa-database text-amber-500"></i>
+          </div>
+          <div class="text-2xl font-bold text-slate-800" id="db-text">Đang tải...</div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full mt-3 overflow-hidden">
+            <div id="db-bar" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Lưu trữ bài viết & hồ sơ đội ngũ giáo viên</p>
+        </div>
+
+        <!-- Thống kê bài viết & giáo viên -->
+        <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-medium text-slate-500">Tổng quan nội dung đã đăng</span>
+            <i class="fa-solid fa-layer-group text-amber-500"></i>
+          </div>
+          <div class="text-2xl font-bold text-slate-800" id="total-posts-text">0 bài • 0 giáo viên</div>
+          <div class="flex gap-2 mt-3 text-xs font-medium flex-wrap" id="category-breakdown">
+            <span class="px-2 py-1 bg-amber-50 text-amber-700 rounded-lg">Sự kiện: 0</span>
+            <span class="px-2 py-1 bg-orange-50 text-orange-700 rounded-lg">Khai giảng: 0</span>
+            <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded-lg">Chia sẻ: 0</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- THANH CHUYỂN TAB QUẢN LÝ -->
+      <div class="bg-white p-2 rounded-2xl border border-amber-100 shadow-sm flex flex-wrap gap-2">
+        <button type="button" id="admin-tab-news" onclick="switchAdminTab('news')"
+          class="flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-newspaper"></i>
+          <span>Quản lý Tin tức & Sự kiện</span>
+        </button>
+        <button type="button" id="admin-tab-teachers" onclick="switchAdminTab('teachers')"
+          class="flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>Quản lý Đội ngũ Giáo viên</span>
+        </button>
+      </div>
+
+      <!-- ==================== TAB 1: QUẢN LÝ TIN TỨC & SỰ KIỆN ==================== -->
+      <div id="panel-news" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Cột trái: Form thêm/sửa bài viết (5 cột) -->
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="post-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-pen-to-square text-amber-500"></i> Đăng Bài Viết Mới
+            </h2>
+            <button type="button" id="cancel-edit-post-btn" onclick="resetPostForm()"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+              Hủy sửa
+            </button>
+          </div>
+
+          <form id="post-form" class="space-y-4">
+            <input type="hidden" id="edit-post-id" value="" />
+            <input type="hidden" id="edit-post-old-url" value="" />
+            <input type="hidden" id="edit-post-old-path" value="" />
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Chuyên mục hiển thị</label>
+              <select id="post-category" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white">
+                <option value="su-kien">Sự kiện & Hoạt động nổi bật</option>
+                <option value="khai-giang">Thông báo Khai giảng khóa mới</option>
+                <option value="chia-se">Góc chia sẻ & Kinh nghiệm học tập</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Tiêu đề bài viết</label>
+              <input type="text" id="post-title" required placeholder="VD: Khai giảng lớp Kỹ năng sống khóa Hè..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Tóm tắt ngắn (hiện trên thẻ tin)</label>
+              <textarea id="post-summary" rows="2" required placeholder="Mô tả ngắn gọn 1-2 câu thu hút phụ huynh..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nội dung chi tiết</label>
+              <textarea id="post-content" rows="5" required placeholder="Nhập đầy đủ nội dung bài viết, thời gian, địa điểm..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Người đăng / Tác giả</label>
+              <input type="text" id="post-author" value="Ban Học Thuật ABC" required
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
+            </div>
+
+            <!-- Chọn ảnh upload hoặc dán link video -->
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">
+                  <i class="fa-solid fa-image text-amber-600 mr-1"></i> Tải ảnh bìa (Tự động nén nhẹ)
+                </label>
+                <input type="file" id="post-image" accept="image/*"
+                  class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+                <p id="post-edit-image-hint" class="text-xs text-amber-700 mt-1 hidden"></p>
+                <p id="compress-status" class="text-xs text-emerald-700 mt-1 hidden"></p>
+              </div>
+
+              <div class="border-t border-amber-200/70 pt-2.5">
+                <label class="block text-xs font-medium text-slate-600 mb-1">
+                  Hoặc dán link Video YouTube / Google Drive (nếu không tải ảnh lên):
+                </label>
+                <input type="url" id="post-external-url" placeholder="https://www.youtube.com/watch?v=..."
+                  class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white" />
+              </div>
+            </div>
+
+            <button type="submit" id="submit-post-btn"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-paper-plane"></i> Xuất bản bài viết
+            </button>
+          </form>
+        </section>
+
+        <!-- Cột phải: Danh sách bài viết đã đăng (7 cột) -->
+        <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-amber-500"></i> Danh Sách Bài Viết Đã Đăng
+            </h2>
+            <select id="filter-category" onchange="loadPosts()"
+              class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white outline-none">
+              <option value="all">Tất cả chuyên mục</option>
+              <option value="su-kien">Sự kiện</option>
+              <option value="khai-giang">Khai giảng</option>
+              <option value="chia-se">Chia sẻ</option>
+            </select>
+          </div>
+
+          <div id="posts-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải danh sách bài viết...</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 2: QUẢN LÝ ĐỘI NGŨ GIÁO VIÊN ==================== -->
+      <div id="panel-teachers" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Cột trái: Form thêm/sửa giáo viên (5 cột) -->
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="teacher-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-user-plus text-amber-500"></i> Thêm Giáo Viên Mới
+            </h2>
+            <button type="button" id="cancel-edit-teacher-btn" onclick="resetTeacherForm()"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+              Hủy sửa
+            </button>
+          </div>
+
+          <form id="teacher-form" class="space-y-3.5">
+            <input type="hidden" id="edit-teacher-id" value="" />
+            <input type="hidden" id="edit-teacher-old-url" value="" />
+            <input type="hidden" id="edit-teacher-old-path" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Nhóm bộ môn lọc</label>
+                <select id="teacher-category" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white text-sm">
+                  <option value="chu-dep">Luyện chữ đẹp & Tiểu học</option>
+                  <option value="van-hoa">Văn hóa (Toán – Văn – Anh – Lý)</option>
+                  <option value="nang-khieu">Tin học IC3 & Năng khiếu</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
+                <input type="number" id="teacher-sort" value="1" min="1" max="100" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Họ và tên Thầy / Cô</label>
+              <input type="text" id="teacher-name" required placeholder="VD: Cô Nguyễn Thị Lan Anh"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Chức danh / Tổ bộ môn</label>
+                <input type="text" id="teacher-subject-label" required placeholder="VD: Tổ Khối Chữ Đẹp & Tiểu Học"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Nhãn nổi bật trên ảnh</label>
+                <input type="text" id="teacher-badge" required placeholder="VD: 8+ Năm Kinh Nghiệm"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Bằng cấp & Trường đào tạo</label>
+              <input type="text" id="teacher-degree" required placeholder="VD: Cử nhân Sư phạm Tiểu học – ĐH Sư phạm TP.HCM"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Mô tả ngắn (hiện trên thẻ ngoài trang chủ)</label>
+              <textarea id="teacher-summary" rows="2" required placeholder="Tóm tắt 2-3 câu về thế mạnh giảng dạy của Thầy/Cô..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Tiểu sử & Kinh nghiệm chi tiết (hiện khi bấm Xem chi tiết)</label>
+              <textarea id="teacher-bio" rows="5" required placeholder="Nhập chi tiết quá trình đào tạo, kinh nghiệm giảng dạy và phương pháp sư phạm..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <!-- Upload ảnh chân dung giáo viên -->
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-2">
+              <label class="block text-sm font-medium text-slate-700">
+                <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Ảnh chân dung Thầy / Cô (Tự động nén WebP)
+              </label>
+              <input type="file" id="teacher-image" accept="image/*"
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+              <p id="teacher-edit-image-hint" class="text-xs text-amber-700 hidden"></p>
+              <p id="teacher-compress-status" class="text-xs text-emerald-700 hidden"></p>
+            </div>
+
+            <button type="submit" id="submit-teacher-btn"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ giáo viên
+            </button>
+          </form>
+        </section>
+
+        <!-- Cột phải: Danh sách giáo viên trên Supabase (7 cột) -->
+        <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-users-rectangle text-amber-500"></i> Danh Sách Giáo Viên Đã Thêm
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">Hiển thị ưu tiên ở đầu thanh trượt Đội ngũ Giáo viên trên trang chủ</p>
+            </div>
+            <select id="filter-teacher-cat" onchange="loadTeachersAdmin()"
+              class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white outline-none">
+              <option value="all">Tất cả bộ môn</option>
+              <option value="chu-dep">Luyện chữ đẹp & Tiểu học</option>
+              <option value="van-hoa">Văn hóa</option>
+              <option value="nang-khieu">Tin học IC3 & Năng khiếu</option>
+            </select>
+          </div>
+
+          <div id="teachers-admin-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải danh sách giáo viên...</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const CATEGORY_LABELS = {
+      'su-kien': { text: 'Sự kiện', badge: 'bg-amber-100 text-amber-800' },
+      'khai-giang': { text: 'Khai giảng', badge: 'bg-orange-100 text-orange-800' },
+      'chia-se': { text: 'Chia sẻ', badge: 'bg-blue-100 text-blue-800' }
+    };
+
+    const TEACHER_CAT_LABELS = {
+      'chu-dep': { text: 'Luyện chữ đẹp & Tiểu học', badge: 'bg-amber-100 text-amber-800' },
+      'van-hoa': { text: 'Văn hóa (Toán – Văn – Anh – Lý)', badge: 'bg-blue-100 text-blue-800' },
+      'nang-khieu': { text: 'Tin học IC3 & Năng khiếu', badge: 'bg-emerald-100 text-emerald-800' }
+    };
+
+    let cachedPosts = [];
+    let cachedTeachers = [];
+
+    // CHUYỂN TAB QUẢN LÝ
+    function switchAdminTab(tabName) {
+      const btnNews = document.getElementById('admin-tab-news');
+      const btnTeachers = document.getElementById('admin-tab-teachers');
+      const panelNews = document.getElementById('panel-news');
+      const panelTeachers = document.getElementById('panel-teachers');
+
+      const activeClass = 'flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer';
+      const inactiveClass = 'flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer';
+
+      if (tabName === 'teachers') {
+        btnTeachers.className = activeClass;
+        btnNews.className = inactiveClass;
+        panelNews.classList.add('hidden');
+        panelNews.classList.remove('grid');
+        panelTeachers.classList.remove('hidden');
+        panelTeachers.classList.add('grid');
+        loadTeachersAdmin();
+      } else {
+        btnNews.className = activeClass;
+        btnTeachers.className = inactiveClass;
+        panelTeachers.classList.add('hidden');
+        panelTeachers.classList.remove('grid');
+        panelNews.classList.remove('hidden');
+        panelNews.classList.add('grid');
+        loadPosts();
+      }
+    }
+
+    // 1. KIỂM TRA TRẠNG THÁI ĐĂNG NHẬP KHI MỞ TRANG
+    async function checkAuth() {
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session) {
+        document.getElementById('login-section').classList.add('hidden');
+        document.getElementById('dashboard-section').classList.remove('hidden');
+        document.getElementById('user-badge').textContent = `Đang đăng nhập: ${session.user.email}`;
+        await Promise.all([loadSystemStats(), loadPosts(), loadTeachersAdmin()]);
+      } else {
+        document.getElementById('login-section').classList.remove('hidden');
+        document.getElementById('dashboard-section').classList.add('hidden');
+      }
+    }
+
+    // Xử lý đăng nhập
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const errEl = document.getElementById('login-error');
+      const btn = document.getElementById('login-btn');
+
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Đang xác thực...';
+
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      btn.disabled = false;
+      btn.textContent = 'Đăng nhập hệ thống';
+
+      if (error) {
+        errEl.textContent = 'Sai email hoặc mật khẩu quản trị. Vui lòng thử lại.';
+        errEl.classList.remove('hidden');
+      } else {
+        checkAuth();
+      }
+    });
+
+    async function handleLogout() {
+      await supabaseClient.auth.signOut();
+      checkAuth();
+    }
+
+    // 2. TẢI THỐNG KÊ DUNG LƯỢNG & TỔNG QUAN
+    async function loadSystemStats() {
+      const [{ data, error }, { count: teacherCount }] = await Promise.all([
+        supabaseClient.rpc('get_system_stats'),
+        supabaseClient.from('teachers').select('*', { count: 'exact', head: true })
+      ]);
+
+      if (error || !data) {
+        document.getElementById('storage-text').textContent = 'Chưa có dữ liệu';
+        return;
+      }
+
+      const storageMB = (data.storage_bytes / (1024 * 1024)).toFixed(2);
+      const storagePercent = Math.min((storageMB / 1024) * 100, 100).toFixed(1);
+      const storageBar = document.getElementById('storage-bar');
+      document.getElementById('storage-text').textContent = `${storageMB} MB / 1024 MB (${storagePercent}%)`;
+      storageBar.style.width = `${Math.max(storagePercent, 2)}%`;
+
+      if (storagePercent > 85) {
+        storageBar.className = 'bg-red-500 h-full transition-all duration-500';
+      } else if (storagePercent > 65) {
+        storageBar.className = 'bg-amber-500 h-full transition-all duration-500';
+      } else {
+        storageBar.className = 'bg-emerald-500 h-full transition-all duration-500';
+      }
+
+      const dbMB = (data.db_bytes / (1024 * 1024)).toFixed(2);
+      const dbPercent = Math.min((dbMB / 500) * 100, 100).toFixed(1);
+      document.getElementById('db-text').textContent = `${dbMB} MB / 500 MB`;
+      document.getElementById('db-bar').style.width = `${Math.max(dbPercent, 2)}%`;
+
+      document.getElementById('total-posts-text').textContent = `${data.total_posts} bài • ${teacherCount || 0} giáo viên`;
+      document.getElementById('category-breakdown').innerHTML = `
+        <span class="px-2 py-1 bg-amber-50 text-amber-700 rounded-lg">Sự kiện: ${data.su_kien_count}</span>
+        <span class="px-2 py-1 bg-orange-50 text-orange-700 rounded-lg">Khai giảng: ${data.khai_giang_count}</span>
+        <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded-lg">Chia sẻ: ${data.chia_se_count}</span>
+      `;
+    }
+
+    // 3. HÀM NÉN ẢNH TỰ ĐỘNG SANG WEBP
+    function compressImageToWebP(file, maxWidth = 1200, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = (event) => {
+          const img = new Image();
+          img.src = event.target.result;
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            canvas.toBlob(
+              (blob) => {
+                if (blob) resolve(blob);
+                else reject(new Error('Không thể nén ảnh'));
+              },
+              'image/webp',
+              quality
+            );
+          };
+          img.onerror = reject;
+        };
+        reader.onerror = reject;
+      });
+    }
+
+    // ==================== CRUD BÀI VIẾT TIN TỨC ====================
+    function startEditPost(id) {
+      const post = cachedPosts.find(p => p.id === id);
+      if (!post) return;
+
+      document.getElementById('edit-post-id').value = post.id;
+      document.getElementById('edit-post-old-url').value = post.media_url || '';
+      document.getElementById('edit-post-old-path').value = post.file_path || '';
+
+      document.getElementById('post-category').value = post.category;
+      document.getElementById('post-title').value = post.title;
+      document.getElementById('post-summary').value = post.summary;
+      document.getElementById('post-content').value = post.content;
+      document.getElementById('post-author').value = post.author || 'Ban Học Thuật ABC';
+      document.getElementById('post-external-url').value = post.file_path ? '' : (post.media_url || '');
+
+      const hint = document.getElementById('post-edit-image-hint');
+      hint.textContent = post.media_url
+        ? 'Đang giữ ảnh/video hiện tại. Chỉ chọn tệp mới nếu muốn thay đổi.'
+        : 'Bài viết chưa có ảnh bìa. Bạn có thể tải ảnh mới lên.';
+      hint.classList.remove('hidden');
+
+      document.getElementById('post-form-heading').innerHTML = '<i class="fa-solid fa-pen text-amber-500"></i> Chỉnh Sửa Bài Viết';
+      document.getElementById('submit-post-btn').innerHTML = '<i class="fa-solid fa-check"></i> Cập nhật bài viết';
+      document.getElementById('cancel-edit-post-btn').classList.remove('hidden');
+      document.getElementById('panel-news').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetPostForm() {
+      document.getElementById('post-form').reset();
+      document.getElementById('edit-post-id').value = '';
+      document.getElementById('edit-post-old-url').value = '';
+      document.getElementById('edit-post-old-path').value = '';
+      document.getElementById('post-author').value = 'Ban Học Thuật ABC';
+      document.getElementById('post-edit-image-hint').classList.add('hidden');
+      document.getElementById('compress-status').classList.add('hidden');
+      document.getElementById('post-form-heading').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i> Đăng Bài Viết Mới';
+      document.getElementById('submit-post-btn').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Xuất bản bài viết';
+      document.getElementById('cancel-edit-post-btn').classList.add('hidden');
+    }
+
+    document.getElementById('post-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-post-btn');
+      const statusEl = document.getElementById('compress-status');
+
+      const editId = document.getElementById('edit-post-id').value;
+      const oldUrl = document.getElementById('edit-post-old-url').value || null;
+      const oldPath = document.getElementById('edit-post-old-path').value || null;
+
+      const category = document.getElementById('post-category').value;
+      const title = document.getElementById('post-title').value.trim();
+      const summary = document.getElementById('post-summary').value.trim();
+      const content = document.getElementById('post-content').value.trim();
+      const author = document.getElementById('post-author').value.trim();
+      const imageFile = document.getElementById('post-image').files[0];
+      const externalUrl = document.getElementById('post-external-url').value.trim();
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý & lưu...';
+
+      try {
+        let mediaUrl = externalUrl || oldUrl;
+        let filePath = externalUrl ? null : oldPath;
+
+        if (imageFile) {
+          const originalKB = (imageFile.size / 1024).toFixed(0);
+          const compressedBlob = await compressImageToWebP(imageFile);
+          const compressedKB = (compressedBlob.size / 1024).toFixed(0);
+
+          statusEl.textContent = `Đã nén ảnh: ${originalKB} KB → ${compressedKB} KB (WebP)`;
+          statusEl.classList.remove('hidden');
+
+          const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.webp`;
+          filePath = `${category}/${fileName}`;
+
+          const { error: uploadError } = await supabaseClient.storage
+            .from('news-media')
+            .upload(filePath, compressedBlob, { contentType: 'image/webp' });
+
+          if (uploadError) throw uploadError;
+
+          // Xóa ảnh cũ trên Storage nếu đang sửa bài và có upload ảnh mới
+          if (oldPath) {
+            await supabaseClient.storage.from('news-media').remove([oldPath]);
+          }
+
+          const { data: publicUrlData } = supabaseClient.storage
+            .from('news-media')
+            .getPublicUrl(filePath);
+
+          mediaUrl = publicUrlData.publicUrl;
+        } else if (externalUrl && oldPath) {
+          await supabaseClient.storage.from('news-media').remove([oldPath]);
+        }
+
+        if (editId) {
+          const { error: updateError } = await supabaseClient
+            .from('news_posts')
+            .update({ category, title, summary, content, author, media_url: mediaUrl, file_path: filePath })
+            .eq('id', editId);
+          if (updateError) throw updateError;
+          alert('Cập nhật bài viết thành công!');
+        } else {
+          const { error: insertError } = await supabaseClient
+            .from('news_posts')
+            .insert([{ category, title, summary, content, author, media_url: mediaUrl, file_path: filePath }]);
+          if (insertError) throw insertError;
+          alert('Đăng bài viết thành công!');
+        }
+
+        resetPostForm();
+        loadSystemStats();
+        loadPosts();
+      } catch (err) {
+        alert('Có lỗi xảy ra: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = editId
+          ? '<i class="fa-solid fa-check"></i> Cập nhật bài viết'
+          : '<i class="fa-solid fa-paper-plane"></i> Xuất bản bài viết';
+      }
+    });
+
+    async function loadPosts() {
+      const listEl = document.getElementById('posts-list');
+      const filterCat = document.getElementById('filter-category').value;
+
+      let query = supabaseClient
+        .from('news_posts')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (filterCat !== 'all') {
+        query = query.eq('category', filterCat);
+      }
+
+      const { data, error } = await query;
+
+      if (error) {
+        listEl.innerHTML = `<p class="text-sm text-red-500">Lỗi tải dữ liệu: ${error.message}</p>`;
+        return;
+      }
+
+      cachedPosts = data || [];
+
+      if (cachedPosts.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Chưa có bài viết nào trong mục này.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = cachedPosts.map((post) => {
+        const cat = CATEGORY_LABELS[post.category] || { text: post.category, badge: 'bg-slate-100 text-slate-700' };
+        const dateStr = new Date(post.created_at).toLocaleDateString('vi-VN');
+        const safePath = post.file_path ? `'${post.file_path}'` : 'null';
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 hover:border-amber-300 transition flex gap-3.5 items-start">
+            ${post.media_url
+              ? `<img src="${post.media_url}" alt="" class="w-20 h-20 object-cover rounded-lg flex-shrink-0 bg-slate-100" onerror="this.style.display='none'" />`
+              : `<div class="w-20 h-20 rounded-lg bg-amber-50 text-amber-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-newspaper text-2xl"></i></div>`
+            }
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${cat.text}</span>
+                <span class="text-xs text-slate-400">${dateStr} • ${post.author}</span>
+              </div>
+              <h3 class="font-bold text-slate-800 text-sm line-clamp-1">${post.title}</h3>
+              <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${post.summary}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditPost(${post.id})" title="Sửa bài viết"
+                class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="deletePost(${post.id}, ${safePath})" title="Xóa bài viết"
+                class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deletePost(id, filePath) {
+      if (!confirm('Bạn có chắc chắn muốn xóa bài viết này? (Ảnh đính kèm cũng sẽ được xóa để tiết kiệm dung lượng)')) return;
+
+      if (filePath) {
+        await supabaseClient.storage.from('news-media').remove([filePath]);
+      }
+
+      const { error } = await supabaseClient.from('news_posts').delete().eq('id', id);
+      if (error) {
+        alert('Lỗi khi xóa bài: ' + error.message);
+      } else {
+        if (document.getElementById('edit-post-id').value == id) resetPostForm();
+        loadSystemStats();
+        loadPosts();
+      }
+    }
+
+    // ==================== CRUD ĐỘI NGŨ GIÁO VIÊN ====================
+    function startEditTeacher(id) {
+      const t = cachedTeachers.find(item => item.id === id);
+      if (!t) return;
+
+      document.getElementById('edit-teacher-id').value = t.id;
+      document.getElementById('edit-teacher-old-url').value = t.image_url || '';
+      document.getElementById('edit-teacher-old-path').value = t.file_path || '';
+
+      document.getElementById('teacher-category').value = t.category || 'chu-dep';
+      document.getElementById('teacher-sort').value = t.sort_order ?? 10;
+      document.getElementById('teacher-name').value = t.name;
+      document.getElementById('teacher-subject-label').value = t.subject_label;
+      document.getElementById('teacher-badge').value = t.badge;
+      document.getElementById('teacher-degree').value = t.degree;
+      document.getElementById('teacher-summary').value = t.summary;
+      document.getElementById('teacher-bio').value = t.bio;
+
+      const hint = document.getElementById('teacher-edit-image-hint');
+      hint.textContent = t.image_url
+        ? 'Đang giữ ảnh chân dung hiện tại. Chỉ chọn tệp mới nếu muốn đổi ảnh.'
+        : 'Chưa có ảnh chân dung. Bạn có thể chọn tệp ảnh để tải lên.';
+      hint.classList.remove('hidden');
+
+      document.getElementById('teacher-form-heading').innerHTML = '<i class="fa-solid fa-user-pen text-amber-500"></i> Sửa Hồ Sơ Giáo Viên';
+      document.getElementById('submit-teacher-btn').innerHTML = '<i class="fa-solid fa-check"></i> Cập nhật hồ sơ giáo viên';
+      document.getElementById('cancel-edit-teacher-btn').classList.remove('hidden');
+      document.getElementById('panel-teachers').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetTeacherForm() {
+      document.getElementById('teacher-form').reset();
+      document.getElementById('edit-teacher-id').value = '';
+      document.getElementById('edit-teacher-old-url').value = '';
+      document.getElementById('edit-teacher-old-path').value = '';
+      document.getElementById('teacher-sort').value = '1';
+      document.getElementById('teacher-edit-image-hint').classList.add('hidden');
+      document.getElementById('teacher-compress-status').classList.add('hidden');
+      document.getElementById('teacher-form-heading').innerHTML = '<i class="fa-solid fa-user-plus text-amber-500"></i> Thêm Giáo Viên Mới';
+      document.getElementById('submit-teacher-btn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ giáo viên';
+      document.getElementById('cancel-edit-teacher-btn').classList.add('hidden');
+    }
+
+    document.getElementById('teacher-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit-teacher-btn');
+      const statusEl = document.getElementById('teacher-compress-status');
+
+      const editId = document.getElementById('edit-teacher-id').value;
+      const oldUrl = document.getElementById('edit-teacher-old-url').value || null;
+      const oldPath = document.getElementById('edit-teacher-old-path').value || null;
+
+      const category = document.getElementById('teacher-category').value;
+      const sort_order = parseInt(document.getElementById('teacher-sort').value, 10) || 10;
+      const name = document.getElementById('teacher-name').value.trim();
+      const subject_label = document.getElementById('teacher-subject-label').value.trim();
+      const badge = document.getElementById('teacher-badge').value.trim();
+      const degree = document.getElementById('teacher-degree').value.trim();
+      const summary = document.getElementById('teacher-summary').value.trim();
+      const bio = document.getElementById('teacher-bio').value.trim();
+      const imageFile = document.getElementById('teacher-image').files[0];
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang lưu hồ sơ...';
+
+      try {
+        let image_url = oldUrl;
+        let file_path = oldPath;
+
+        if (imageFile) {
+          const originalKB = (imageFile.size / 1024).toFixed(0);
+          const compressedBlob = await compressImageToWebP(imageFile, 900, 0.85);
+          const compressedKB = (compressedBlob.size / 1024).toFixed(0);
+
+          statusEl.textContent = `Đã nén ảnh chân dung: ${originalKB} KB → ${compressedKB} KB (WebP)`;
+          statusEl.classList.remove('hidden');
+
+          const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 8)}.webp`;
+          file_path = `teachers/${fileName}`;
+
+          const { error: uploadError } = await supabaseClient.storage
+            .from('news-media')
+            .upload(file_path, compressedBlob, { contentType: 'image/webp' });
+
+          if (uploadError) throw uploadError;
+
+          if (oldPath) {
+            await supabaseClient.storage.from('news-media').remove([oldPath]);
+          }
+
+          const { data: publicUrlData } = supabaseClient.storage
+            .from('news-media')
+            .getPublicUrl(file_path);
+
+          image_url = publicUrlData.publicUrl;
+        }
+
+        const payload = { category, sort_order, name, subject_label, badge, degree, summary, bio, image_url, file_path };
+
+        if (editId) {
+          const { error: updateError } = await supabaseClient
+            .from('teachers')
+            .update(payload)
+            .eq('id', editId);
+          if (updateError) throw updateError;
+          alert('Cập nhật hồ sơ giáo viên thành công!');
+        } else {
+          const { error: insertError } = await supabaseClient
+            .from('teachers')
+            .insert([payload]);
+          if (insertError) throw insertError;
+          alert('Thêm giáo viên mới thành công!');
+        }
+
+        resetTeacherForm();
+        loadSystemStats();
+        loadTeachersAdmin();
+      } catch (err) {
+        alert('Có lỗi xảy ra: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = editId
+          ? '<i class="fa-solid fa-check"></i> Cập nhật hồ sơ giáo viên'
+          : '<i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ giáo viên';
+      }
+    });
+
+    async function loadTeachersAdmin() {
+      const listEl = document.getElementById('teachers-admin-list');
+      const filterCat = document.getElementById('filter-teacher-cat').value;
+
+      let query = supabaseClient
+        .from('teachers')
+        .select('*')
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (filterCat !== 'all') {
+        query = query.eq('category', filterCat);
+      }
+
+      const { data, error } = await query;
+
+      if (error) {
+        listEl.innerHTML = `<p class="text-sm text-red-500">Lỗi tải danh sách giáo viên: ${error.message}</p>`;
+        return;
+      }
+
+      cachedTeachers = data || [];
+
+      if (cachedTeachers.length === 0) {
+        listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Chưa có giáo viên nào được thêm trên hệ thống (trang chủ đang hiển thị danh sách giáo viên mặc định).</p>`;
+        return;
+      }
+
+      listEl.innerHTML = cachedTeachers.map((t) => {
+        const cat = TEACHER_CAT_LABELS[t.category] || { text: t.category, badge: 'bg-slate-100 text-slate-700' };
+        const safePath = t.file_path ? `'${t.file_path}'` : 'null';
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 hover:border-amber-300 transition flex gap-3.5 items-start">
+            ${t.image_url
+              ? `<img src="${t.image_url}" alt="${t.name}" class="w-16 h-20 object-cover object-top rounded-lg flex-shrink-0 bg-amber-50 border border-amber-100" onerror="this.style.display='none'" />`
+              : `<div class="w-16 h-20 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-user-tie text-2xl"></i></div>`
+            }
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${cat.text}</span>
+                <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">${t.badge}</span>
+                <span class="text-xs text-slate-400">Thứ tự: #${t.sort_order}</span>
+              </div>
+              <h3 class="font-bold text-slate-800 text-sm">${t.name}</h3>
+              <p class="text-xs font-medium text-amber-700 mt-0.5">${t.subject_label} • ${t.degree}</p>
+              <p class="text-xs text-slate-500 line-clamp-2 mt-1">${t.summary}</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="startEditTeacher(${t.id})" title="Sửa hồ sơ giáo viên"
+                class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button onclick="deleteTeacher(${t.id}, ${safePath})" title="Xóa giáo viên"
+                class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deleteTeacher(id, filePath) {
+      if (!confirm('Bạn có chắc chắn muốn xóa hồ sơ giáo viên này?')) return;
+
+      if (filePath) {
+        await supabaseClient.storage.from('news-media').remove([filePath]);
+      }
+
+      const { error } = await supabaseClient.from('teachers').delete().eq('id', id);
+      if (error) {
+        alert('Lỗi khi xóa giáo viên: ' + error.message);
+      } else {
+        if (document.getElementById('edit-teacher-id').value == id) resetTeacherForm();
+        loadSystemStats();
+        loadTeachersAdmin();
+      }
+    }
+
+    // 7. XUẤT FILE SAO LƯU JSON DỰ PHÒNG (CẢ TIN TỨC & GIÁO VIÊN)
+    async function exportBackupJSON() {
+      const [newsRes, teachersRes] = await Promise.all([
+        supabaseClient.from('news_posts').select('*').order('created_at', { ascending: false }),
+        supabaseClient.from('teachers').select('*').order('sort_order', { ascending: true })
+      ]);
+
+      if (newsRes.error || teachersRes.error) {
+        return alert('Không thể tải dữ liệu sao lưu.');
+      }
+
+      const backupPayload = {
+        exported_at: new Date().toISOString(),
+        news_posts: newsRes.data,
+        teachers: teachersRes.data
+      };
+
+      const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-trungtam-abc-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Khởi chạy kiểm tra đăng nhập
+    checkAuth();
+  </script>
+</body>
+</html>

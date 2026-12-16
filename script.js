@@ -301,7 +301,7 @@ function switchProgramTab(tabKey) {
 
 
 
-// Dữ liệu & hàm xử lý Tin tức & Sự kiện
+// Dữ liệu & hàm xử lý Tin tức & Sự kiện (Kết nối Supabase + Dự phòng bài mẫu)
 const newsCategoryMeta = {
     'su-kien': {
         label: 'Sự kiện & Cuộc thi',
@@ -317,7 +317,7 @@ const newsCategoryMeta = {
     }
 };
 
-let newsPosts = [
+const defaultStaticNewsPosts = [
     {
         id: 'news-1',
         category: 'su-kien',
@@ -353,7 +353,7 @@ let newsPosts = [
     },
     {
         id: 'news-4',
-        category: 'su-kien', // <-- Trỏ vào nút: Sự kiện & Cuộc thi
+        category: 'su-kien',
         date: '15/12/2026',
         author: 'Ban Học Thuật ABC',
         title: 'Trung tâm ABC vinh dự đón tiếp phóng viên nhà đài và báo chí đến thăm',
@@ -361,8 +361,83 @@ let newsPosts = [
         content: 'Trung tâm ABC vô cùng vinh dự khi có dịp được đón tiếp các phóng viên nhà đài và báo chí đến thăm, tìm hiểu về môi trường học tập, các hoạt động giáo dục cũng như những giá trị mà trung tâm đang xây dựng và lan tỏa.\n\nĐây không chỉ là niềm vui và sự tự hào của Trung tâm ABC mà còn là một dấu mốc đáng nhớ đối với toàn thể đội ngũ thầy cô giáo, các em học sinh. Sự quan tâm của các cơ quan truyền thông là nguồn động viên to lớn, tiếp thêm động lực để ABC không ngừng đổi mới, nâng cao chất lượng giảng dạy và mang đến những trải nghiệm học tập tích cực, ý nghĩa cho các em.\n\nTrung tâm ABC luôn tự hào về hành trình gieo mầm tri thức, nuôi dưỡng ước mơ và đồng hành cùng các em học sinh trên con đường trưởng thành.\n\nXin chân thành cảm ơn sự quan tâm, ghé thăm và những tình cảm quý báu mà các phóng viên nhà đài, báo chí đã dành cho Trung tâm ABC.\n\nABC – DẠY THÀNH TÂM, HỌC THÀNH TÀI.',
         image: 'images/dontiepdaitruyenhinh.jpg',
         fallbackImg: 'https://placehold.co/700x450/F97316/FFFFFF?text=Doan+Tiep+Dai+Truyen+Hinh'
-    },
+    }
 ];
+
+let newsPosts = [...defaultStaticNewsPosts];
+let currentNewsFilter = 'all';
+
+function formatNewsDate(isoString) {
+    if (!isoString) return 'Mới cập nhật';
+    const d = new Date(isoString);
+    if (isNaN(d.getTime())) return 'Mới cập nhật';
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    return `${day}/${month}/${year}`;
+}
+
+function buildNewsMediaHTML(mediaUrl, fallbackImg, title, isModal = false) {
+    const url = (mediaUrl || '').trim();
+    const safeTitle = (title || 'Tin tức Trung Tâm ABC').replace(/"/g, '&quot;');
+
+    // 1. Hỗ trợ link YouTube
+    const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) {
+        return `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" title="${safeTitle}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+    }
+
+    // 2. Hỗ trợ link Google Drive
+    const driveMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (driveMatch) {
+        return `<iframe src="https://drive.google.com/file/d/${driveMatch[1]}/preview" title="${safeTitle}" class="w-full h-full border-0" allow="autoplay" loading="lazy"></iframe>`;
+    }
+
+    // 3. Hỗ trợ video MP4/WebM
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+        return `<video src="${url}" poster="${fallbackImg}" controls ${isModal ? 'autoplay' : ''} playsinline preload="metadata" class="w-full h-full object-cover"></video>`;
+    }
+
+    // 4. Mặc định hiển thị hình ảnh (WebP từ Supabase hoặc ảnh nội bộ)
+    const imgSrc = url || fallbackImg;
+    const hoverClass = isModal ? '' : 'group-hover:scale-105 transition-transform duration-500';
+    return `<img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallbackImg}';" alt="${safeTitle}" class="w-full h-full object-cover ${hoverClass}" />`;
+}
+
+async function fetchNewsFromSupabase() {
+    if (typeof supabaseClient === 'undefined') return;
+    try {
+        const { data, error } = await supabaseClient
+            .from('news_posts')
+            .select('*')
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('Lỗi tải tin tức từ Supabase:', error.message);
+            return;
+        }
+
+        if (Array.isArray(data) && data.length > 0) {
+            const dbPosts = data.map(row => ({
+                id: 'db-' + row.id,
+                category: row.category || 'su-kien',
+                date: formatNewsDate(row.created_at),
+                author: row.author || 'Ban Học Thuật ABC',
+                title: row.title,
+                summary: row.summary,
+                content: row.content,
+                image: row.media_url || '',
+                fallbackImg: 'https://placehold.co/700x450/F97316/FFFFFF?text=Tin+Tuc+Trung+Tam+ABC'
+            }));
+
+            // Đưa bài viết mới đăng trên Supabase lên đầu danh sách
+            newsPosts = [...dbPosts, ...defaultStaticNewsPosts];
+            renderNewsCards(currentNewsFilter);
+        }
+    } catch (err) {
+        console.error('Không thể kết nối Supabase:', err);
+    }
+}
 
 function renderNewsCards(filterKey = 'all') {
     const grid = document.getElementById('news-grid');
@@ -383,10 +458,7 @@ function renderNewsCards(filterKey = 'all') {
 
     grid.innerHTML = filtered.map(post => {
         const meta = newsCategoryMeta[post.category] || newsCategoryMeta['su-kien'];
-        const isVideo = /\.(mp4|webm|ogg)$/i.test(post.image || '');
-        const mediaHtml = isVideo
-            ? `<video src="${post.image}" poster="${post.fallbackImg}" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>`
-            : `<img src="${post.image}" onerror="this.onerror=null;this.src='${post.fallbackImg}';" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`;
+        const mediaHtml = buildNewsMediaHTML(post.image, post.fallbackImg, post.title, false);
 
         return `
           <article class="bg-white rounded-3xl overflow-hidden border border-amber-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group animate-fade-up">
@@ -423,11 +495,11 @@ function renderNewsCards(filterKey = 'all') {
             </div>
           </article>
         `;
-
     }).join('');
 }
 
 function filterNews(filterKey) {
+    currentNewsFilter = filterKey;
     document.querySelectorAll('.news-filter-btn').forEach(btn => {
         btn.className = 'news-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFFBEB] text-[#78350F] hover:bg-amber-100 border border-amber-200 transition-all cursor-pointer';
     });
@@ -453,9 +525,7 @@ function openNewsDetail(postId) {
 
     body.innerHTML = `
         <div class="aspect-[16/9] w-full overflow-hidden bg-amber-50">
-        ${/\.(mp4|webm|ogg)$/i.test(post.image || '')
-            ? `<video src="${post.image}" poster="${post.fallbackImg}" controls autoplay playsinline class="w-full h-full object-cover"></video>`
-            : `<img src="${post.image}" onerror="this.onerror=null;this.src='${post.fallbackImg}';" alt="${post.title}" class="w-full h-full object-cover" />`}
+          ${buildNewsMediaHTML(post.image, post.fallbackImg, post.title, true)}
         </div>
         <div class="p-6 sm:p-8 space-y-4">
           <div class="flex flex-wrap items-center gap-2.5">
@@ -507,6 +577,7 @@ function closeNewPostModal() {
         modal.classList.remove("flex");
     }
 }
+
 
 // Bộ dữ liệu 10 câu hỏi - đáp chuẩn cho Chatbox Tư Vấn Phụ Huynh
 const faqKnowledgeBase = [
@@ -850,6 +921,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 2. Khởi tạo Tab chương trình đào tạo & danh sách Tin tức
     switchProgramTab('luyen-chu');
     renderNewsCards('all');
+    fetchNewsFromSupabase();
 
     // 3. Gắn link tải App vào Modal
     const chPlayLink = document.getElementById("link-chplay-modal");
@@ -1241,14 +1313,85 @@ const teachersList = [
 
 ];
 
+const defaultStaticTeachers = [...teachersList];
+
+function mapTeacherTheme(category) {
+    if (category === 'van-hoa') {
+        return {
+            badgeClass: 'bg-[#78350F] text-white',
+            themeColor: 'text-[#1A73E8]',
+            boxBg: 'bg-blue-50/70 border-blue-100 text-slate-800',
+            icon: 'fa-solid fa-book-open text-[#1A73E8]',
+            fallbackImg: 'https://placehold.co/600x450/1A73E8/FFFFFF?text=Giao+Vien+Van+Hoa+ABC'
+        };
+    }
+    if (category === 'nang-khieu') {
+        return {
+            badgeClass: 'bg-[#43A047] text-white',
+            themeColor: 'text-[#43A047]',
+            boxBg: 'bg-emerald-50/70 border-emerald-100 text-slate-800',
+            icon: 'fa-solid fa-trophy text-[#43A047]',
+            fallbackImg: 'https://placehold.co/600x450/43A047/FFFFFF?text=Giao+Vien+Nang+Khieu+ABC'
+        };
+    }
+    return {
+        badgeClass: 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white',
+        themeColor: 'text-[#F97316]',
+        boxBg: 'bg-[#FFFBEB] border-amber-100 text-amber-950',
+        icon: 'fa-solid fa-graduation-cap text-[#F97316]',
+        fallbackImg: 'https://placehold.co/600x450/F97316/FFFFFF?text=Giao+Vien+Tieu+Hoc+ABC'
+    };
+}
+
+async function fetchTeachersFromSupabase() {
+    if (typeof supabaseClient === 'undefined') return;
+    try {
+        const { data, error } = await supabaseClient
+            .from('teachers')
+            .select('*')
+            .order('sort_order', { ascending: true })
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.error('Lỗi tải danh sách giáo viên từ Supabase:', error.message);
+            return;
+        }
+
+        if (Array.isArray(data) && data.length > 0) {
+            const dbTeachers = data.map(row => {
+                const theme = mapTeacherTheme(row.category);
+                return {
+                    id: 'gv-db-' + row.id,
+                    category: row.category || 'chu-dep',
+                    subjectLabel: row.subject_label,
+                    badge: row.badge,
+                    badgeClass: theme.badgeClass,
+                    themeColor: theme.themeColor,
+                    boxBg: theme.boxBg,
+                    icon: theme.icon,
+                    name: row.name,
+                    degree: row.degree,
+                    summary: row.summary,
+                    bio: row.bio,
+                    image: row.image_url || theme.fallbackImg,
+                    fallbackImg: theme.fallbackImg
+                };
+            });
+
+            // Đưa giáo viên mới thêm trên Supabase lên đầu, giữ nguyên Giám đốc điều hành & giáo viên gốc phía sau
+            teachersList.splice(0, teachersList.length, ...dbTeachers, ...defaultStaticTeachers);
+            window.renderTeachersGrid();
+        }
+    } catch (err) {
+        console.error('Không thể kết nối bảng teachers:', err);
+    }
+}
+
 let currentTeacherFilter = 'all';
 let showAllTeachers = false;
 
 window.renderTeachersGrid = function () {
     const grid = document.getElementById('teachers-grid');
-    const moreWrap = document.getElementById('teachers-more-wrap');
-    const toggleText = document.getElementById('teachers-toggle-text');
-    const toggleIcon = document.getElementById('teachers-toggle-icon');
     if (!grid) return;
 
     const staffTeachers = teachersList.filter(t => t.id !== 'gv-leader');
@@ -1256,11 +1399,6 @@ window.renderTeachersGrid = function () {
     const filtered = currentTeacherFilter === 'all'
         ? staffTeachers
         : staffTeachers.filter(t => t.category === currentTeacherFilter);
-
-
-    const visibleList = (currentTeacherFilter === 'all' && !showAllTeachers)
-        ? filtered.slice(0, 4)
-        : filtered;
 
     grid.innerHTML = filtered.map(teacher => `
         <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] bg-white rounded-3xl overflow-hidden shadow-lg shadow-amber-900/5 border border-amber-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
@@ -1328,7 +1466,6 @@ window.scrollTeachersCarousel = function (direction) {
     });
 };
 
-
 window.filterTeachers = function (category) {
     currentTeacherFilter = category;
     document.querySelectorAll('.teacher-filter-btn').forEach(btn => {
@@ -1340,7 +1477,6 @@ window.filterTeachers = function (category) {
     }
     window.renderTeachersGrid();
 };
-
 
 window.openTeacherDetail = function (teacherId) {
     const teacher = teachersList.find(t => t.id === teacherId);
@@ -1415,8 +1551,14 @@ window.closeTeacherDetail = function () {
     document.body.style.overflow = '';
 };
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', window.renderTeachersGrid);
-} else {
+function initTeachersSection() {
     window.renderTeachersGrid();
+    fetchTeachersFromSupabase();
 }
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTeachersSection);
+} else {
+    initTeachersSection();
+}
+
