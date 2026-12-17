@@ -670,4 +670,66 @@ function confirmPublishFromPreview() {
     submitBtn.click();
   }
 }
+let previewTeacherObjectUrl = null;
+
+function openTeacherPreview() {
+  const modal = document.getElementById("teacher-preview-modal");
+  if (!modal) return;
+
+  const catSelect = document.getElementById("teacher-category");
+  const catText = catSelect && catSelect.selectedOptions[0] ? catSelect.selectedOptions[0].textContent.trim() : "";
+  const sortVal = document.getElementById("teacher-sort")?.value || "1";
+  const nameVal = (document.getElementById("teacher-name")?.value || "").trim();
+  const subjectVal = (document.getElementById("teacher-subject-label")?.value || "").trim();
+  const badgeVal = (document.getElementById("teacher-badge")?.value || "").trim();
+  const degreeVal = (document.getElementById("teacher-degree")?.value || "").trim();
+  const summaryVal = (document.getElementById("teacher-summary")?.value || "").trim();
+  const bioVal = (document.getElementById("teacher-bio")?.value || "").trim();
+  const fileInput = document.getElementById("teacher-image");
+
+  if (previewTeacherObjectUrl) {
+    URL.revokeObjectURL(previewTeacherObjectUrl);
+    previewTeacherObjectUrl = null;
+  }
+
+  const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+  const avatarEl = document.getElementById("preview-teacher-avatar");
+  if (file) {
+    previewTeacherObjectUrl = URL.createObjectURL(file);
+    avatarEl.innerHTML = `<img src="${previewTeacherObjectUrl}" alt="Ảnh xem trước" class="w-full h-full object-cover object-top" />`;
+  } else {
+    avatarEl.innerHTML = `<i class="fa-solid fa-user-tie text-3xl text-amber-400"></i>`;
+  }
+
+  document.getElementById("preview-teacher-category").textContent = catText;
+  document.getElementById("preview-teacher-sort").textContent = `Thứ tự: #${sortVal}`;
+  document.getElementById("preview-teacher-badge").textContent = badgeVal || "Giáo viên";
+  document.getElementById("preview-teacher-name").textContent = nameVal || "(Chưa nhập họ tên)";
+  document.getElementById("preview-teacher-subject").textContent = subjectVal || "(Chưa nhập môn phụ trách)";
+  document.getElementById("preview-teacher-degree").textContent = degreeVal || "(Chưa nhập học vị / chứng chỉ)";
+  document.getElementById("preview-teacher-summary").textContent = summaryVal || "(Chưa nhập tóm tắt ngắn)";
+  document.getElementById("preview-teacher-bio").textContent = bioVal || "(Chưa nhập tiểu sử chi tiết)";
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeTeacherPreview() {
+  const modal = document.getElementById("teacher-preview-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  if (previewTeacherObjectUrl) {
+    URL.revokeObjectURL(previewTeacherObjectUrl);
+    previewTeacherObjectUrl = null;
+  }
+}
+
+function confirmSaveTeacherFromPreview() {
+  closeTeacherPreview();
+  const submitBtn = document.getElementById("submit-teacher-btn");
+  if (submitBtn) {
+    submitBtn.click();
+  }
+}
 

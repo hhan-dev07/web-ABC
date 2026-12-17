@@ -369,10 +369,16 @@
               <p id="teacher-compress-status" class="text-xs text-emerald-700 font-medium mt-1 hidden"></p>
             </div>
 
-            <button type="submit" id="submit-teacher-btn"
-              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
-              <i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ giáo viên
-            </button>
+                       <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="btn-preview-teacher" onclick="openTeacherPreview()"
+                class="sm:w-2/5 bg-amber-50 hover:bg-amber-100 text-[#78350F] border border-amber-300 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-eye"></i> Xem trước
+              </button>
+              <button type="submit" id="submit-teacher-btn"
+                class="sm:w-3/5 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-floppy-disk"></i> Lưu hồ sơ giáo viên
+              </button>
+            </div>>
           </form>
         </section>
 
@@ -430,6 +436,47 @@
           Xác nhận xuất bản
         </button>
       </div>
+        <!-- ==================== MODAL XEM TRƯỚC HỒ SƠ GIÁO VIÊN ==================== -->
+  <div id="teacher-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-amber-100 p-6 relative">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#78350F]">Bản xem trước (Chưa lưu)</span>
+          <span id="preview-teacher-category" class="text-xs font-semibold text-amber-700"></span>
+          <span id="preview-teacher-sort" class="text-xs text-slate-400"></span>
+        </div>
+        <button type="button" onclick="closeTeacherPreview()" aria-label="Đóng xem trước giáo viên"
+          class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 items-start mb-4">
+        <div id="preview-teacher-avatar" class="w-24 h-28 rounded-2xl overflow-hidden bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0"></div>
+        <div class="flex-1 min-w-0">
+          <span id="preview-teacher-badge" class="inline-block text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-md mb-1"></span>
+          <h2 id="preview-teacher-name" class="font-display font-extrabold text-xl text-slate-800"></h2>
+          <p id="preview-teacher-subject" class="text-sm font-semibold text-amber-700 mt-0.5"></p>
+          <p id="preview-teacher-degree" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+      </div>
+
+      <p id="preview-teacher-summary" class="text-sm font-semibold text-slate-700 bg-amber-50/70 border border-amber-200/70 rounded-2xl p-3.5 mb-4"></p>
+      <div id="preview-teacher-bio" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-6"></div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
+        <button type="button" onclick="closeTeacherPreview()"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">
+          Quay lại sửa
+        </button>
+        <button type="button" onclick="confirmSaveTeacherFromPreview()"
+          class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer">
+          Xác nhận lưu hồ sơ
+        </button>
+      </div>
+    </div>
+  </div>
+
     </div>
   </div>
 
