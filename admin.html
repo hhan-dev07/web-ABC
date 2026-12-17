@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -7,8 +7,8 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  </head>
-<body class="bg-amber-50/40 min-h-screen text-slate-800 font-sans">
+</head>
+<body class="bg-amber-50/40 min-h-screen text-slate-800 font-sans overflow-x-hidden">
 
   <!-- MÀN HÌNH ĐĂNG NHẬP & XÁC THỰC OTP -->
   <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
@@ -95,7 +95,6 @@
 
   <!-- BẢNG ĐIỀU KHIỂN QUẢN TRỊ -->
   <div id="dashboard-section" class="hidden">
-    <!-- Thanh tiêu đề trên -->
     <header class="bg-white border-b border-amber-100 sticky top-0 z-20">
       <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -226,7 +225,6 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
             </div>
 
-            <!-- Chọn ảnh / video upload hoặc dán link ngoài -->
             <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-3">
               <div>
                 <label class="block text-sm font-medium text-slate-700 mb-1">
@@ -254,10 +252,17 @@
               </div>
             </div>
 
-            <button type="submit" id="submit-post-btn"
-              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
-              <i class="fa-solid fa-paper-plane"></i> Xuất bản bài viết
-            </button>
+            <!-- nút xem trước bài viết và nút xuất bản bài viết -->
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="btn-preview-post" onclick="openPostPreview()"
+                class="sm:w-2/5 bg-amber-50 hover:bg-amber-100 text-[#78350F] border border-amber-300 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-eye"></i> Xem trước
+              </button>
+              <button type="submit" id="submit-post-btn"
+                class="sm:w-3/5 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-paper-plane"></i> Xuất bản bài viết
+              </button>
+            </div>
           </form>
         </section>
 
@@ -319,48 +324,49 @@
             <div>
               <label class="block text-sm font-medium text-slate-700 mb-1">Họ và tên Thầy / Cô</label>
               <input type="text" id="teacher-name" required placeholder="VD: Cô Nguyễn Thị Lan Anh"
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Chức danh / Tổ bộ môn</label>
-                <input type="text" id="teacher-subject-label" required placeholder="VD: Tổ Khối Chữ Đẹp & Tiểu Học"
+                <label class="block text-sm font-medium text-slate-700 mb-1">Môn / Chuyên môn phụ trách</label>
+                <input type="text" id="teacher-subject-label" required placeholder="VD: Luyện chữ đẹp & Toán Tiểu học"
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
               </div>
               <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Nhãn nổi bật trên ảnh</label>
-                <input type="text" id="teacher-badge" required placeholder="VD: 8+ Năm Kinh Nghiệm"
+                <label class="block text-sm font-medium text-slate-700 mb-1">Nhãn nổi bật</label>
+                <input type="text" id="teacher-badge" required placeholder="VD: 8 năm kinh nghiệm"
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
               </div>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Bằng cấp & Trường đào tạo</label>
-              <input type="text" id="teacher-degree" required placeholder="VD: Cử nhân Sư phạm Tiểu học – ĐH Sư phạm TP.HCM"
+              <label class="block text-sm font-medium text-slate-700 mb-1">Học vị / Chứng chỉ / Chức danh</label>
+              <input type="text" id="teacher-degree" required placeholder="VD: Cử nhân Giáo dục Tiểu học"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Mô tả ngắn (hiện trên thẻ ngoài trang chủ)</label>
-              <textarea id="teacher-summary" rows="2" required placeholder="Tóm tắt 2-3 câu về thế mạnh giảng dạy của Thầy/Cô..."
+              <label class="block text-sm font-medium text-slate-700 mb-1">Tóm tắt ngắn (hiện trên thẻ giáo viên)</label>
+              <textarea id="teacher-summary" rows="2" required placeholder="Mô tả ngắn gọn điểm mạnh & phong cách giảng dạy..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Tiểu sử & Kinh nghiệm chi tiết (hiện khi bấm Xem chi tiết)</label>
-              <textarea id="teacher-bio" rows="5" required placeholder="Nhập chi tiết quá trình đào tạo, kinh nghiệm giảng dạy và phương pháp sư phạm..."
+              <label class="block text-sm font-medium text-slate-700 mb-1">Tiểu sử & Thành tích chi tiết</label>
+              <textarea id="teacher-bio" rows="4" required placeholder="Thông tin chi tiết về quá trình giảng dạy, phương pháp kèm cặp, thành tích học sinh..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
             </div>
 
-            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-2">
-              <label class="block text-sm font-medium text-slate-700">
-                <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Ảnh chân dung Thầy / Cô (Tự động nén WebP)
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70">
+              <label class="block text-sm font-medium text-slate-700 mb-1">
+                <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Ảnh chân dung Thầy / Cô
               </label>
               <input type="file" id="teacher-image" accept="image/*"
                 class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
-              <p id="teacher-edit-image-hint" class="text-xs text-amber-700 hidden"></p>
-              <p id="teacher-compress-status" class="text-xs text-emerald-700 hidden"></p>
+              <p class="text-[11px] text-slate-500 mt-1">• Tự động tối ưu kích thước & nén WebP lưu lên Supabase.</p>
+              <p id="teacher-edit-image-hint" class="text-xs text-amber-700 mt-1 hidden"></p>
+              <p id="teacher-compress-status" class="text-xs text-emerald-700 font-medium mt-1 hidden"></p>
             </div>
 
             <button type="submit" id="submit-teacher-btn"
@@ -372,17 +378,14 @@
 
         <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <div>
-              <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                <i class="fa-solid fa-users-rectangle text-amber-500"></i> Danh Sách Giáo Viên Đã Thêm
-              </h2>
-              <p class="text-xs text-slate-500 mt-0.5">Hiển thị ưu tiên ở đầu thanh trượt Đội ngũ Giáo viên trên trang chủ</p>
-            </div>
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-users text-amber-500"></i> Danh Sách Giáo Viên Đã Thêm
+            </h2>
             <select id="filter-teacher-cat" onchange="loadTeachersAdmin()"
               class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white outline-none">
               <option value="all">Tất cả bộ môn</option>
               <option value="chu-dep">Luyện chữ đẹp & Tiểu học</option>
-              <option value="van-hoa">Văn hóa</option>
+              <option value="van-hoa">Văn hóa (Toán – Văn – Anh – Lý)</option>
               <option value="nang-khieu">Tin học IC3 & Năng khiếu</option>
             </select>
           </div>
@@ -395,7 +398,42 @@
     </main>
   </div>
 
-    <script src="js/config/env.js"></script>
+  <!-- ==================== MODAL XEM TRƯỚC BÀI VIẾT ==================== -->
+  <div id="post-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-amber-100 p-6 relative">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#78350F]">Bản xem trước (Chưa đăng)</span>
+          <span id="preview-category" class="text-xs font-semibold text-amber-700"></span>
+        </div>
+        <button type="button" onclick="closePostPreview()" aria-label="Đóng xem trước"
+          class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <h2 id="preview-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-800 mb-1.5"></h2>
+      <p id="preview-author" class="text-xs text-slate-500 mb-4"></p>
+
+      <div id="preview-media" class="mb-4 rounded-2xl overflow-hidden bg-slate-50 border border-slate-100"></div>
+
+      <p id="preview-summary" class="text-sm font-semibold text-slate-700 bg-amber-50/70 border border-amber-200/70 rounded-2xl p-3.5 mb-4"></p>
+      <div id="preview-content" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-6"></div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
+        <button type="button" onclick="closePostPreview()"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">
+          Quay lại sửa
+        </button>
+        <button type="button" onclick="confirmPublishFromPreview()"
+          class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer">
+          Xác nhận xuất bản
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config/env.js"></script>
   <script src="js/api/auth.api.js"></script>
   <script src="js/api/media.api.js"></script>
   <script src="js/api/news.api.js"></script>
@@ -403,4 +441,3 @@
   <script src="js/pages/admin.page.js"></script>
 </body>
 </html>
-

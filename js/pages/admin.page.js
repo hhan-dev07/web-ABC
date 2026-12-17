@@ -585,3 +585,89 @@ async function exportBackupJSON() {
 }
 
 checkAuth();
+let previewMediaObjectUrl = null;
+
+function getYouTubeEmbedUrl(url) {
+  if (!url) return "";
+  const match = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return match ? `https://www.youtube.com/embed/${match[1]}` : "";
+}
+
+function buildPreviewMediaHtml(fileInput, externalUrlInput) {
+  if (previewMediaObjectUrl) {
+    URL.revokeObjectURL(previewMediaObjectUrl);
+    previewMediaObjectUrl = null;
+  }
+
+  const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+  const externalUrl = externalUrlInput ? externalUrlInput.value.trim() : "";
+
+  // 1. Ưu tiên ảnh hoặc video đang chọn từ máy tính
+  if (file) {
+    previewMediaObjectUrl = URL.createObjectURL(file);
+    if (file.type.startsWith("image/")) {
+      return `<img src="${previewMediaObjectUrl}" alt="Ảnh xem trước" class="w-full max-h-96 object-cover" />`;
+    }
+    if (file.type.startsWith("video/")) {
+      return `<video src="${previewMediaObjectUrl}" controls class="w-full max-h-96 bg-black"></video>`;
+    }
+    return `<p class="p-4 text-xs text-slate-600">Tệp đã chọn: <strong>${file.name}</strong></p>`;
+  }
+
+  // 2. Nếu không chọn file thì kiểm tra link YouTube
+  const ytEmbed = getYouTubeEmbedUrl(externalUrl);
+  if (ytEmbed) {
+    return `<div class="aspect-video w-full"><iframe src="${ytEmbed}" class="w-full h-full" allowfullscreen></iframe></div>`;
+  }
+
+  // 3. Link ngoài khác (Google Drive, v.v.)
+  if (externalUrl) {
+    return `<p class="p-4 text-xs text-slate-600 break-all">Link đính kèm: <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">${externalUrl}</a></p>`;
+  }
+
+  return `<p class="p-4 text-xs text-slate-400 italic">Chưa chọn ảnh bìa, video hoặc link ngoài</p>`;
+}
+
+function openPostPreview() {
+  const modal = document.getElementById("post-preview-modal");
+  if (!modal) return;
+
+  const catSelect = document.getElementById("post-category");
+  const catText = catSelect && catSelect.selectedOptions[0] ? catSelect.selectedOptions[0].textContent.trim() : "";
+  const titleVal = (document.getElementById("post-title")?.value || "").trim();
+  const summaryVal = (document.getElementById("post-summary")?.value || "").trim();
+  const contentVal = (document.getElementById("post-content")?.value || "").trim();
+  const authorVal = (document.getElementById("post-author")?.value || "").trim();
+  const fileInput = document.getElementById("post-image");
+  const externalUrlInput = document.getElementById("post-external-url");
+
+  document.getElementById("preview-category").textContent = catText;
+  document.getElementById("preview-title").textContent = titleVal || "(Chưa nhập tiêu đề bài viết)";
+  document.getElementById("preview-author").textContent = `Người đăng: ${authorVal || "Ban Học Thuật ABC"}`;
+  document.getElementById("preview-summary").textContent = summaryVal || "(Chưa nhập tóm tắt ngắn)";
+  document.getElementById("preview-content").textContent = contentVal || "(Chưa nhập nội dung chi tiết)";
+  document.getElementById("preview-media").innerHTML = buildPreviewMediaHtml(fileInput, externalUrlInput);
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closePostPreview() {
+  const modal = document.getElementById("post-preview-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  if (previewMediaObjectUrl) {
+    URL.revokeObjectURL(previewMediaObjectUrl);
+    previewMediaObjectUrl = null;
+  }
+}
+
+function confirmPublishFromPreview() {
+  closePostPreview();
+  const submitBtn = document.getElementById("submit-post-btn");
+  if (submitBtn) {
+    submitBtn.click();
+  }
+}
+
