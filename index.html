@@ -245,32 +245,29 @@
           </div>
 
           <!-- Dual CTA Buttons + Zalo Direct -->
-          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
-            <a href="#dang-ky-form" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-base px-6 py-4 rounded-2xl shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-0.5 whitespace-nowrap">
-              <span>Đăng ký học ngay</span>
-              <i class="fa-solid fa-arrow-right text-sm"></i>
-            </a>
+          <div class="flex flex-wrap items-stretch gap-3">
+  <a href="#dang-ky-form"
+    class="h-14 px-6 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-md shadow-orange-500/25 transition-all whitespace-nowrap">
+    <span>Đăng ký học ngay</span>
+    <i class="fa-solid fa-arrow-right text-sm"></i>
+  </a>
 
-            <!-- Zalo Direct CTA -->
-            <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#0068FF] hover:bg-[#0054CC] text-white font-bold text-base px-5 py-4 rounded-2xl shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5 whitespace-nowrap">
-              <span class="w-6 h-6 rounded-full bg-white text-[#0068FF] font-display font-extrabold text-xs flex items-center justify-center shrink-0">Zalo</span>
-              <span>Chat Zalo tư vấn</span>
-            </a>
+  <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
+    class="h-14 px-6 rounded-2xl bg-[#5B21B6] hover:bg-[#4C1D95] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-md transition-all whitespace-nowrap">
+    <span class="w-6 h-6 rounded-full bg-white text-[#5B21B6] text-[10px] font-extrabold flex items-center justify-center shrink-0">Zalo</span>
+    <span>Chat Zalo tư vấn</span>
+  </a>
 
-            <!-- App Download CTA -->
-            <button type="button" onclick="openSmartAppStore(event)" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#78350F] hover:bg-[#451A03] text-white px-5 py-3 rounded-2xl shadow-md transition-all hover:-translate-y-0.5 border border-amber-800 cursor-pointer whitespace-nowrap">
-              <svg class="w-7 h-7 shrink-0" viewBox="0 0 24 24" fill="none">
-                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.75 1.75 0 01-.61-1.326V3.14c0-.528.234-1.003.609-1.326z" fill="#38BDF8"/>
-                <path d="M17.207 8.586L13.792 12l3.415 3.414 3.848-2.198c.82-.468.82-1.964 0-2.432l-3.848-2.198z" fill="#FACC15"/>
-                <path d="M3.609 22.186L13.792 12l3.415 3.414-11.96 6.834c-.61.348-1.26.256-1.638-.062z" fill="#F43F5E"/>
-                <path d="M3.609 1.814c.378-.318 1.028-.41 1.638-.062l11.96 6.834L13.792 12 3.609 1.814z" fill="#4ADE80"/>
-              </svg>
-              <div class="text-left">
-                <span class="block text-[10px] uppercase tracking-wider text-amber-200 leading-none">Tải App ABC Learning Hub</span>
-                <span class="block font-display font-bold text-sm sm:text-base leading-tight mt-0.5">Play &amp; App Store</span>
-              </div>
-            </button>
-          </div>
+  <button type="button" onclick="openSmartAppStore(event)"
+    class="h-14 px-5 rounded-2xl bg-[#78350F] hover:bg-[#451A03] text-white inline-flex items-center justify-center gap-3 shadow-md transition-all cursor-pointer whitespace-nowrap">
+    <i class="fa-brands fa-google-play text-xl text-amber-300 shrink-0"></i>
+    <span class="text-left leading-tight">
+      <span class="block text-[10px] uppercase tracking-wide text-amber-200 font-semibold">Tải App ABC Learning Hub</span>
+      <span class="block text-sm font-bold">Play &amp; App Store</span>
+    </span>
+  </button>
+</div>
+
 
           <!-- Trust Micro-items -->
           <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-600 font-medium">
@@ -333,9 +330,11 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
+      <div id="solutions-carousel" style="display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding-bottom:16px;-webkit-overflow-scrolling:touch;">
+
         <!-- Card 1: Luyện chữ đẹp & Tư thế -->
-        <article class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-orange-300 transition-all">
+<article style="flex:0 0 88%;width:88%;max-width:440px;min-width:300px;scroll-snap-align:start;" class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-orange-300 transition-all">
+
           <div>
             <!-- Pain -->
             <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 sm:p-5 mb-5">
@@ -410,7 +409,7 @@
         </article>
 
         <!-- Card 2: Bồi dưỡng văn hóa 1-12 -->
-        <article class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-blue-300 transition-all">
+<article style="flex:0 0 88%;width:88%;max-width:440px;min-width:300px;scroll-snap-align:start;" class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-orange-300 transition-all">
           <div>
             <!-- Pain -->
             <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 sm:p-5 mb-5">
@@ -488,7 +487,7 @@
         </article>
 
         <!-- Card 3: Năng khiếu & Tin học IC3 -->
-        <article class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-emerald-300 transition-all">
+<article style="flex:0 0 88%;width:88%;max-width:440px;min-width:300px;scroll-snap-align:start;" class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-orange-300 transition-all">
           <div>
             <!-- Pain -->
             <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 sm:p-5 mb-5">
@@ -810,10 +809,10 @@
       </div>
 
 
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div id="facility-carousel" class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth">
           <button type="button"
             onclick="openFacilityLightbox('images/lop-hoc.jpg', 'Phòng học bàn ghế chống gù & ánh sáng chuẩn chống cận', 'Không gian lớp học tiêu chuẩn cho học sinh Tiểu học & THCS')"
-            class="group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+            class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300"
             <img
               src="images/lop-hoc.jpg"
               onerror="this.onerror=null;this.src='https://placehold.co/600x400/92400E/FFFFFF?text=Phong+Hoc+Chong+Gu';"
@@ -829,7 +828,7 @@
 
           <button type="button"
             onclick="openFacilityLightbox('images/thuc-hanh-ic3.jpg', 'Phòng máy tính thực hành Tin học Quốc tế IC3', 'Máy tính cấu hình cao phục vụ thực hành IC3 Spark & GS6')"
-            class="group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+                        class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300"
             <img
               src="images/thuc-hanh-ic3.jpg"
               onerror="this.onerror=null;this.src='https://placehold.co/600x400/1A73E8/FFFFFF?text=Phong+May+Tin+Hoc+IC3';"
@@ -845,7 +844,7 @@
 
           <button type="button"
             onclick="openFacilityLightbox('images/ban-tu-van.jpg', 'Sảnh chờ phụ huynh & quầy tư vấn học thuật', 'Khu vực đón tiếp thoáng mát, hỗ trợ trao đổi lộ trình học')"
-            class="group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+            class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300"
             <img
               src="images/ban-tu-van.jpg"
               onerror="this.onerror=null;this.src='https://placehold.co/600x400/92400E/FFFFFF?text=Sanh+Cho+Phu+Huynh';"
@@ -891,7 +890,7 @@
 
 
       <!-- Lưới 3 cột hiển thị danh sách Tin tức & Sự kiện -->
-      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<div id="news-grid" style="display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;padding-bottom:16px;-webkit-overflow-scrolling:touch;">
         <!-- Bài viết được render tự động bằng JavaScript -->
       </div>
     </div>
@@ -1352,21 +1351,20 @@
   </div>
 </div>
 
-     <!-- ==================== MODAL ZOOM ẢNH CƠ SỞ VẬT CHẤT ==================== -->
-  <div id="facility-lightbox" onclick="closeFacilityLightbox(event)"
-    class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="relative max-w-4xl w-full bg-slate-950 rounded-3xl overflow-hidden border border-white/15 shadow-2xl animate-fade-up">
-      <button type="button" onclick="closeFacilityLightbox()" aria-label="Đóng ảnh"
-        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-      <img id="facility-lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain bg-black mx-auto" />
-      <div class="p-4 sm:px-6 bg-white text-slate-800">
-        <h3 id="facility-lightbox-title" class="font-bold text-base sm:text-lg"></h3>
-        <p id="facility-lightbox-desc" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
-      </div>
+<!-- ==================== MODAL ZOOM ẢNH CƠ SỞ VẬT CHẤT ==================== -->
+<div id="facility-lightbox" class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+  <div class="relative max-w-4xl w-full bg-slate-950 rounded-3xl overflow-hidden border border-white/15 shadow-2xl animate-fade-up">
+    <button type="button" onclick="closeFacilityLightbox()" aria-label="Đóng ảnh"
+      class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer">
+      <i class="fa-solid fa-xmark text-lg"></i>
+    </button>
+    <img id="facility-lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain bg-black mx-auto" />
+    <div class="p-4 sm:px-6 bg-white text-slate-800">
+      <h3 id="facility-lightbox-title" class="font-bold text-base sm:text-lg"></h3>
+      <p id="facility-lightbox-desc" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
     </div>
   </div>
+</div>
 
 
  

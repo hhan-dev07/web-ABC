@@ -439,7 +439,6 @@ async function fetchNewsFromSupabase() {
         console.error('Không thể kết nối Supabase:', err);
     }
 }
-
 function renderNewsCards(filterKey = 'all') {
     const grid = document.getElementById('news-grid');
     if (!grid) return;
@@ -450,10 +449,11 @@ function renderNewsCards(filterKey = 'all') {
 
     if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full text-center py-12 bg-[#FFFBEB] rounded-3xl border border-amber-200">
+          <div class="w-full shrink-0 text-center py-12 bg-[#FFFBEB] rounded-3xl border border-amber-200">
             <p class="text-slate-600 font-medium">Hiện chưa có bài viết nào trong danh mục này.</p>
           </div>
         `;
+        grid.scrollLeft = 0;
         return;
     }
 
@@ -462,7 +462,7 @@ function renderNewsCards(filterKey = 'all') {
         const mediaHtml = buildNewsMediaHTML(post.image, post.fallbackImg, post.title, false);
 
         return `
-          <article class="bg-white rounded-3xl overflow-hidden border border-amber-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group animate-fade-up">
+          <article class="shrink-0 snap-start w-[88%] sm:w-[46%] lg:w-[calc(33.333%-14px)] min-w-[290px] bg-white rounded-3xl overflow-hidden border border-amber-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group animate-fade-up">
             <div>
               <div class="relative aspect-[16/10] overflow-hidden bg-amber-50">
                 ${mediaHtml}
@@ -1603,5 +1603,10 @@ function detectDeviceOS() {
   };
 }
 
+function scrollSolutionsCarousel(direction) {
+  const el = document.getElementById("solutions-carousel");
+  if (!el) return;
+  el.scrollBy({ left: direction * el.clientWidth * 0.85, behavior: "smooth" });
+}
 
 
