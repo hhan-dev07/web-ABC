@@ -94,11 +94,11 @@
     }
   </style>
 </head>
-<body class="bg-[#FFFFFF] text-slate-800 antialiased selection:bg-orange-100 selection:text-orange-700 pb-16 md:pb-0">
+<body class="bg-[#FFFFFF] text-slate-800 antialiased selection:bg-orange-100 selection:text-orange-700 pb-16 md:pb-0 overflow-x-hidden">
 
   <!-- ==================== THANH ĐIỀU HƯỚNG DÍNH TRÊN CÙNG (STICKY NAVBAR) ==================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
-    <div class="max-w-7xl mx-10">
+ <div class="max-w-7xl mx-auto px-4 md:px-6">
       <div class="flex justify-between items-center h-16 md:h-20 gap-3">
         <!-- Logo ABC trong khung bo góc viền vàng nhạt + Tiêu đề TRUNG TÂM ABC -->
         <a href="#" class="flex items-center gap-3 group shrink-0">
@@ -162,36 +162,36 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation (Bao gồm liên kết Tin tức & Sự kiện) -->
-        <nav class="hidden xl:flex items-center gap-5 text-sm font-semibold text-slate-600 whitespace-nowrap">
+          <nav class="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[13px] 2xl:text-sm font-semibold text-slate-600 whitespace-nowrap">
           <a href="#giai-phap" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Phương pháp</a>
-          <a href="#chuong-trinh" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Chương trình đào tạo</a>
-          <a href="#giao-vien" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Giáo viên &amp; Cơ sở</a>
-          <a href="#tin-tuc" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Tin tức &amp; Sự kiện</a>
-          <a href="#minh-chung" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Bảng vàng &amp; Cảm nhận</a>
+          <a href="#chuong-trinh" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Chương trình</a>
+          <a href="#giao-vien" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Giáo viên</a>
+          <a href="#tin-tuc" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Tin tức</a>
+          <a href="#minh-chung" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Bảng vàng</a>
           <a href="#co-so" class="hover:text-[#EA580C] transition-colors whitespace-nowrap">Liên hệ</a>
         </nav>
 
         <!-- Action Buttons -->
-        <div class="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
-          <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#0068FF] bg-blue-50 hover:bg-blue-100 border border-blue-200 px-3 py-2.5 rounded-xl inline-flex items-center gap-1.5 transition whitespace-nowrap">
+        <div class="hidden md:flex items-center gap-1.5 lg:gap-2 shrink-0 whitespace-nowrap">
+          <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#0068FF] bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition whitespace-nowrap">
             <span class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">Z</span>
-            <span>Chat Zalo</span>
+            <span>Zalo</span>
           </a>
-          <button type="button" onclick="openSmartAppStore(event)" class="text-xs font-bold text-[#78350F] bg-[#FFFBEB] hover:bg-amber-100 border border-amber-200 px-3 py-2.5 rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap">
-            <i class="fa-brands fa-google-play text-sm text-[#F97316]"></i>
-           <span>Tải App</span>
+          <button type="button" onclick="openSmartAppStore(event)" class="text-xs font-bold text-[#78350F] bg-[#FFFBEB] hover:bg-amber-100 border border-amber-200 px-2.5 py-2 rounded-xl inline-flex items-center gap-1.5 transition cursor-pointer whitespace-nowrap">
+            <i id="smart-app-btn-icon" class="fa-solid fa-mobile-screen-button text-sm text-[#F97316]"></i>
+            <span id="smart-app-btn-text">Tải App</span>
           </button>
-          <a href="#dang-ky-form" class="text-xs md:text-sm font-bold text-white bg-[#F97316] hover:bg-[#EA580C] px-4 md:px-5 py-2.5 rounded-xl shadow-md shadow-orange-500/25 transition-all hover:-translate-y-0.5 whitespace-nowrap">
+          <a href="#dang-ky-form" class="text-xs lg:text-sm font-bold text-white bg-[#F97316] hover:bg-[#EA580C] px-3.5 py-2 rounded-xl shadow-md shadow-orange-500/25 transition-all whitespace-nowrap">
             Đăng ký học
           </a>
         </div>
 
-        <!-- Mobile / Tablet Menu Button -->
-        <button id="mobile-menu-btn" aria-label="Mở menu điều hướng" class="xl:hidden p-2.5 rounded-xl text-[#78350F] hover:bg-[#FFFBEB] shrink-0">
-          <i class="fa-solid fa-bars text-xl"></i>
-        </button>
-      </div>
+
+<!-- Mobile / Tablet Menu Button -->
+<button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" class="lg:hidden p-2.5 rounded-xl text-[#78350F] hover:bg-[#FFFBEB] shrink-0 cursor-pointer">
+  <i class="fa-solid fa-bars text-xl"></i>
+</button>
+
     </div>
 
     <!-- Mobile / Tablet Dropdown Menu -->
@@ -317,116 +317,287 @@
     </div>
   </section>
 
-  <!-- ==================== KHỐI 2: NỖI ĐAU & GIẢI PHÁP ==================== -->
+  <!-- ==================== KHỐI 2: KỊCH BẢN NỖI ĐAU & LỘ TRÌNH GIẢI PHÁP TOÀN DIỆN ==================== -->
   <section id="giai-phap" class="py-16 md:py-24 bg-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#F97316]">Thấu hiểu trăn trở của Ba/Mẹ</span>
-        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#78350F] mt-2">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50 border border-orange-200 text-xs font-bold uppercase tracking-widest text-[#F97316]">
+          <i class="fa-solid fa-compass"></i>
+          Thấu hiểu trăn trở của Ba/Mẹ
+        </span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl md:text-4xl text-[#78350F] mt-3 leading-tight">
           Vì sao Ba/Mẹ tin chọn lộ trình giáo dục toàn diện tại <span class="text-[#F97316]">Trung Tâm ABC?</span>
         </h2>
-        <p class="text-slate-600 mt-3 text-sm sm:text-base">
-          Chúng tôi đồng hành tháo gỡ 3 rào cản lớn nhất trong hành trình học tập và phát triển kỹ năng của con từ Tiểu học đến THPT.
+        <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">
+          Thay vì dạy đại trà, Trung Tâm ABC xây dựng <strong>kịch bản đồng hành rõ ràng theo từng bước</strong> — bắt đúng nguyên nhân con gặp khó, kèm sát theo sĩ số nhỏ (8–12 em) và báo cáo tiến bộ minh bạch qua App <strong>ABC Learning Hub</strong>.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-        <!-- Card 1: Luyện chữ đẹp -->
-        <div class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-8 flex flex-col justify-between hover:shadow-xl hover:border-orange-300 transition-all">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
+        <!-- Card 1: Luyện chữ đẹp & Tư thế -->
+        <article class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-orange-300 transition-all">
           <div>
             <!-- Pain -->
-            <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 mb-6">
-              <div class="flex items-center gap-2 text-rose-600 font-bold text-xs uppercase tracking-wider mb-1.5">
-                <i class="fa-solid fa-circle-xmark"></i>
-                <span>Rào cản #1: Nét chữ &amp; Tư thế</span>
+            <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 sm:p-5 mb-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-rose-600 font-bold text-xs uppercase tracking-wider">
+                  <i class="fa-solid fa-circle-xmark"></i>
+                  Rào cản #1: Nét chữ &amp; Tư thế
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-rose-600 border border-rose-200">4 – 12 tuổi</span>
               </div>
-              <p class="text-slate-700 font-semibold text-base">Con viết chữ vội vàng, cầm bút sai cách, trình bày bài kiểm tra thiếu khoa học</p>
+              <p class="text-[#451A03] font-bold text-sm sm:text-base mb-2.5">
+                Con viết chậm, mỏi tay và dễ hình thành thói quen sai ngay từ Tiểu học:
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-minus text-rose-400 mt-1 shrink-0 text-[10px]"></i>
+                  <span>Cầm bút gồng cứng sai ngón, ngồi gù lưng hoặc cúi sát mặt bàn.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-minus text-rose-400 mt-1 shrink-0 text-[10px]"></i>
+                  <span>Chữ viết vội, sai độ cao ô ly, trình bày bài kiểm tra thiếu sạch đẹp.</span>
+                </li>
+              </ul>
             </div>
 
             <!-- Divider Icon -->
-            <div class="flex justify-center -my-3 relative z-10">
-              <span class="w-9 h-9 rounded-full bg-[#F97316] text-white flex items-center justify-center shadow-md text-xs">
-                <i class="fa-solid fa-arrow-down"></i>
+            <div class="flex items-center justify-center gap-2 -my-2.5 relative z-10">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F97316] text-white shadow-md text-[11px] font-bold uppercase tracking-wide">
+                <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                <span>Kịch bản tháo gỡ tại ABC</span>
               </span>
             </div>
 
             <!-- Solution -->
-            <div class="bg-white border border-amber-100 rounded-2xl p-5 mt-3 shadow-sm">
-              <div class="flex items-center gap-2 text-[#78350F] font-bold text-xs uppercase tracking-wider mb-2">
-                <i class="fa-solid fa-circle-check text-[#43A047]"></i>
-                <span>Giải pháp Trung Tâm ABC</span>
+            <div class="bg-white border border-amber-100 rounded-2xl p-5 mt-3 shadow-sm space-y-3.5">
+              <div>
+                <div class="flex items-center gap-2 text-[#EA580C] font-bold text-xs uppercase tracking-wider mb-1">
+                  <i class="fa-solid fa-circle-check text-[#43A047]"></i>
+                  <span>Giải pháp 1-1 chuẩn Bộ GD&amp;ĐT</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#78350F]">Rèn chữ đẹp &amp; Chỉnh tư thế chuẩn Sư phạm</h3>
               </div>
-              <h3 class="font-display font-bold text-lg text-[#78350F] mb-2">Rèn chữ đẹp &amp; Chỉnh tư thế 1-1 chuẩn Bộ GD&amp;ĐT</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Giáo viên trực tiếp cầm tay uốn nắn dáng ngồi thẳng lưng, cách cầm bút 3 ngón và luyện nét thanh – nét đậm, rèn tính kiên nhẫn và thẩm mỹ ngay từ bậc Tiểu học.
-              </p>
+
+              <ol class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-orange-100 text-[#EA580C] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Kiểm tra đầu vào 1-1:</strong> Đánh giá lực tay, dáng ngồi bàn ghế chống gù và cách cầm bút 3 ngón.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-orange-100 text-[#EA580C] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Kèm sát 24 buổi (3 tháng):</strong> Giáo viên cầm tay uốn từ nét cơ bản đến chữ thanh – đậm bằng bút mài chuyên dụng.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-orange-100 text-[#EA580C] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Đồng bộ ảnh bài viết:</strong> Gửi hình bài luyện chữ &amp; nhận xét từng buổi qua App ABC Learning Hub.</span>
+                </li>
+              </ol>
+
+              <div class="bg-amber-50/90 border border-amber-200/70 rounded-xl p-3 text-xs text-[#78350F]">
+                <strong>Kết quả đạt được:</strong> Ngồi thẳng lưng phòng cận thị, viết đúng ô ly, tăng tốc độ chép bài rõ đẹp.
+              </div>
             </div>
           </div>
-        </div>
+
+          <div class="pt-4 mt-4 border-t border-amber-200/60 flex items-center justify-between gap-3">
+            <span class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-users text-[#F97316] mr-1"></i> Sĩ số 8–12 em/lớp</span>
+            <a href="#chuong-trinh" onclick="switchProgramTab('luyen-chu')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#78350F] transition-colors">
+              <span>Xem lộ trình Luyện chữ</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
 
         <!-- Card 2: Bồi dưỡng văn hóa 1-12 -->
-        <div class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-8 flex flex-col justify-between hover:shadow-xl hover:border-blue-300 transition-all">
+        <article class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-blue-300 transition-all">
           <div>
             <!-- Pain -->
-            <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 mb-6">
-              <div class="flex items-center gap-2 text-rose-600 font-bold text-xs uppercase tracking-wider mb-1.5">
-                <i class="fa-solid fa-circle-xmark"></i>
-                <span>Rào cản #2: Kiến thức văn hóa</span>
+            <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 sm:p-5 mb-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-rose-600 font-bold text-xs uppercase tracking-wider">
+                  <i class="fa-solid fa-circle-xmark"></i>
+                  Rào cản #2: Kiến thức văn hóa
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-rose-600 border border-rose-200">Lớp 1 – 12</span>
               </div>
-              <p class="text-slate-700 font-semibold text-base">Con mất gốc Toán, Anh, Văn, Khoa học Tự nhiên hoặc học vẹt thụ động</p>
+              <p class="text-[#451A03] font-bold text-sm sm:text-base mb-2.5">
+                Con hổng nền tảng, sợ bài kiểm tra hoặc học thuộc vẹt thiếu tư duy:
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-minus text-rose-400 mt-1 shrink-0 text-[10px]"></i>
+                  <span>Mất gốc Toán, Ngữ Văn, Tiếng Anh, KHTN khiến con ngại hỏi trên lớp đông.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-minus text-rose-400 mt-1 shrink-0 text-[10px]"></i>
+                  <span>Học thuộc bài mẫu máy móc, đổi dạng đề là lúng túng mất điểm.</span>
+                </li>
+              </ul>
             </div>
 
             <!-- Divider Icon -->
-            <div class="flex justify-center -my-3 relative z-10">
-              <span class="w-9 h-9 rounded-full bg-[#1A73E8] text-white flex items-center justify-center shadow-md text-xs">
-                <i class="fa-solid fa-arrow-down"></i>
+            <div class="flex items-center justify-center gap-2 -my-2.5 relative z-10">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1A73E8] text-white shadow-md text-[11px] font-bold uppercase tracking-wide">
+                <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                <span>Kịch bản tháo gỡ tại ABC</span>
               </span>
             </div>
 
             <!-- Solution -->
-            <div class="bg-white border border-blue-100 rounded-2xl p-5 mt-3 shadow-sm">
-              <div class="flex items-center gap-2 text-[#1A73E8] font-bold text-xs uppercase tracking-wider mb-2">
-                <i class="fa-solid fa-circle-check text-[#43A047]"></i>
-                <span>Giải pháp Trung Tâm ABC</span>
+            <div class="bg-white border border-blue-100 rounded-2xl p-5 mt-3 shadow-sm space-y-3.5">
+              <div>
+                <div class="flex items-center gap-2 text-[#1A73E8] font-bold text-xs uppercase tracking-wider mb-1">
+                  <i class="fa-solid fa-circle-check text-[#43A047]"></i>
+                  <span>Lộ trình phân hóa năng lực</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#78350F]">Bồi dưỡng Toán, Văn, Anh, KHTN (Lớp 1 – 12)</h3>
               </div>
-              <h3 class="font-display font-bold text-lg text-[#78350F] mb-2">Bồi dưỡng Toán, Anh, Văn, KHTN (Lớp 1 – 12)</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Kiểm tra phân loại và chia nhóm theo đúng năng lực cá nhân. Giảng giải bản chất vấn đề thay vì học thuộc bài mẫu máy móc, giúp con bứt phá điểm số bền vững.
-              </p>
+
+              <ol class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-blue-100 text-[#1A73E8] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Test đầu vào miễn phí:</strong> Khoanh vùng lỗ hổng từng môn, xếp đúng nhóm Cơ bản hoặc Nâng cao.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-blue-100 text-[#1A73E8] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Học hiểu bản chất (SGK mới):</strong> Hệ thống kiến thức bằng sơ đồ tư duy, rèn kỹ năng giải đề &amp; tự luận.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-blue-100 text-[#1A73E8] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Thi thử &amp; chấm chữa chi tiết:</strong> Đánh giá định kỳ hàng tháng, cập nhật điểm số lên App cho Ba/Mẹ.</span>
+                </li>
+              </ol>
+
+              <div class="bg-blue-50/80 border border-blue-200/70 rounded-xl p-3 text-xs text-slate-700">
+                <strong class="text-[#1A73E8]">Kết quả đạt được:</strong> Lấy lại gốc vững chắc, tự tin làm chủ dạng bài và bứt phá điểm số qua từng kỳ thi.
+              </div>
             </div>
           </div>
-        </div>
+
+          <div class="pt-4 mt-4 border-t border-amber-200/60 flex items-center justify-between gap-2 flex-wrap">
+            <a href="#chuong-trinh" onclick="switchProgramTab('van-hoa-1-9')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1A73E8] hover:text-[#78350F] transition-colors">
+              <span>Lớp 1–9</span>
+              <i class="fa-solid fa-arrow-right text-[11px]"></i>
+            </a>
+            <a href="#chuong-trinh" onclick="switchProgramTab('luyen-thi-thpt')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#EA580C] hover:text-[#78350F] transition-colors">
+              <span>Luyện thi THPT 10–12</span>
+              <i class="fa-solid fa-arrow-right text-[11px]"></i>
+            </a>
+          </div>
+        </article>
 
         <!-- Card 3: Năng khiếu & Tin học IC3 -->
-        <div class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-8 flex flex-col justify-between hover:shadow-xl hover:border-emerald-300 transition-all">
+        <article class="rounded-3xl bg-[#FFFBEB] border border-amber-200/80 p-6 sm:p-7 flex flex-col justify-between hover:shadow-xl hover:border-emerald-300 transition-all">
           <div>
             <!-- Pain -->
-            <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 mb-6">
-              <div class="flex items-center gap-2 text-rose-600 font-bold text-xs uppercase tracking-wider mb-1.5">
-                <i class="fa-solid fa-circle-xmark"></i>
-                <span>Rào cản #3: Kỹ năng &amp; Thể chất</span>
+            <div class="bg-rose-50/90 border border-rose-100 rounded-2xl p-4 sm:p-5 mb-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 text-rose-600 font-bold text-xs uppercase tracking-wider">
+                  <i class="fa-solid fa-circle-xmark"></i>
+                  Rào cản #3: Kỹ năng &amp; Thể chất
+                </span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-rose-600 border border-rose-200">5 – 18 tuổi</span>
               </div>
-              <p class="text-slate-700 font-semibold text-base">Con thiếu sân chơi rèn thể lực, tư duy logic và kỹ năng công nghệ số hiện đại</p>
+              <p class="text-[#451A03] font-bold text-sm sm:text-base mb-2.5">
+                Con thiếu vận động, phụ thuộc màn hình và chưa có kỹ năng số chuẩn:
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-minus text-rose-400 mt-1 shrink-0 text-[10px]"></i>
+                  <span>Ít sân chơi rèn thể lực, thiếu tính kỷ luật và khả năng tập trung sâu.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <i class="fa-solid fa-minus text-rose-400 mt-1 shrink-0 text-[10px]"></i>
+                  <span>Dùng thiết bị điện tử giải trí nhiều nhưng thiếu kỹ năng Tin học chuẩn quốc tế.</span>
+                </li>
+              </ul>
             </div>
 
             <!-- Divider Icon -->
-            <div class="flex justify-center -my-3 relative z-10">
-              <span class="w-9 h-9 rounded-full bg-[#43A047] text-white flex items-center justify-center shadow-md text-xs">
-                <i class="fa-solid fa-arrow-down"></i>
+            <div class="flex items-center justify-center gap-2 -my-2.5 relative z-10">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#43A047] text-white shadow-md text-[11px] font-bold uppercase tracking-wide">
+                <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                <span>Kịch bản tháo gỡ tại ABC</span>
               </span>
             </div>
 
             <!-- Solution -->
-            <div class="bg-white border border-emerald-100 rounded-2xl p-5 mt-3 shadow-sm">
-              <div class="flex items-center gap-2 text-[#43A047] font-bold text-xs uppercase tracking-wider mb-2">
-                <i class="fa-solid fa-circle-check text-[#43A047]"></i>
-                <span>Giải pháp Trung Tâm ABC</span>
+            <div class="bg-white border border-emerald-100 rounded-2xl p-5 mt-3 shadow-sm space-y-3.5">
+              <div>
+                <div class="flex items-center gap-2 text-[#43A047] font-bold text-xs uppercase tracking-wider mb-1">
+                  <i class="fa-solid fa-circle-check text-[#43A047]"></i>
+                  <span>Phát triển Thân – Trí – Công nghệ</span>
+                </div>
+                <h3 class="font-display font-bold text-lg text-[#78350F]">Võ thuật, Cờ vua, Hội họa &amp; Tin học IC3</h3>
               </div>
-              <h3 class="font-display font-bold text-lg text-[#78350F] mb-2">Võ thuật, Cờ vua &amp; Tin học Quốc tế IC3</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">
-                Cân bằng giữa học văn hóa và rèn luyện thể lực (Võ thuật), tư duy chiến lược (Cờ vua) cùng chuẩn bị chứng chỉ Tin học quốc tế IC3 Spark / IC3 GS6.
-              </p>
+
+              <ol class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-emerald-100 text-[#43A047] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                  <span><strong>Chọn môn theo năng khiếu:</strong> Lớp Cơ bản đến Nâng cao, lịch tối trong tuần hoặc T7 – CN tiện đưa đón.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-emerald-100 text-[#43A047] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                  <span><strong>Thực hành 100% cùng HLV:</strong> Rèn thể chất (Karate-Do, Kickboxing), tư duy (Cờ vua), mỹ thuật và phòng máy IC3.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="w-5 h-5 rounded-full bg-emerald-100 text-[#43A047] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                  <span><strong>Cọ xát &amp; thi chứng chỉ:</strong> Luyện thi chứng chỉ IC3 Spark / IC3 GS6 (Certiport Hoa Kỳ) và giải đấu thiếu nhi.</span>
+                </li>
+              </ol>
+
+              <div class="bg-emerald-50/80 border border-emerald-200/70 rounded-xl p-3 text-xs text-slate-700">
+                <strong class="text-[#43A047]">Kết quả đạt được:</strong> Cơ thể khỏe mạnh, điềm tĩnh tự tin và làm chủ công nghệ số an toàn.
+              </div>
             </div>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-amber-200/60 flex items-center justify-between gap-3">
+            <span class="text-xs font-semibold text-slate-500"><i class="fa-solid fa-percent text-[#43A047] mr-1"></i> Giảm 15% khi học 2+ môn</span>
+            <a href="#chuong-trinh" onclick="switchProgramTab('nang-khieu-ic3')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#43A047] hover:text-[#78350F] transition-colors">
+              <span>Xem 5 bộ môn Năng khiếu</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Kịch bản 4 bước đồng hành chuẩn tại Trung Tâm ABC -->
+      <div class="mt-10 lg:mt-12 rounded-3xl bg-gradient-to-r from-[#FFFBEB] via-orange-50/70 to-[#FFFBEB] border border-amber-200 p-6 sm:p-8 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-widest text-[#EA580C]">Quy trình chuẩn hóa</span>
+            <h3 class="font-display font-extrabold text-lg sm:text-xl text-[#78350F] mt-0.5">
+              Kịch bản 4 bước tiếp nhận &amp; đồng hành cùng học viên tại ABC
+            </h3>
+          </div>
+          <a href="#dang-ky-form" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs sm:text-sm shadow-md shadow-orange-500/20 transition-all shrink-0">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>Đặt lịch test đầu vào miễn phí</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-4 border border-amber-100 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-[#F97316] bg-orange-50 px-2.5 py-1 rounded-lg mb-2">Bước 01</span>
+            <h4 class="font-display font-bold text-sm text-[#451A03]">Đánh giá 1-1 miễn phí</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Kiểm tra nét chữ, tư thế ngồi hoặc năng lực Toán – Văn – Anh – Tin học.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amber-100 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-[#1A73E8] bg-blue-50 px-2.5 py-1 rounded-lg mb-2">Bước 02</span>
+            <h4 class="font-display font-bold text-sm text-[#451A03]">Xếp lớp đúng trình độ</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Phân nhóm sĩ số nhỏ 8–12 em với giáo án riêng cho nhóm Cơ bản &amp; Nâng cao.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amber-100 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-[#43A047] bg-emerald-50 px-2.5 py-1 rounded-lg mb-2">Bước 03</span>
+            <h4 class="font-display font-bold text-sm text-[#451A03]">Báo cáo sau mỗi buổi</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Điểm danh, ảnh bài viết và nhận xét trực tiếp của thầy cô trên ABC Learning Hub.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-amber-100 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-[#78350F] bg-amber-100 px-2.5 py-1 rounded-lg mb-2">Bước 04</span>
+            <h4 class="font-display font-bold text-sm text-[#451A03]">Kiểm tra &amp; Bứt phá</h4>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">Thi thử định kỳ, chấm chữa chi tiết từng lỗi sai để điều chỉnh lộ trình kịp thời.</p>
           </div>
         </div>
       </div>
@@ -639,57 +810,55 @@
       </div>
 
 
-      <!-- Facilities Gallery (3 không gian học tập chuẩn) -->
-      <div class="bg-[#78350F] rounded-3xl p-6 sm:p-10 text-white">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-[#FBBF24]">Không gian học tập an toàn &amp; hiện đại</span>
-            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1">Cơ sở vật chất chuẩn học đường tại Trung Tâm ABC</h3>
-          </div>
-          <p class="text-sm text-amber-100/85 max-w-md">
-            Trang bị bàn ghế chống gù điều chỉnh độ cao, ánh sáng chống cận, phòng máy tính thực hành IC3 cấu hình cao và sảnh chờ phụ huynh thoáng mát.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div class="rounded-2xl overflow-hidden relative aspect-[16/10] group">
-            <img 
-              src="images/lop-hoc.jpg" 
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button type="button"
+            onclick="openFacilityLightbox('images/lop-hoc.jpg', 'Phòng học bàn ghế chống gù & ánh sáng chuẩn chống cận', 'Không gian lớp học tiêu chuẩn cho học sinh Tiểu học & THCS')"
+            class="group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <img
+              src="images/lop-hoc.jpg"
               onerror="this.onerror=null;this.src='https://placehold.co/600x400/92400E/FFFFFF?text=Phong+Hoc+Chong+Gu';"
-              alt="Phòng luyện chữ & học văn hóa bàn ghế chống gù" 
+              alt="Phòng luyện chữ & học văn hóa bàn ghế chống gù"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4">
-              <p class="font-semibold text-sm">Phòng học bàn ghế chống gù &amp; ánh sáng chuẩn chống cận</p>
-            </div>
-          </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
 
-          <div class="rounded-2xl overflow-hidden relative aspect-[16/10] group">
-            <img 
-              src="images/thuc-hanh-ic3.jpg" 
+            <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
+              Phòng học bàn ghế chống gù &amp; ánh sáng chuẩn chống cận
+            </p>
+          </button>
+
+          <button type="button"
+            onclick="openFacilityLightbox('images/thuc-hanh-ic3.jpg', 'Phòng máy tính thực hành Tin học Quốc tế IC3', 'Máy tính cấu hình cao phục vụ thực hành IC3 Spark & GS6')"
+            class="group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <img
+              src="images/thuc-hanh-ic3.jpg"
               onerror="this.onerror=null;this.src='https://placehold.co/600x400/1A73E8/FFFFFF?text=Phong+May+Tin+Hoc+IC3';"
-              alt="Phòng máy tính thực hành Tin học Quốc tế IC3" 
+              alt="Phòng máy tính thực hành Tin học Quốc tế IC3"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4">
-              <p class="font-semibold text-sm">Phòng máy tính thực hành Tin học Quốc tế IC3</p>
-            </div>
-          </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+            
+            <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
+              Phòng máy tính thực hành Tin học Quốc tế IC3
+            </p>
+          </button>
 
-          <div class="rounded-2xl overflow-hidden relative aspect-[16/10] group">
-            <img 
-              src="images/ban-tu-van.jpg" 
+          <button type="button"
+            onclick="openFacilityLightbox('images/ban-tu-van.jpg', 'Sảnh chờ phụ huynh & quầy tư vấn học thuật', 'Khu vực đón tiếp thoáng mát, hỗ trợ trao đổi lộ trình học')"
+            class="group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <img
+              src="images/ban-tu-van.jpg"
               onerror="this.onerror=null;this.src='https://placehold.co/600x400/92400E/FFFFFF?text=Sanh+Cho+Phu+Huynh';"
-              alt="Khu vực sảnh chờ dành cho phụ huynh" 
+              alt="Khu vực sảnh chờ dành cho phụ huynh"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
             />
-            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4">
-              <p class="font-semibold text-sm">Sảnh chờ phụ huynh &amp; quầy tư vấn học thuật</p>
-            </div>
-          </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+            <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
+              Sảnh chờ phụ huynh &amp; quầy tư vấn học thuật
+            </p>
+          </button>
         </div>
-      </div>
-    </div>
+
   </section>
     <!-- ==================== KHỐI 6: TIN TỨC & SỰ KIỆN (CÓ BỘ LỌC & ĐĂNG BÀI MỚI) ==================== -->
     <section id="tin-tuc" class="py-16 md:py-24 bg-[#FFFBEB] border-t border-amber-200/70">
@@ -1151,32 +1320,55 @@
   </div>
 
 
-  <!-- ==================== MODAL TẢI ỨNG DỤNG ABC LEARNING HUB ==================== -->
-  <div id="app-choice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-amber-100 relative animate-fade-up">
-      <button type="button" onclick="closeAppModal()" aria-label="Đóng cửa sổ" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <div class="w-14 h-14 rounded-2xl bg-[#FFFBEB] border border-amber-200 flex items-center justify-center mx-auto mb-3 text-2xl text-[#F97316]">
-        <i class="fa-solid fa-mobile-screen-button"></i>
-      </div>
-      <h3 class="font-display font-extrabold text-xl text-[#78350F] mb-2">Tải App ABC Learning Hub</h3>
-      <p class="text-sm text-slate-600 mb-5">Theo dõi điểm danh, nhận xét của thầy cô và hình ảnh bài luyện chữ, điểm kiểm tra của bé mọi lúc mọi nơi:</p>
-      
-      <div class="space-y-3">
-        <a id="link-chplay-modal" href="https://play.google.com/store/apps/details?id=com.abcedu.app" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 w-full bg-[#78350F] hover:bg-[#451A03] text-white py-3 px-4 rounded-2xl font-bold transition">
+<!-- ==================== MODAL TẢI ỨNG DỤNG ABC LEARNING HUB ==================== -->
+<div id="app-choice-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+  <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border border-amber-100 relative animate-fade-up">
+    <button type="button" onclick="closeAppModal()" aria-label="Đóng cửa sổ" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <div class="w-14 h-14 rounded-2xl bg-[#FFFBEB] border border-amber-200 flex items-center justify-center mx-auto mb-3 text-2xl text-[#F97316]">
+      <i id="modal-os-icon" class="fa-solid fa-mobile-screen-button"></i>
+    </div>
+    <h3 class="font-display font-extrabold text-xl text-[#78350F] mb-1">Tải App ABC Learning Hub</h3>
+    <p id="modal-detected-os" class="text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-full py-1 px-3 inline-block mb-3">
+      Đang nhận diện thiết bị...
+    </p>
+    <p class="text-sm text-slate-600 mb-5">Theo dõi điểm danh, nhận xét của thầy cô và hình ảnh bài luyện chữ, điểm kiểm tra của bé mọi lúc mọi nơi:</p>
+
+         <div class="space-y-3">
+        <!-- 1. Android -->
+        <a id="link-chplay-modal" data-store-btn="android" href="https://play.google.com/store/apps/details?id=com.abcedu.app" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 w-full bg-[#78350F] hover:bg-[#451A03] text-white py-3 px-4 rounded-2xl font-bold transition">
           <i class="fa-brands fa-google-play text-xl text-[#FBBF24]"></i>
           <span>Tải trên Google Play (Android)</span>
         </a>
-        <a id="link-appstore-modal" href="https://apps.apple.com/us/app/abc-learning-hub/id6783284168" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 w-full bg-[#F97316] hover:bg-[#EA580C] text-white py-3 px-4 rounded-2xl font-bold transition">
+
+        <!-- 2. iOS / iPadOS -->
+        <a id="link-appstore-modal" data-store-btn="ios" href="https://apps.apple.com/us/app/abc-learning-hub/id6783284168" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 w-full bg-[#F97316] hover:bg-[#EA580C] text-white py-3 px-4 rounded-2xl font-bold transition">
           <i class="fa-brands fa-apple text-2xl text-white"></i>
           <span>Tải trên App Store (iPhone/iPad)</span>
-        </a>
+        </a>  
+        
+      </div>
+  </div>
+</div>
+
+     <!-- ==================== MODAL ZOOM ẢNH CƠ SỞ VẬT CHẤT ==================== -->
+  <div id="facility-lightbox" onclick="closeFacilityLightbox(event)"
+    class="fixed inset-0 z-[95] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="relative max-w-4xl w-full bg-slate-950 rounded-3xl overflow-hidden border border-white/15 shadow-2xl animate-fade-up">
+      <button type="button" onclick="closeFacilityLightbox()" aria-label="Đóng ảnh"
+        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <img id="facility-lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain bg-black mx-auto" />
+      <div class="p-4 sm:px-6 bg-white text-slate-800">
+        <h3 id="facility-lightbox-title" class="font-bold text-base sm:text-lg"></h3>
+        <p id="facility-lightbox-desc" class="text-xs sm:text-sm text-slate-500 mt-0.5"></p>
       </div>
     </div>
   </div>
 
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+
  
 
 
@@ -1185,6 +1377,46 @@
 
 <script src="js/config/env.js"></script>
 <script src="js/pages/home.page.js"></script>
+<script>
+  function openFacilityLightbox(src, title, desc) {
+    const modal = document.getElementById("facility-lightbox");
+    const img = document.getElementById("facility-lightbox-img");
+    const titleEl = document.getElementById("facility-lightbox-title");
+    const descEl = document.getElementById("facility-lightbox-desc");
+    if (!modal || !img) return;
+
+    img.src = src || "";
+    img.alt = title || "Ảnh cơ sở vật chất";
+    if (titleEl) titleEl.textContent = title || "";
+    if (descEl) descEl.textContent = desc || "";
+
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.classList.add("overflow-hidden");
+  }
+
+  function closeFacilityLightbox(event) {
+    const modal = document.getElementById("facility-lightbox");
+    if (!modal) return;
+    if (event && event.target !== modal) return;
+
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.classList.remove("overflow-hidden");
+  }
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      const modal = document.getElementById("facility-lightbox");
+      if (modal && !modal.classList.contains("hidden")) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+  });
+</script>
+
 
 </body>
 </html>
