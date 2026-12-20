@@ -30,40 +30,63 @@ function closeAppModal() {
 
 // Dữ liệu 4 Tab Chương trình đào tạo (Khối 3)
 const programData = {
-    'luyen-chu': {
-        badge: 'Thế mạnh truyền thống • Chuẩn Bộ GD&ĐT',
+       'luyen-chu': {
+        badge: 'Chuẩn Bộ GD&ĐT • Thế mạnh truyền thống ABC',
         badgeClass: 'bg-amber-100 text-[#78350F] border-amber-200',
-        title: 'Luyện Chữ Đẹp & Tiền Tiểu Học (4 – 12 tuổi)',
-        description: 'Hành trang vững vàng vào lớp 1, chỉnh tư thế ngồi thẳng lưng, cách cầm bút 3 ngón chuẩn xác, luyện nét thanh – nét đậm và chữ viết sáng tạo dự thi Vở sạch chữ đẹp.',
+        title: 'Luyện Chữ Đẹp & Củng Cố Kiến Thức',
+        description: 'Không chỉ rèn chữ đẹp, chương trình còn kết hợp củng cố Tiếng Việt và Toán để con viết đúng, làm bài cẩn thận và tự tin hơn.',
         outcomes: [
-            'Cầm bút đúng kỹ thuật, ngồi thẳng lưng, phòng chống cong vẹo cột sống và cận thị học đường.',
-            'Viết đúng độ cao ô ly, nối chữ mềm mại, tạo nét thanh – nét đậm bằng bút máy chuyên dụng.',
-            'Tăng tốc độ viết bài trên lớp mà chữ vẫn rõ ràng, trình bày vở sạch đẹp, khoa học.'
+            'Luyện chữ đẹp: Đúng mẫu, nét thanh – đậm đều, giữ vở sạch & tư thế ngồi chuẩn.',
+            'Tiếng Việt: Tập chép, nghe viết, luyện từ và câu, đọc hiểu & đặt câu mạch lạc.',
+            'Toán học: Vững cộng – trừ – nhân – chia, giải toán có lời văn & trình bày rõ ràng.',
+            'Rèn nề nếp: Hình thành tính kiên trì, cẩn thận và chủ động khi làm bài.'
         ],
-        duration: '3 tháng / khóa (24 buổi – 2 buổi/tuần, 60–90 phút/buổi)',
+        duration: 'T2–T6: 08:00–10:00, 15:00–17:00<br>T2–T4–T6: 18:00–19:30, 19:30–21:00<br>T3–T5–T7: 18:00–19:30, 19:30–21:00<br>T7–CN: 08:00–10:00, 15:00–17:00',
         curriculum: 'Bộ vở luyện nét chuẩn Sư phạm ABC & Bút máy ngòi mài thanh đậm',
-        schedule: 'Tối T2–T4 / T3–T5 (18:00–19:30) hoặc Thứ 7 – Chủ Nhật (09:00–10:30)',
         image: 'images/ren-chu.jpg',
         fallbackImg: 'https://placehold.co/700x500/78350F/FFFFFF?text=Luyen+Chu+Dep+ABC',
         chatTag: 'Luyện chữ đẹp & Tiền Tiểu học'
     },
-    'van-hoa-1-9': {
-        badge: 'Bám sát chương trình GDPT mới • Kèm sát 1-1',
-        badgeClass: 'bg-blue-50 text-[#1A73E8] border-blue-200',
-        title: 'Bồi Dưỡng Văn Hóa Tiểu Học & THCS (Lớp 1 – 9)',
-        description: 'Hệ thống hóa kiến thức trọng tâm 4 môn mũi nhọn: Toán – Tiếng Việt/Ngữ Văn – Tiếng Anh – Khoa học Tự nhiên; rèn tư duy giải bài tập và kỹ năng làm bài kiểm tra.',
+
+           'tieu-hoc': {
+        badge: 'Lớp 1 – Lớp 5 • Trung Tâm ABC',
+        badgeClass: 'bg-orange-100 text-[#EA580C] border-orange-200',
+        title: 'Bồi Dưỡng Kiến Thức Tiểu Học (Lớp 1 – 5)',
+        description: 'Chắc nền tảng đọc – viết – tính toán, giữ vở sạch đẹp và hình thành thói quen tự học theo từng khối lớp.',
         outcomes: [
-            'Xóa tan nỗi sợ mất gốc kiến thức, nắm chắc bản chất từng chuyên đề Toán, Văn, Anh, KHTN.',
-            'Rèn kỹ năng đọc hiểu, viết văn mạch lạc, phản xạ tiếng Anh giao tiếp & ngữ pháp chuẩn.',
-            'Phân nhóm theo năng lực thực tế (Cơ bản – Nâng cao), bứt phá điểm số qua từng kỳ thi.'
+            'Luyện chữ đẹp: Đúng mẫu, nét thanh – đậm, tư thế ngồi & cầm bút chuẩn.',
+            'Tiếng Việt & Chính tả: Đọc lưu loát, giảm lỗi sai, từ vựng & đặt câu mạch lạc.',
+            'Tập làm văn: Biết tìm ý, viết đoạn văn & bài văn rõ bố cục.',
+            'Toán học: Vững phép tính, giải toán có lời văn, bồi dưỡng khá – giỏi & hỗ trợ mất gốc.',
+            'Đồng hành 1-1: Sửa lỗi ngay trên lớp, theo dõi tiến bộ liên tục.'
         ],
-        duration: 'Linh hoạt theo học kỳ hoặc lộ trình 3 tháng (2–3 buổi/tuần)',
-        curriculum: 'Tài liệu biên soạn độc quyền Trung Tâm ABC bám sát SGK mới & Đề thi các quận',
-        schedule: 'Ca tối T2–T6 (17:30–19:00 | 19:00–20:30) & Lớp tăng cường cuối tuần',
-        image: 'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80',
-        fallbackImg: 'https://placehold.co/700x500/1A73E8/FFFFFF?text=Boi+Duong+Van+Hoa+1-9',
-        chatTag: 'Văn hóa Lớp 1 – 9'
+        duration: 'các ngày trong tuần và ',
+        curriculum: 'Giáo án Lớp 1–5 & phiếu ôn tập phân hóa ABC',
+        schedule: 'Ca chiều tối trong tuần hoặc cuối tuần tiện đưa đón',
+        image: 'images/lop-hoc.jpg',
+        fallbackImg: 'https://placehold.co/700x500/EA580C/FFFFFF?text=Tieu+Hoc+ABC',
+        chatTag: 'Bồi dưỡng kiến thức Tiểu học (Lớp 1 – 5)'
     },
+    'van-hoa-6-9': {
+        badge: 'Chuẩn GDPT mới • Kèm sát 1-1',
+        badgeClass: 'bg-blue-50 text-[#1A73E8] border-blue-200',
+        title: 'Bồi Dưỡng Văn Hóa THCS (Lớp 6 – 9)',
+        description: 'Vững kiến thức Toán, Ngữ Văn, Tiếng Anh và KHTN; rèn tư duy giải bài và bứt phá điểm số theo từng khối lớp.',
+        outcomes: [
+            'Lấy lại gốc nhanh: Nắm bản chất chuyên đề Toán, Văn, Anh, KHTN.',
+            'Kỹ năng làm bài: Đọc hiểu, viết văn mạch lạc, ngữ pháp & phản xạ Anh chuẩn.',
+            'Phân lớp theo lực học: Cơ bản – Nâng cao, ôn tập bám sát kiểm tra & thi lớp 10.',
+            'Đồng hành sát sao: Chấm chữa chi tiết, cập nhật tiến độ qua App ABC.'
+        ],
+        duration: 'Tất cả các ngày trong tuần',
+        curriculum: 'Tài liệu biên soạn ABC bám sát SGK mới & đề thi các quận',
+        schedule: 'Ca tối T2–cn (18:00–19:30 | 19:30–21:00) & lớp tăng cường cuối tuần',
+        image: 'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80',
+        fallbackImg: 'https://placehold.co/700x500/1A73E8/FFFFFF?text=Boi+Duong+THCS+6-9',
+        chatTag: 'Văn hóa THCS (Lớp 6 – 9)'
+    },
+
+
     'luyen-thi-thpt': {
         badge: 'Bứt phá điểm số • Chinh phục Đại học',
         badgeClass: 'bg-orange-50 text-[#EA580C] border-orange-200',
@@ -210,8 +233,8 @@ function renderProgramCardHTML(data, subTabsHtml = '') {
 
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100">
               <div class="text-xs text-slate-500">
-                <span class="font-bold text-slate-700 block">Lịch khai giảng dự kiến:</span>
-                <span>${data.schedule}</span>
+${data.schedule ? `<span class="text-xs text-slate-600">${data.schedule}</span>` : ''}
+
               </div>
               <button type="button" onclick="consultProgramFromTab('${data.chatTag}')" class="shrink-0 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md shadow-orange-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-comments"></i>
@@ -462,7 +485,7 @@ function renderNewsCards(filterKey = 'all') {
         const mediaHtml = buildNewsMediaHTML(post.image, post.fallbackImg, post.title, false);
 
         return `
-          <article class="shrink-0 snap-start w-[88%] sm:w-[46%] lg:w-[calc(33.333%-14px)] min-w-[290px] bg-white rounded-3xl overflow-hidden border border-amber-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group animate-fade-up">
+<article class="flex-none min-w-0 snap-start w-[85vw] max-w-[360px] sm:w-[340px] lg:w-[360px] bg-white rounded-3xl overflow-hidden border border-amber-200/80 shadow-sm flex flex-col justify-between group">
             <div>
               <div class="relative aspect-[16/10] overflow-hidden bg-amber-50">
                 ${mediaHtml}

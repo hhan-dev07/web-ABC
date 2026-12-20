@@ -3,7 +3,7 @@
 Tài liệu hướng dẫn kỹ thuật chi tiết về việc tích hợp nền tảng cơ sở dữ liệu **Supabase** vào hệ sinh thái web tĩnh của **Trung Tâm ABC** trên nền tảng **GitHub Pages**.
 
 ---
-S
+
 ## 1. TỔNG QUAN KIẾN TRÚC HỆ THỐNG
 
 ### 1.1. Mô hình Phân tách Kiến trúc
