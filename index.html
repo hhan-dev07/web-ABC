@@ -243,30 +243,31 @@
             <span class="px-3 py-1 rounded-full bg-blue-50 text-[#1A73E8] text-xs font-bold"><i class="fa-solid fa-book-open mr-1"></i> Toán • Văn • Anh • KHTN (1–12)</span>
             <span class="px-3 py-1 rounded-full bg-emerald-50 text-[#43A047] text-xs font-bold"><i class="fa-solid fa-laptop-code mr-1"></i> Tin học IC3 • Cờ vua • Võ thuật</span>
           </div>
-
-          <!-- Dual CTA Buttons + Zalo Direct -->
-          <div class="flex flex-wrap items-stretch gap-3">
+<!-- Dual CTA Buttons + Zalo Direct -->
+<div class="flex flex-col sm:flex-row sm:flex-wrap lg:flex-nowrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 max-w-md sm:max-w-none mx-auto lg:mx-0">
   <a href="#dang-ky-form"
-    class="h-14 px-6 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 shadow-md shadow-orange-500/25 transition-all whitespace-nowrap">
+    class="w-full sm:w-auto h-12 px-5 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md shadow-orange-500/20 transition-all whitespace-nowrap shrink-0">
     <span>Đăng ký học ngay</span>
     <i class="fa-solid fa-arrow-right text-sm"></i>
   </a>
 
-  <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
-    class="h-14 px-6 rounded-2xl bg-[#5B21B6] hover:bg-[#4C1D95] text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2.5 shadow-md transition-all whitespace-nowrap">
-    <span class="w-6 h-6 rounded-full bg-white text-[#5B21B6] text-[10px] font-extrabold flex items-center justify-center shrink-0">Zalo</span>
-    <span>Chat Zalo tư vấn</span>
-  </a>
+  <div class="grid grid-cols-2 sm:flex sm:items-center gap-2.5 shrink-0">
+    <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
+      class="h-12 px-4 rounded-2xl bg-white hover:bg-blue-50 text-[#0068FF] border border-blue-200 font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-all whitespace-nowrap shrink-0">
+      <span class="w-5 h-5 rounded-full bg-[#0068FF] text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">Z</span>
+      <span>Chat Zalo</span>
+    </a>
 
-  <button type="button" onclick="openSmartAppStore(event)"
-    class="h-14 px-5 rounded-2xl bg-[#78350F] hover:bg-[#451A03] text-white inline-flex items-center justify-center gap-3 shadow-md transition-all cursor-pointer whitespace-nowrap">
-    <i class="fa-brands fa-google-play text-xl text-amber-300 shrink-0"></i>
-    <span class="text-left leading-tight">
-      <span class="block text-[10px] uppercase tracking-wide text-amber-200 font-semibold">Tải App ABC Learning Hub</span>
-      <span class="block text-sm font-bold">Play &amp; App Store</span>
-    </span>
-  </button>
+    <button type="button" onclick="openSmartAppStore(event)"
+      class="h-12 px-4 rounded-2xl bg-[#FFFBEB] hover:bg-amber-100 text-[#78350F] border border-amber-300 font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm transition-all cursor-pointer whitespace-nowrap shrink-0">
+      <i class="fa-brands fa-google-play text-[#EA580C] shrink-0"></i>
+      <span>Tải App ABC</span>
+    </button>
+  </div>
 </div>
+
+
+
 
 
           <!-- Trust Micro-items -->
@@ -352,7 +353,7 @@
                   <i class="fa-solid fa-circle-xmark"></i>
                   Rào cản #1: Nét chữ &amp; Tư thế
                 </span>
-                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-rose-600 border border-rose-200">4 – 12 tuổi</span>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-rose-600 border border-rose-200">4 – 11 tuổi</span>
               </div>
               <p class="text-[#451A03] font-bold text-sm sm:text-base mb-2.5">
                 Con viết chậm, mỏi tay và dễ hình thành thói quen sai ngay từ Tiểu học:
@@ -838,55 +839,53 @@
         </div>
       </div>
 
+<div id="facility-carousel" class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth">
+  <button type="button"
+    onclick="openFacilityLightbox('images/lop-hoc.jpg', 'Phòng học bàn ghế chống gù & ánh sáng chuẩn chống cận', 'Không gian lớp học tiêu chuẩn cho học sinh Tiểu học & THCS')"
+    class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+    <img
+      src="images/lop-hoc.jpg"
+      onerror="this.onerror=null;this.src='https://placehold.co/600x400/92400E/FFFFFF?text=Phong+Hoc+Chong+Gu';"
+      alt="Phòng luyện chữ & học văn hóa bàn ghế chống gù"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+    <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
+      Phòng học bàn ghế chống gù &amp; ánh sáng chuẩn chống cận
+    </p>
+  </button>
 
-              <div id="facility-carousel" class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth">
-          <button type="button"
-            onclick="openFacilityLightbox('images/lop-hoc.jpg', 'Phòng học bàn ghế chống gù & ánh sáng chuẩn chống cận', 'Không gian lớp học tiêu chuẩn cho học sinh Tiểu học & THCS')"
-            class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300"
-            <img
-              src="images/lop-hoc.jpg"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x400/92400E/FFFFFF?text=Phong+Hoc+Chong+Gu';"
-              alt="Phòng luyện chữ & học văn hóa bàn ghế chống gù"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+  <button type="button"
+    onclick="openFacilityLightbox('images/thuc-hanh-ic3.jpg', 'Phòng máy tính thực hành Tin học Quốc tế IC3', 'Máy tính cấu hình cao phục vụ thực hành IC3 Spark & GS6')"
+    class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+    <img
+      src="images/thuc-hanh-ic3.jpg"
+      onerror="this.onerror=null;this.src='https://placehold.co/600x400/1A73E8/FFFFFF?text=Phong+May+Tin+Hoc+IC3';"
+      alt="Phòng máy tính thực hành Tin học Quốc tế IC3"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+    <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
+      Phòng máy tính thực hành Tin học Quốc tế IC3
+    </p>
+  </button>
 
-            <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
-              Phòng học bàn ghế chống gù &amp; ánh sáng chuẩn chống cận
-            </p>
-          </button>
+  <button type="button"
+    onclick="openFacilityLightbox('images/ban-tu-van.jpg', 'Sảnh chờ phụ huynh & quầy tư vấn học thuật', 'Khu vực đón tiếp thoáng mát, hỗ trợ trao đổi lộ trình học')"
+    class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300">
+    <img
+      src="images/ban-tu-van.jpg"
+      onerror="this.onerror=null;this.src='https://placehold.co/600x400/92400E/FFFFFF?text=Sanh+Cho+Phu+Huynh';"
+      alt="Khu vực sảnh chờ dành cho phụ huynh"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+    <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
+      Sảnh chờ phụ huynh &amp; quầy tư vấn học thuật
+    </p>
+  </button>
+</div>
 
-          <button type="button"
-            onclick="openFacilityLightbox('images/thuc-hanh-ic3.jpg', 'Phòng máy tính thực hành Tin học Quốc tế IC3', 'Máy tính cấu hình cao phục vụ thực hành IC3 Spark & GS6')"
-                        class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300"
-            <img
-              src="images/thuc-hanh-ic3.jpg"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x400/1A73E8/FFFFFF?text=Phong+May+Tin+Hoc+IC3';"
-              alt="Phòng máy tính thực hành Tin học Quốc tế IC3"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
-            
-            <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
-              Phòng máy tính thực hành Tin học Quốc tế IC3
-            </p>
-          </button>
-
-          <button type="button"
-            onclick="openFacilityLightbox('images/ban-tu-van.jpg', 'Sảnh chờ phụ huynh & quầy tư vấn học thuật', 'Khu vực đón tiếp thoáng mát, hỗ trợ trao đổi lộ trình học')"
-            class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-[calc(33.333%-14px)] min-w-[280px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-300"
-            <img
-              src="images/ban-tu-van.jpg"
-              onerror="this.onerror=null;this.src='https://placehold.co/600x400/92400E/FFFFFF?text=Sanh+Cho+Phu+Huynh';"
-              alt="Khu vực sảnh chờ dành cho phụ huynh"
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
-            <p class="absolute bottom-3 left-4 right-4 font-semibold text-sm text-white">
-              Sảnh chờ phụ huynh &amp; quầy tư vấn học thuật
-            </p>
-          </button>
-        </div>
 
   </section>
     <!-- ==================== KHỐI 6: TIN TỨC & SỰ KIỆN (CÓ BỘ LỌC & ĐĂNG BÀI MỚI) ==================== -->
@@ -935,10 +934,9 @@
           Phụ huynh nói gì &amp; Bảng vàng thành tích học viên ABC
         </h2>
       </div>
-
       <!-- Bảng Vàng Thành Tích Nổi Bật -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-        <div class="bg-white rounded-2xl p-5 border border-amber-200/80 shadow-sm text-center">
+      <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 pb-3 scroll-smooth mb-12 lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+        <div class="shrink-0 snap-start w-[72%] sm:w-[46%] lg:w-auto bg-white rounded-2xl p-5 border border-amber-200/80 shadow-sm text-center">
           <div class="w-11 h-11 rounded-xl bg-amber-100 text-[#F59E0B] flex items-center justify-center text-xl mx-auto mb-2.5">
             <i class="fa-solid fa-award"></i>
           </div>
@@ -946,7 +944,7 @@
           <p class="text-xs font-semibold text-slate-600 mt-1">Giải Vở sạch chữ đẹp cấp Quận &amp; Thành phố</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-blue-100 shadow-sm text-center">
+        <div class="shrink-0 snap-start w-[72%] sm:w-[46%] lg:w-auto bg-white rounded-2xl p-5 border border-blue-100 shadow-sm text-center">
           <div class="w-11 h-11 rounded-xl bg-blue-50 text-[#1A73E8] flex items-center justify-center text-xl mx-auto mb-2.5">
             <i class="fa-solid fa-chart-line"></i>
           </div>
@@ -954,7 +952,7 @@
           <p class="text-xs font-semibold text-slate-600 mt-1">Học sinh đạt điểm Giỏi Toán – Văn – Anh – KHTN</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm text-center">
+        <div class="shrink-0 snap-start w-[72%] sm:w-[46%] lg:w-auto bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm text-center">
           <div class="w-11 h-11 rounded-xl bg-emerald-50 text-[#43A047] flex items-center justify-center text-xl mx-auto mb-2.5">
             <i class="fa-solid fa-certificate"></i>
           </div>
@@ -962,7 +960,7 @@
           <p class="text-xs font-semibold text-slate-600 mt-1">Tỷ lệ đỗ chứng chỉ Tin học Quốc tế IC3 ngay lần đầu</p>
         </div>
 
-        <div class="bg-white rounded-2xl p-5 border border-orange-100 shadow-sm text-center">
+        <div class="shrink-0 snap-start w-[72%] sm:w-[46%] lg:w-auto bg-white rounded-2xl p-5 border border-orange-100 shadow-sm text-center">
           <div class="w-11 h-11 rounded-xl bg-orange-50 text-[#F97316] flex items-center justify-center text-xl mx-auto mb-2.5">
             <i class="fa-solid fa-medal"></i>
           </div>
@@ -971,10 +969,10 @@
         </div>
       </div>
 
-      <!-- Lưới 3 Thẻ Nhận Xét Phụ Huynh (Được đóng thẻ hoàn chỉnh trước khi mở khối Đăng Ký Học) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+
+            <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth mb-16 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
         <!-- Review 1: Chị Thu Hương -->
-        <div class="bg-white p-6 rounded-3xl border border-amber-200/70 shadow-sm flex flex-col justify-between">
+        <div class="shrink-0 snap-start w-[86%] sm:w-[70%] md:w-auto bg-white p-6 rounded-3xl border border-amber-200/70 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-1 text-[#F59E0B] text-sm">
@@ -996,7 +994,7 @@
         </div>
 
         <!-- Review 2: Anh Minh Tuấn -->
-        <div class="bg-white p-6 rounded-3xl border border-amber-200/70 shadow-sm flex flex-col justify-between">
+        <div class="shrink-0 snap-start w-[86%] sm:w-[70%] md:w-auto bg-white p-6 rounded-3xl border border-amber-200/70 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-1 text-[#F59E0B] text-sm">
@@ -1018,7 +1016,7 @@
         </div>
 
         <!-- Review 3: Chị Ngọc Lan -->
-        <div class="bg-white p-6 rounded-3xl border border-amber-200/70 shadow-sm flex flex-col justify-between">
+        <div class="shrink-0 snap-start w-[86%] sm:w-[70%] md:w-auto bg-white p-6 rounded-3xl border border-amber-200/70 shadow-sm flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-1 text-[#F59E0B] text-sm">
@@ -1040,6 +1038,7 @@
         </div>
       </div>
 
+
       <!-- Khối Đăng Ký Học Độc Lập Toàn Chiều Ngang (Chuẩn theo ảnh mẫu) -->
       <div id="dang-ky-form" class="w-full bg-gradient-to-br from-[#78350F] via-[#92400E] to-[#EA580C] rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
@@ -1053,7 +1052,8 @@
             </h3>
             <p class="text-white/95 text-sm sm:text-base leading-relaxed">
               Chuyên viên học thuật <strong class="text-[#FBBF24]">Trung Tâm ABC</strong> sẽ liên hệ trong vòng 15 phút để tư vấn lịch học chi tiết, đánh giá năng lực đầu vào và xếp lớp phù hợp nhất cho con.
-            <div class="space-y-4 text-white">
+            <div class="space-y-4 text-white"> 
+              </p>
 
     <div class="space-y-2">
         <h3 class="text-lg font-bold text-[#FBBF24] leading-snug">
@@ -1317,7 +1317,8 @@
 
       <!-- Dòng bản quyền dưới cùng -->
       <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-amber-200/80 gap-2">
-        <p>© 2026 Trung Tâm Luyện Chữ Đẹp &amp; Bồi Dưỡng Văn Hóa ABC. Bảo lưu mọi quyền.</p>
+<p>© <span id="current-year">2026</span> Trung Tâm Luyện Chữ Đẹp &amp; Bồi Dưỡng Văn Hóa ABC. Bảo lưu mọi quyền.</p>
+
         <p>Dạy Thành Tâm - Học Thành Tài • Đồng bộ hệ thống ABC Learning Hub.</p>
       </div>
     </div>

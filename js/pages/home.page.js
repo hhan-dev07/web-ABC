@@ -87,17 +87,18 @@ const programData = {
     },
 
 
-    'luyen-thi-thpt': {
-        badge: 'Bứt phá điểm số • Chinh phục Đại học',
+        'luyen-thi-thpt': {
+        badge: 'Lớp 10 – 12 • Thi THPT',
         badgeClass: 'bg-orange-50 text-[#EA580C] border-orange-200',
-        title: 'Luyện Thi & Chuyên Sâu THPT (Lớp 10 – 12)',
-        description: 'Ôn luyện chuyên sâu các môn Toán – Ngữ Văn – Tiếng Anh – Khoa học Tự nhiên (Vật Lý, Hóa Học, Sinh Học), rèn chiến thuật giải nhanh trắc nghiệm và viết luận.',
+        title: 'Bồi Dưỡng THPT (Lớp 10 – 12)',
+        description: 'Vững 6 môn trọng tâm (Toán, Anh, Văn, Lý, Hóa, Sinh) và tự tin chinh phục kỳ thi THPT.',
         outcomes: [
-            'Hệ thống hóa toàn bộ chuyên đề trọng tâm lớp 10, 11, 12 bằng sơ đồ tư duy cô đọng.',
-            'Thành thạo kỹ thuật phân tích đề, tối ưu thời gian làm bài thi học kỳ & thi Tốt nghiệp THPT.',
-            'Thi thử định kỳ hàng tháng với cấu trúc chuẩn đề thi mới, chấm chữa chi tiết từng lỗi sai.'
+            'Toán & KHTN: Chắc bản chất, giải nhanh trắc nghiệm & vận dụng cao.',
+            'Văn & Anh: Viết luận mạch lạc, đọc hiểu chuẩn, tăng tốc làm bài.',
+            'Luyện đề sát thực tế: Chữa lỗi theo từng chuyên đề, phân bổ thời gian.',
+            'Kèm sát lực học: Chia nhóm phù hợp, theo dõi tiến độ định kỳ.'
         ],
-        duration: 'Lộ trình theo học kỳ hoặc khóa luyện đề chuyên sâu 3–6 tháng',
+        duration: 'Tất cả các ngày trong tuần',
         curriculum: 'Bộ chuyên đề luyện thi THPT Trung Tâm ABC & Ngân hàng đề chuẩn hóa',
         schedule: 'Ca tối T2–T6 (19:00–20:30) & Chiều Thứ 7 – Chủ Nhật (14:00–17:00)',
         image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
@@ -120,10 +121,10 @@ const programData = {
                     'Rèn luyện khả năng quan sát đa chiều, tính toán trước nhiều nước đi và kiểm soát cảm xúc.',
                     'Cơ hội tham gia giao lưu cọ xát và thi đấu các giải Cờ vua học đường cấp Quận/Thành phố.'
                 ],
-                duration: '3 tháng / khóa (24 buổi – 2 buổi/tuần, 90 phút/buổi)',
+                duration: 'từ thứ 2 đến chủ nhật hàng tuần',
                 curriculum: 'Giáo trình Cờ vua thiếu nhi chuẩn Liên đoàn Cờ Việt Nam',
                 schedule: 'Sáng/Chiều Thứ 7 – Chủ Nhật (08:30–10:00 hoặc 15:30–17:00)',
-                image: 'images/co-vua.jpg',
+                image: 'images/covua.jpg',
                 fallbackImg: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=700&q=80',
                 chatTag: 'Năng khiếu - Cờ vua'
             },
@@ -136,7 +137,7 @@ const programData = {
                     'Trang bị kỹ năng thoát hiểm, tự vệ an toàn trong các tình huống thực tế.',
                     'Xây dựng tác phong lễ phép, tính kỷ luật và tinh thần vượt khó kiên cường.'
                 ],
-                duration: '3 tháng / khóa (24 buổi – 2 buổi/tuần, thực hành 100% tại võ đường)',
+                duration: 'từ thứ 2 đến chủ nhật hàng tuần',
                 curriculum: 'Giáo án huấn luyện Võ thuật thiếu nhi chuẩn Quốc gia',
                 schedule: 'Tối Thứ 3 – Thứ 5 (18:00–19:30) hoặc Sáng Thứ 7 – Chủ Nhật',
                 image: 'images/vo-thuat.jpg',
@@ -152,15 +153,15 @@ const programData = {
                     'Phát triển khả năng quan sát tinh tế, sự khéo léo của đôi tay và tư duy sáng tạo độc lập.',
                     'Hoàn thiện các tác phẩm trưng bày triển lãm cuối khóa và lưu giữ hồ sơ nghệ thuật cá nhân.'
                 ],
-                duration: '3 tháng / khóa (24 buổi – 2 buổi/tuần, đã bao gồm họa cụ cơ bản)',
+                duration:'từ thứ 2 đến chủ nhật hàng tuần',
                 curriculum: 'Giáo trình Mỹ thuật sáng tạo thiếu nhi theo từng độ tuổi',
                 schedule: 'Sáng/Chiều Thứ 7 – Chủ Nhật (09:00–10:30 hoặc 14:00–15:30)',
-                image: 'images/hoi-hoa.jpg',
+                image: 'images/mithuat.jpg',
                 fallbackImg: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80',
                 chatTag: 'Năng khiếu - Hội họa'
             },
             'kick-boxing': {
-                tabLabel: '🥊 Kickboxing',
+                tabLabel: '🥊 MMA',
                 title: 'Bộ Môn Kickboxing Trẻ Em & Thanh Thiếu Niên',
                 description: 'Bộ môn vận động cường độ cao giúp rèn sức bền tim mạch, giải phóng năng lượng tích cực, tăng tốc độ phản xạ và sự linh hoạt toàn thân.',
                 outcomes: [
@@ -168,10 +169,10 @@ const programData = {
                     'Nắm vững kỹ thuật di chuyển, đấm – đá cơ bản an toàn với dụng cụ bảo hộ đạt chuẩn.',
                     'Giúp học sinh năng động, tự tin, giảm thời gian sử dụng thiết bị điện tử.'
                 ],
-                duration: '3 tháng / khóa (24 buổi – 2 buổi/tuần, huấn luyện theo nhóm nhỏ)',
+                duration:'từ thứ 2 đến chủ nhật hàng tuần',
                 curriculum: 'Giáo án thể lực & Kickboxing trẻ em chuẩn an toàn học đường',
                 schedule: 'Tối Thứ 2 – Thứ 4 (18:00–19:30) hoặc Chiều Thứ 7 – Chủ Nhật',
-                image: 'images/kick-boxing.jpg',
+                image: 'images/mma.jpg',
                 fallbackImg: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=700&q=80',
                 chatTag: 'Năng khiếu - Kickboxing'
             },
@@ -184,10 +185,10 @@ const programData = {
                     'Hiểu biết về an toàn Internet, bảo mật thông tin và kỹ năng công dân số văn minh.',
                     'Ôn luyện sát đề thi thật, tự tin chinh phục chứng chỉ Quốc tế IC3 có giá trị vô thời hạn.'
                 ],
-                duration: '3 tháng / khóa (24 buổi – 2 buổi/tuần, thực hành 100% trên máy)',
+                duration: 'từ thứ 2 đến chủ nhật hàng tuần',
                 curriculum: 'Giáo trình IC3 Spark & IC3 GS6 chuẩn Certiport (Hoa Kỳ)',
                 schedule: 'Sáng/Chiều Thứ 7 – Chủ Nhật hoặc Tối T3–T5 (18:00–19:30)',
-                image: 'images/thuc-hanh-ic3.jpg',
+                image: 'images/tinhoc.jpg',
                 fallbackImg: 'https://placehold.co/700x500/1A73E8/FFFFFF?text=Tin+Hoc+Quoc+Te+IC3',
                 chatTag: 'Năng khiếu - Tin học IC3'
             }
@@ -222,7 +223,7 @@ function renderProgramCardHTML(data, subTabsHtml = '') {
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div class="bg-[#FFFBEB] p-4 rounded-2xl border border-amber-200/70">
-                <p class="text-xs font-bold text-[#78350F] uppercase"><i class="fa-regular fa-clock text-[#F97316] mr-1"></i> Thời lượng học</p>
+                <p class="text-xs font-bold text-[#78350F] uppercase"><i class="fa-regular fa-clock text-[#F97316] mr-1"></i>lịch Học</p>
                 <p class="text-sm font-semibold text-slate-800 mt-1">${data.duration}</p>
               </div>
               <div class="bg-[#FFFBEB] p-4 rounded-2xl border border-amber-200/70">
@@ -252,7 +253,7 @@ ${data.schedule ? `<span class="text-xs text-slate-600">${data.schedule}</span>`
                 </div>
                 <div>
                   <p class="font-bold text-xs text-[#78350F]">Đồng bộ tiến độ trên App ABC Learning Hub</p>
-                  <p class="text-[11px] text-slate-500">Cập nhật điểm danh, bài viết mẫu &amp; nhận xét của giáo viên sau mỗi buổi</p>
+                  <p class="text-[11px] text-slate-500">Cập nhật điểm danh, bài viết mẫu &amp; nhận xét của giáo viên sau mỗi tháng</p>
                 </div>
               </div>
             </div>
@@ -616,7 +617,7 @@ const faqKnowledgeBase = [
         id: 'faq_2',
         shortLabel: '2. Mức học phí tham khảo?',
         question: 'Mức học phí tại trung tâm được tính như thế nào?',
-        answer: 'Dạ học phí tại ABC dao động từ <strong>650.000đ – 1.450.000đ/tháng</strong> tùy theo cấp học (Tiểu học, THCS, THPT) và số buổi đăng ký/tuần. Ba/Mẹ đăng ký combo từ 2 môn trở lên (VD: Luyện chữ + Toán/Anh hoặc Văn hóa + Năng khiếu) sẽ được <strong>ưu đãi giảm 15% học phí</strong> ạ!',
+        answer: 'Dạ học phí tại ABC dao động từ <strong>550.000đ – 1.450.000đ/tháng</strong> tùy theo cấp học (Tiểu học, THCS, THPT) .',
         keywords: ['học phí', 'bao nhiêu tiền', 'giá', 'chi phí', 'ưu đãi', 'giảm giá']
     },
     {
@@ -1298,23 +1299,25 @@ const teachersList = [
         image: 'images/nguyenvuquoctoan.jpg',
         fallbackImg: 'https://placehold.co/600x450/EA580C/FFFFFF?text=Thay+Nguyen+Vu+Quoc+Toan'
     },
-    {
+      {
         id: 'gv-4',
         category: 'chu-dep',
-        subjectLabel: 'Luyện Chữ Đẹp & Tiểu Học',
-        badge: '10+ Năm Kinh Nghiệm',
+        subjectLabel: 'Giáo Dục Tiểu Học',
+        badge: 'Giảng Viên Chuyên Môn',
         badgeClass: 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white',
         themeColor: 'text-[#F97316]',
         boxBg: 'bg-[#FFFBEB] border-amber-100 text-amber-950',
         icon: 'fa-solid fa-graduation-cap text-[#F97316]',
         name: 'Thầy Đống Đức Thắng',
-        degree: 'Cử nhân Sư phạm Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
-        summary: 'Hơn 10 năm trực tiếp giảng dạy và rèn chữ đẹp cho học sinh Tiểu học. Chuyên gia chỉnh tư thế ngồi, cách cầm bút 3 ngón và là Tổng quản lý Trung Tâm ABC.',
-        bio: `Thầy Đống Đức Thắng tốt nghiệp Cử nhân Sư phạm Giáo dục Tiểu học tại Trường Đại học Sư phạm TP.HCM và hiện đảm nhiệm vai trò Tổng quản lý chuyên môn tại Trung Tâm ABC.
+        degree: 'Cử nhân Đại học Sư phạm TP.HCM – Chuyên ngành Giáo dục Tiểu học',
+        summary: 'Chú trọng xây dựng nền tảng kiến thức Tiểu học vững chắc, phát triển kỹ năng đọc, viết, trình bày và tư duy Toán học; rèn sự tự giác, tính kỷ luật và niềm yêu thích học tập.',
+        bio: `Thầy Đống Đức Thắng tốt nghiệp Cử nhân Đại học Sư phạm TP.HCM – Chuyên ngành Giáo dục Tiểu học, đảm nhiệm vai trò Giảng viên chuyên môn tại Trung Tâm ABC.
 
-        Với hơn 10 năm trực tiếp giảng dạy và rèn chữ đẹp cho học sinh Tiền Tiểu học và Tiểu học, thầy là chuyên gia trong việc chỉnh sửa tư thế ngồi chuẩn, cách cầm bút 3 ngón đúng kỹ thuật và phương pháp luyện viết đẹp – viết nhanh không mỏi tay.
+Với kinh nghiệm giảng dạy và đồng hành cùng học sinh tiểu học, thầy luôn chú trọng xây dựng nền tảng kiến thức vững chắc, rèn luyện tính cẩn thận và hình thành những thói quen học tập tích cực cho từng em.
 
-        Phương pháp của thầy kết hợp sự kiên nhẫn, khích lệ tâm lý lứa tuổi nhỏ giúp các bé yêu thích việc rèn chữ, hình thành tính cẩn thận, nề nếp ngay từ những nét bút đầu tiên.`,
+Trong quá trình giảng dạy, thầy đặc biệt quan tâm đến việc phát triển kỹ năng đọc, viết, trình bày và tư duy Toán học. Thầy luôn quan niệm rằng mỗi học sinh có khả năng tiếp thu và tốc độ phát triển khác nhau; vì vậy, phương pháp giảng dạy được điều chỉnh phù hợp với từng em, kết hợp giữa sự nghiêm túc, kiên nhẫn và khích lệ để các em tự tin hơn.
+
+Không chỉ dạy kiến thức, thầy còn mong muốn giúp mỗi học sinh hình thành sự tự giác, tính kỷ luật và niềm yêu thích học tập.`,
         image: 'images/dong-duc-thang.jpg',
         fallbackImg: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80'
     },
@@ -1630,6 +1633,10 @@ function scrollSolutionsCarousel(direction) {
   const el = document.getElementById("solutions-carousel");
   if (!el) return;
   el.scrollBy({ left: direction * el.clientWidth * 0.85, behavior: "smooth" });
+}
+const yearEl = document.getElementById('current-year');
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
 }
 
 
