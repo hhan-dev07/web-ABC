@@ -6,9 +6,9 @@ import { isSafeUrl } from '../shared/utils/media-url.js';
 import { animateActivePill, animateCardsEntrance, animateModalOpen } from './animations.js';
 
 const ACTIVE_FILTER_CLASS =
-  'teacher-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#F97316] text-white shadow-sm transition-all cursor-pointer';
+  'teacher-filter-btn px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-[#1F1610] text-white transition-colors cursor-pointer';
 const INACTIVE_FILTER_CLASS =
-  'teacher-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFFBEB] text-[#78350F] border border-amber-200 hover:bg-amber-100 transition-all cursor-pointer';
+  'teacher-filter-btn px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-[#FAF8F4] text-[#5C5147] border border-[#E7DFD3] hover:text-[#1F1610] transition-colors cursor-pointer';
 
 let teachers = [...defaultStaticTeachers];
 let currentTeacherFilter = 'all';
@@ -20,7 +20,7 @@ function renderTeacherSkeleton(count = 4) {
 
   grid.innerHTML = Array.from({ length: count })
     .map(() => `
-      <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] bg-white rounded-3xl overflow-hidden border border-amber-100 shadow-card" aria-hidden="true">
+      <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] bg-[#FAF8F4] rounded-2xl overflow-hidden border border-[#E7DFD3]" aria-hidden="true">
         <div class="h-64 skeleton-shimmer"></div>
         <div class="p-5 space-y-3">
           <div class="h-3 w-24 rounded-full skeleton-shimmer"></div>
@@ -62,46 +62,46 @@ export function renderTeachersGrid() {
         const fallbackAttr = safeFallback ? ` data-fallback-src="${escapeAttr(safeFallback)}"` : '';
 
         return `
-          <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] bg-white rounded-3xl overflow-hidden shadow-lg shadow-amber-900/5 border border-amber-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
+          <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] bg-[#FAF8F4] rounded-2xl overflow-hidden border border-[#E7DFD3] hover:shadow-soft transition-shadow duration-300 group flex flex-col justify-between">
             <div>
-              <div data-teacher-detail="${escapeAttr(teacher.id)}" role="button" tabindex="0" class="relative h-64 overflow-hidden bg-[#FFFBEB] cursor-pointer">
+              <div data-teacher-detail="${escapeAttr(teacher.id)}" role="button" tabindex="0" class="relative h-64 overflow-hidden bg-[#F3EDE2] cursor-pointer">
                 <img
                   src="${escapeAttr(safeImg)}"${fallbackAttr}
                   alt="${escapeAttr(teacher.name)}"
-                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 />
-                <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/85 text-[#78350F] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm" title="Phóng to hồ sơ">
-                  <i class="fa-solid fa-expand text-xs"></i>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#16100C]/65 via-transparent to-transparent"></div>
+                <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#1F1610] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm" title="Xem hồ sơ">
+                  <i class="fa-solid fa-expand text-[10px]"></i>
                 </div>
                 <div class="absolute bottom-3 left-3 right-3">
-                  <span class="inline-block max-w-full truncate ${escapeAttr(teacher.badgeClass)} text-[11px] font-bold px-3 py-1 rounded-full shadow">
+                  <span class="inline-block max-w-full truncate bg-white/95 text-[#1F1610] text-[10.5px] font-semibold px-3 py-1 rounded-full">
                     ${escapeHtml(teacher.badge)}
                   </span>
                 </div>
               </div>
 
               <div class="p-5 pb-3">
-                <p class="text-[11px] font-bold uppercase tracking-wider ${escapeAttr(teacher.themeColor)} mb-1">${escapeHtml(teacher.subjectLabel)}</p>
-                <h3 data-teacher-detail="${escapeAttr(teacher.id)}" class="font-display font-extrabold text-lg text-[#78350F] group-hover:text-[#EA580C] transition-colors mb-2 cursor-pointer">
+                <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#C2410C] mb-1.5">${escapeHtml(teacher.subjectLabel)}</p>
+                <h3 data-teacher-detail="${escapeAttr(teacher.id)}" class="font-serif font-semibold text-[19px] text-[#1F1610] group-hover:text-[#C2410C] transition-colors mb-2.5 cursor-pointer leading-snug">
                   ${escapeHtml(teacher.name)}
                 </h3>
-                <div class="flex items-start gap-2 text-xs font-medium mb-3 p-2.5 rounded-xl border ${escapeAttr(teacher.boxBg)}">
-                  <i class="${escapeAttr(teacher.icon)} mt-0.5 shrink-0"></i>
-                  <span class="line-clamp-2">${escapeHtml(teacher.degree)}</span>
-                </div>
-                <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                <p class="text-xs font-medium text-[#5C5147] mb-3 pb-3 border-b border-[#E7DFD3] line-clamp-2">
+                  ${escapeHtml(teacher.degree)}
+                </p>
+                <p class="text-xs text-[#5C5147] leading-relaxed line-clamp-3">
                   ${escapeHtml(teacher.summary)}
                 </p>
               </div>
             </div>
 
-            <div class="px-5 pb-5 pt-3 mt-2 border-t border-slate-100 flex items-center justify-between">
-              <button type="button" data-teacher-detail="${escapeAttr(teacher.id)}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#78350F] transition-colors cursor-pointer">
-                <span>Xem chi tiết</span>
-                <i class="fa-solid fa-arrow-right text-xs"></i>
+            <div class="px-5 pb-5 pt-3 mt-1 flex items-center justify-between">
+              <button type="button" data-teacher-detail="${escapeAttr(teacher.id)}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F1610] hover:text-[#C2410C] transition-colors cursor-pointer">
+                <span>Xem hồ sơ</span>
+                <i class="fa-solid fa-arrow-right text-[10px]"></i>
               </button>
-              <a href="#dang-ky-form" class="text-xs font-semibold text-slate-500 hover:text-[#F97316] transition-colors">
-                Đăng ký học
+              <a href="#dang-ky-form" class="text-xs font-medium text-[#8C7F72] hover:text-[#C2410C] transition-colors">
+                Đăng ký
               </a>
             </div>
           </div>
@@ -161,7 +161,7 @@ export function openTeacherDetail(teacherId) {
   body.innerHTML = `
     <div class="grid grid-cols-1 sm:grid-cols-5 gap-6 p-6 sm:p-8 pt-2">
       <div class="sm:col-span-2">
-        <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-[#FFFBEB] border border-amber-200 shadow-md">
+        <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-[#FAF8F4] border border-[#E7DFD3]">
           <img
             src="${escapeAttr(safeImg)}"${fallbackAttr}
             alt="${escapeAttr(teacher.name)}"
@@ -169,7 +169,7 @@ export function openTeacherDetail(teacherId) {
           />
         </div>
         <div class="mt-3 text-center">
-          <span class="inline-block ${escapeAttr(teacher.badgeClass)} text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+          <span class="inline-block bg-[#FAF8F4] border border-[#E7DFD3] text-[#1F1610] text-xs font-semibold px-3.5 py-1.5 rounded-full">
             ${escapeHtml(teacher.badge)}
           </span>
         </div>
@@ -177,25 +177,25 @@ export function openTeacherDetail(teacherId) {
 
       <div class="sm:col-span-3 flex flex-col justify-between space-y-4">
         <div class="space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider ${escapeAttr(teacher.themeColor)}">${escapeHtml(teacher.subjectLabel)}</p>
-          <h3 class="font-display font-extrabold text-2xl text-[#78350F]">${escapeHtml(teacher.name)}</h3>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#C2410C]">${escapeHtml(teacher.subjectLabel)}</p>
+          <h3 class="font-serif font-semibold text-2xl sm:text-3xl text-[#1F1610]">${escapeHtml(teacher.name)}</h3>
 
-          <div class="flex items-start gap-2.5 text-xs sm:text-sm font-semibold p-3 rounded-xl border ${escapeAttr(teacher.boxBg)}">
-            <i class="${escapeAttr(teacher.icon)} mt-0.5 shrink-0"></i>
+          <div class="flex items-start gap-2.5 text-xs sm:text-sm font-medium p-3.5 rounded-xl border border-[#E7DFD3] bg-[#FAF8F4] text-[#5C5147]">
+            <i class="fa-solid fa-graduation-cap text-[#C2410C] mt-0.5 shrink-0"></i>
             <span>${escapeHtml(teacher.degree)}</span>
           </div>
 
-          <div class="pt-2 border-t border-slate-100 space-y-2.5">
+          <div class="pt-2 border-t border-[#E7DFD3] space-y-2.5">
             ${bioParagraphs}
           </div>
         </div>
 
-        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
-          <a href="#dang-ky-form" data-action="close-teacher-modal" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all">
+        <div class="pt-4 border-t border-[#E7DFD3] flex flex-wrap items-center gap-3">
+          <a href="#dang-ky-form" data-action="close-teacher-modal" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#C2410C] hover:bg-[#EA580C] text-white font-semibold text-sm transition-colors">
             <span>Đăng ký học với Thầy/Cô</span>
             <i class="fa-solid fa-arrow-right text-xs"></i>
           </a>
-          <button type="button" data-action="close-teacher-modal" class="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors cursor-pointer">
+          <button type="button" data-action="close-teacher-modal" class="px-4 py-2.5 rounded-full bg-[#FAF8F4] hover:bg-[#F3EDE2] text-[#1F1610] border border-[#E7DFD3] font-medium text-sm transition-colors cursor-pointer">
             Đóng
           </button>
         </div>

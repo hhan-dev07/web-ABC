@@ -12,7 +12,7 @@ function applyDetectedOS() {
   const btnIcon = document.getElementById('smart-app-btn-icon');
   const btnText = document.getElementById('smart-app-btn-text');
   if (btnIcon && osInfo.iconClass) {
-    btnIcon.className = `${osInfo.iconClass} text-sm text-[#F97316]`;
+    btnIcon.className = `${osInfo.iconClass} text-xs text-[#C2410C]`;
   }
   if (btnText) {
     if (osInfo.os === 'android') btnText.textContent = 'Tải trên Google Play';
@@ -38,7 +38,7 @@ function applyDetectedOS() {
   storeButtons.forEach((btn) => {
     const isMatch = btn.dataset.storeBtn === osInfo.os;
     btn.classList.toggle('ring-4', isMatch);
-    btn.classList.toggle('ring-amber-300', isMatch);
+    btn.classList.toggle('ring-[#C2410C]/35', isMatch);
     btn.classList.toggle('scale-[1.02]', isMatch);
   });
 

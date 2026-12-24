@@ -34,7 +34,7 @@ function appendBotMessage(htmlContent, quickReplies = []) {
             ? `data-chat-faq="${escapeAttr(btn.action)}"`
             : `data-chat-action="${escapeAttr(btn.action)}"`;
           return `<button type="button" ${dataAttr} data-chat-label="${escapeAttr(btn.label)}"
-                    class="text-[11px] font-semibold bg-white hover:bg-[#78350F] text-[#78350F] hover:text-white border border-amber-300 px-2.5 py-1.5 rounded-full transition-colors text-left shadow-xs cursor-pointer">
+                    class="text-[11px] font-medium bg-white hover:bg-[#1F1610] text-[#1F1610] hover:text-white border border-[#E7DFD3] px-3 py-1.5 rounded-full transition-colors text-left cursor-pointer">
                     ${escapeHtml(btn.label)}
                   </button>`;
         }).join('')}
@@ -46,9 +46,9 @@ function appendBotMessage(htmlContent, quickReplies = []) {
   wrapper.innerHTML = `
     <img src="${MINH_AVATAR}"
          data-fallback-src="${MINH_FALLBACK}"
-         alt="Thầy Minh" class="w-7 h-7 rounded-full object-cover mt-1 shrink-0 border border-orange-300" />
+         alt="Thầy Minh" class="w-7 h-7 rounded-full object-cover object-top mt-1 shrink-0 border border-[#E7DFD3]" />
     <div class="space-y-2 max-w-[86%]">
-      <div class="bg-white border border-amber-200 text-slate-800 px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm text-[13px] leading-relaxed">
+      <div class="bg-white border border-[#E7DFD3] text-[#1F1610] px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm text-[13px] leading-relaxed">
         ${htmlContent}
       </div>
       ${buttonsHtml}
@@ -65,7 +65,7 @@ function appendUserMessage(text) {
   const wrapper = document.createElement('div');
   wrapper.className = 'flex justify-end';
   wrapper.innerHTML = `
-    <div class="bg-[#78350F] text-white px-3.5 py-2.5 rounded-2xl rounded-tr-sm shadow-sm text-[13px] max-w-[82%] leading-relaxed">
+    <div class="bg-[#1F1610] text-[#FAF8F4] px-3.5 py-2.5 rounded-2xl rounded-tr-sm shadow-sm text-[13px] max-w-[82%] leading-relaxed">
       ${escapeHtml(text)}
     </div>
   `;
@@ -83,22 +83,22 @@ function appendInlineLeadForm(contextNote) {
   wrapper.className = 'flex items-start gap-2.5';
   wrapper.innerHTML = `
     <div class="w-7 shrink-0"></div>
-    <div class="bg-white border-2 border-orange-200 rounded-2xl p-3.5 shadow-md w-[86%] space-y-2.5">
-      <p class="text-xs font-bold text-[#78350F] flex items-center gap-1.5">
-        <i class="fa-solid fa-clipboard-check text-[#F97316]"></i>
+    <div class="bg-white border border-[#E7DFD3] rounded-2xl p-3.5 shadow-soft w-[86%] space-y-2.5">
+      <p class="text-xs font-semibold text-[#1F1610] flex items-center gap-1.5">
+        <i class="fa-solid fa-clipboard-check text-[#C2410C]"></i>
         <span>Đăng ký học (${escapeHtml(safeContext)})</span>
       </p>
       <form id="${escapeAttr(formId)}" class="space-y-2">
-        <input type="text" name="parentName" required maxlength="120" placeholder="Tên Ba/Mẹ (VD: Chị Lan)" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#F97316]" />
-        <input type="tel" name="parentPhone" required placeholder="Số điện thoại / Zalo *" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#F97316]" />
-        <button type="submit" class="w-full bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs py-2.5 rounded-xl shadow transition-colors cursor-pointer">
+        <input type="text" name="parentName" required maxlength="120" placeholder="Tên Ba/Mẹ (VD: Chị Lan)" class="w-full px-3 py-2 rounded-xl border border-[#E7DFD3] bg-[#FAF8F4] text-xs focus:outline-none focus:border-[#C2410C] focus:bg-white" />
+        <input type="tel" name="parentPhone" required placeholder="Số điện thoại / Zalo *" class="w-full px-3 py-2 rounded-xl border border-[#E7DFD3] bg-[#FAF8F4] text-xs focus:outline-none focus:border-[#C2410C] focus:bg-white" />
+        <button type="submit" class="w-full bg-[#C2410C] hover:bg-[#EA580C] text-white font-semibold text-xs py-2.5 rounded-full transition-colors cursor-pointer">
           Gửi thông tin cho Thầy Minh
         </button>
         <div class="lead-feedback hidden"></div>
       </form>
-      <a href="${escapeAttr(ZALO_URL)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 w-full bg-blue-50 hover:bg-blue-100 text-[#0068FF] font-bold text-[11px] py-2 rounded-xl border border-blue-200 transition-colors">
-        <span class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-extrabold flex items-center justify-center">Z</span>
-        <span>Hoặc nhắn trực tiếp Zalo Trung Tâm</span>
+      <a href="${escapeAttr(ZALO_URL)}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 w-full bg-[#FAF8F4] hover:bg-[#F3EDE2] text-[#1F1610] font-semibold text-[11px] py-2 rounded-full border border-[#E7DFD3] transition-colors">
+        <span class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-bold flex items-center justify-center">Z</span>
+        <span>Hoặc nhắn trực tiếp Zalo</span>
       </a>
     </div>
   `;

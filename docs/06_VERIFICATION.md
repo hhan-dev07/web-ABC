@@ -25,6 +25,7 @@
 | Truy vết code | `python scripts/check_provenance.py` | `PASS — 0 lỗi, 0 cảnh báo` (42 file đã đăng ký) | Đạt |
 | Independent Review | `independent-reviewer` (chỉ đọc) | 0 P0; đã sửa toàn bộ **3 P1** (CSV formula injection, xóa Storage sau DB, pre-flight `pg_policies`) + các P2 chính | Đã sửa, chờ review cuối từ HoangDang |
 | Motion UI upgrade (`motion` v12) | `npm test` + `npm run build` + Playwright `vite preview --port 4173` | `32/32 PASS` (`129.4ms`), build `972ms` (`scroll-progress-bar` in CSS, 0 leak admin), `scroll()` đổi `scaleX` `0 → 0.0938`, counter `10.000+`, `reducedMotion` ẩn thanh tiến độ, 0 lỗi JS runtime, `check_provenance.py` & `check_docs.py` exit 0 | Đạt (chờ HoangDang xem trực quan) |
+| Redesign UI/UX Warm Academic Editorial (`index.html`, `main.css`, `src/public/*`) | `npm test` + `npm run build` + Playwright screenshots (`1440×900` & `390×844`) | `32/32 PASS` (`253.3ms`), build `830ms` (`dist/index.html` giảm từ `106.4 kB` → `81.4 kB`, CSS `75.8 kB` → `63.0 kB`), font `Lora` + `Be Vietnam Pro` nạp đủ dấu tiếng Việt, `hasOverflowX: false` (desktop + mobile), 0 broken img, 0 leak admin, sửa 3 lỗi đè chữ Hero/mobile qua screenshot thực tế, `reducedMotion` ẩn thanh tiến độ, 0 lỗi JS runtime | Đạt (chờ HoangDang duyệt giao diện) |
 
 *Chưa xác minh với DB thật (Task 6):* chạy `backend/schema.sql`, gửi lead hợp lệ lên Supabase, đăng nhập MFA `aal2` CRUD bài viết/sự kiện & giáo viên, mở file CSV trên Excel, test thiết bị Android/iOS thật.
 

@@ -2,9 +2,23 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Be Vietnam Pro", sans-serif;
-  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
 
+  /* Warm Academic Editorial palette (Public landing page) */
+  --color-paper: #FAF8F4;
+  --color-paper-warm: #F3EDE2;
+  --color-ink: #1F1610;
+  --color-ink-muted: #5C5147;
+  --color-ink-subtle: #8C7F72;
+  --color-terracotta: #C2410C;
+  --color-terracotta-bright: #EA580C;
+  --color-espresso: #1E1510;
+  --color-espresso-deep: #16100C;
+  --color-hairline: #E7DFD3;
+
+  /* Legacy brand tokens preserved for admin.html */
   --color-brandBrown-950: #451A03;
   --color-brandBrown-900: #78350F;
   --color-brandBrown-800: #92400E;
@@ -40,14 +54,36 @@
   --color-brand-blue: #1A73E8;
   --color-brand-green: #43A047;
 
-  --shadow-soft: 0 12px 36px -10px rgba(120, 53, 15, 0.08), 0 4px 12px -4px rgba(120, 53, 15, 0.04);
-  --shadow-soft-hover: 0 20px 46px -12px rgba(249, 115, 22, 0.16), 0 8px 20px -6px rgba(120, 53, 15, 0.06);
-  --shadow-card: 0 6px 24px -6px rgba(120, 53, 15, 0.07);
+  --shadow-soft: 0 18px 42px -18px rgba(31, 22, 16, 0.12), 0 4px 14px -6px rgba(31, 22, 16, 0.05);
+  --shadow-soft-hover: 0 26px 56px -20px rgba(31, 22, 16, 0.16), 0 8px 22px -8px rgba(194, 65, 12, 0.08);
+  --shadow-card: 0 6px 24px -12px rgba(31, 22, 16, 0.08);
 }
 
 /* Preserve camelCase shadow utility alias used in legacy markup */
 .shadow-softHover {
   box-shadow: var(--shadow-soft-hover);
+}
+
+/* Editorial hairline divider & subtle paper texture */
+.editorial-hairline {
+  border-color: rgba(31, 22, 16, 0.09);
+}
+
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(194, 65, 12, 0.04) 1px, transparent 0),
+    radial-gradient(rgba(31, 22, 16, 0.025) 1px, transparent 0);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* Subtle typographic polish */
+body {
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Custom smooth scrollbar */
@@ -57,16 +93,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFFBEB;
+  background: #FAF8F4;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #FCD34D;
+  background: #D6CBB8;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #F59E0B;
+  background: #C2410C;
 }
 
 /* Hide horizontal scrollbar for mobile carousels while keeping smooth scroll */
@@ -79,11 +115,11 @@
   scrollbar-width: none;
 }
 
-/* Pulse ring effect for floating Chatbox button */
+/* Subtle pulse ring for floating Chatbox button */
 @keyframes pulseRing {
-  0% { transform: scale(0.95); opacity: 0.7; }
-  70% { transform: scale(1.25); opacity: 0; }
-  100% { transform: scale(1.25); opacity: 0; }
+  0% { transform: scale(0.95); opacity: 0.55; }
+  70% { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
 }
 
 .chat-pulse::before {
@@ -91,9 +127,9 @@
   position: absolute;
   inset: -4px;
   border-radius: 9999px;
-  background-color: #F97316;
+  background-color: #C2410C;
   z-index: -1;
-  animation: pulseRing 2s infinite;
+  animation: pulseRing 2.4s infinite;
 }
 
 /* Smooth fade-slide transition */
@@ -106,26 +142,26 @@
   animation: fadeSlideUp 0.35s ease-out forwards;
 }
 
-/* Skeleton loading shimmer */
+/* Skeleton loading shimmer (warm stone tones) */
 @keyframes skeletonShimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #FEF3C7 25%, #FFFBEB 50%, #FEF3C7 75%);
+  background: linear-gradient(90deg, #EFE9DF 25%, #F8F4ED 50%, #EFE9DF 75%);
   background-size: 200% 100%;
   animation: skeletonShimmer 1.4s ease-in-out infinite;
 }
 
-/* Top scroll progress bar driven by Motion scroll() */
+/* Sleek 2px top scroll progress bar driven by Motion scroll() */
 .scroll-progress-bar {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #F59E0B, #F97316, #EA580C);
+  height: 2px;
+  background: linear-gradient(90deg, #D97706, #C2410C);
   transform-origin: 0% 50%;
   transform: scaleX(0);
   pointer-events: none;

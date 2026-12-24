@@ -18,6 +18,11 @@
 - **Chưa làm (Task 6 — HoangDang tự thực hiện):** Chạy `schema.sql` trên Supabase (sau khi check kiểu `id` + `pg_policies` cũ), đổi mật khẩu Gmail cũ, khóa Cloudinary preset, xử lý `video/videotestapp.zip`, deploy `dist/`.
 - **Cập nhật Motion UI (08:53):** Nâng cấp `src/public/animations.js` (kèm hooks ở `index.html`, `main.css`, `programs.js`, `teachers.js`, `news-events.js`, `chatbox.js`) theo presets `motion.dev/ui` bằng gói `motion` v12 vanilla JS sẵn có (scroll progress bar, parallax badge `10.000+`, number counter, bento stagger reveal, spring hover/press, card cascade, chat popover & message enter). Verified: `npm test` 32/32, `npm run build` 972ms, Playwright scroll/counter/reducedMotion PASS (0 JS runtime error).
 
+## Buổi 2026-12-24 — Thiết kế lại UI/UX trang chủ (`Warm Academic Editorial`)
+- **Phạm vi:** `index.html`, `src/shared/styles/main.css`, `src/public/{programs,teachers,news-events,chatbox,navbar,animations}.js` (giữ nguyên `admin.html`, `src/admin/`, `backend/`, `tests/`).
+- **Thay đổi chính:** Đổi typography sang **`Lora` (serif) + `Be Vietnam Pro`**, bảng màu giấy kem `#FAF8F4` + mực espresso `#1E1510` + nhấn đất nung `#C2410C` (bỏ hộp lồng 4 lớp, emoji thừa, viền vàng gắt), dựng Hero tạp chí 2 ảnh thật + parallax, 3 cột phương pháp thoáng, timeline 4 bước tối giản, bảng vàng typography-led + counter (`120+`, `94%`, `99%`, `45+`), khu Cơ sở vật chất & Đăng ký nền espresso sang trọng.
+- **Kiểm chứng:** `npm test` (`32/32 PASS`), `npm run build` (`830ms`, `index.html` gọn từ `106.4 → 81.4 kB`, CSS `75.8 → 63.0 kB`), kiểm tra ảnh chụp Playwright thật (`1440×900` & `390×844`) và sửa lỗi caption Hero đè ảnh nhỏ + nút Zalo lặp trên mobile. Chưa commit (chờ HoangDang duyệt giao diện).
+
 ## Buổi 2026-12-23 (Đợt 1) — Dựng khung tài liệu & chốt kiến trúc Vite MPA
 - **Đầu việc:** `TASK-000` (chỉ tài liệu & skills, **không chỉnh code hay tạo `package.json`**)
 - **Kết quả / thay đổi chính:**

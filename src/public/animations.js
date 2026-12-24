@@ -67,14 +67,16 @@ function initCounters() {
     inView(
       el,
       () => {
+        const duration = targetNum >= 1000 ? 1.35 : 0.95;
         animate(0, targetNum, {
-          ...MOTION_PRESETS.counter,
+          duration,
+          ease: MOTION_PRESETS.counter.ease,
           onUpdate(latest) {
             el.textContent = `${formatVietnameseNumber(Math.round(latest))}${suffix}`;
           }
         });
       },
-      { amount: 0.5 }
+      { amount: 0.4 }
     );
   }
 }
