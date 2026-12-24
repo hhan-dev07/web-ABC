@@ -7,7 +7,7 @@
 | Name | Công cụ và môi trường (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-23T08:20+07:00 |
+| Last updated | 2026-12-24T21:33+07:00 |
 | Updated by | HoangDang |
 | Phạm vi | Công cụ kiểm tra thực tế trên máy Windows phát triển và lệnh chạy chuẩn (kèm lệnh Vite dự kiến sau `TASK-002`) |
 
@@ -39,9 +39,9 @@
 | Mục đích | Lệnh | Thư mục chạy | Điều kiện / Kết quả |
 | --- | --- | --- | --- |
 | Cài dependencies | `npm install` | Gốc repo `web-ABC/` | `vite`, `tailwindcss`, `@tailwindcss/vite`, `motion`, `@supabase/supabase-js` |
-| Chạy dev server local | `npm run dev` | Gốc repo `web-ABC/` | Mở `http://localhost:5173/` và `http://localhost:5173/admin.html` |
+| Chạy dev server local | `npm run dev` | Gốc repo `web-ABC/` | Mở `http://localhost:3001/` và `http://localhost:3001/admin.html` |
 | Build production (2 bundle) | `npm run build` | Gốc repo `web-ABC/` | Exit 0 (`1.08s`); xuất `dist/` (bỏ `*.zip`) |
-| Xem thử bản production | `npm run preview` | Gốc repo `web-ABC/` | Đã kiểm chứng trên cổng `4173` |
+| Xem thử bản production | `npm run preview` | Gốc repo `web-ABC/` | Mặc định cổng `3001` (lần kiểm chứng trước trên cổng `4173`) |
 | Chạy unit tests | `npm test` | Gốc repo `web-ABC/` | `node --test tests/*.test.js` (`32/32 PASS`) |
 | Kiểm tra chuẩn tài liệu | `python scripts/check_docs.py` | Gốc repo `web-ABC/` | Python 3.12+ |
 | Kiểm tra đồng bộ skills | `python scripts/sync_agents.py --check` | Gốc repo `web-ABC/` | Sau mỗi lần sửa `skills/`, `AGENTS.md`, `rules/` |

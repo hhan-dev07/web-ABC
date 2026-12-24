@@ -19,7 +19,7 @@ Website giới thiệu tuyển sinh công khai (`/` — `index.html`) và hệ t
   npm install
   npm run dev
   ```
-  Truy cập `http://localhost:5173/` (trang chủ) hoặc `http://localhost:5173/admin.html` (quản trị).
+  Truy cập `http://localhost:3001/` (trang chủ) hoặc `http://localhost:3001/admin.html` (quản trị).
 - **Build, xem thử & kiểm thử:**
   ```powershell
   npm test         # node --test tests/*.test.js (32/32 PASS)

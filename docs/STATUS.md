@@ -5,7 +5,7 @@
 ## 0. Thông tin nhanh
 - **Dự án:** `web-ABC` — Website tuyển sinh & CMS quản trị Trung Tâm ABC
 - **Chế độ hồ sơ:** Lite *(gọn, không tạo `changes/` cho sửa nhỏ)*
-- **Cập nhật lần cuối:** 2026-12-24T14:05+07:00 — HoangDang
+- **Cập nhật lần cuối:** 2026-12-24T21:33+07:00 — HoangDang
 - **Kiến trúc:** **Vite MPA** (`/` Public + `/admin` CMS tách bundle) + **Tailwind CSS v4** + **`motion` v12** + **Supabase** (`news_posts` mở rộng + `leads`), **không dùng Rust**
 - **Giai đoạn hiện tại:** Đã triển khai **Tasks 1–5 chạy local** + QA/Review + sửa P1/P2 + **Motion UI** + đồng bộ `docs/` (`Đã triển khai, chưa xác minh` — chờ HoangDang check)
 - **Trạng thái tổng thể:** `DRAFT` *(chỉ chuyển `APPROVED` khi HoangDang xác nhận)*
@@ -16,7 +16,7 @@
 - [x] Báo cáo chi tiết: `runs/2026-12-23/02_vite_mpa_build/EXEC.md`
 
 ## 2. Việc tiếp theo (Task 6 — HoangDang tự thực hiện)
-1. Chạy thử local: `npm run dev` → mở `http://localhost:5173/` và `http://localhost:5173/admin.html`
+1. Chạy thử local: `npm run dev` → mở `http://localhost:3001/` và `http://localhost:3001/admin.html`
 2. Xác nhận kiểu `id` + rà `pg_policies` cũ trên Supabase trước khi chạy `backend/schema.sql`
 3. Đổi mật khẩu Gmail cũ, khóa restriction Cloudinary Upload Preset, xử lý `video/videotestapp.zip` (~81 MB)
 4. Đổi `og:image` sang URL `https://` tuyệt đối & deploy `dist/` lên **Cloudflare Pages** / GitHub Pages
