@@ -7,9 +7,9 @@
 | Name | Yêu cầu và tiêu chí nghiệm thu (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-24T14:05+07:00 |
+| Last updated | 2026-12-24T22:00+07:00 |
 | Updated by | HoangDang |
-| Phạm vi | Đặc tả chức năng (`FR-001`–`FR-013`), phi chức năng (NFR) và tiêu chí nghiệm thu (`AC-001`–`AC-009`) cho kiến trúc Vite MPA + Supabase (`DRAFT`) |
+| Phạm vi | Đặc tả chức năng (`FR-001`–`FR-014`), phi chức năng (NFR) và tiêu chí nghiệm thu (`AC-001`–`AC-010`) cho kiến trúc Vite MPA + Supabase (`DRAFT`) |
 
 ## Danh sách yêu cầu chức năng (Functional Requirements)
 
@@ -47,7 +47,7 @@
 
 ### FR-008 — Thống kê dung lượng & số lượng bản ghi hệ thống
 - Người sử dụng: Quản trị viên.
-- Mô tả: Gọi RPC `get_system_stats()` kết hợp đếm bảng `teachers` (và số lead `new` từ `leads`) để hiển thị thanh tiến độ Storage (1024 MB), Database (500 MB), tổng số bài viết/giáo viên/lead mới và phân bổ theo danh mục.
+- Mô tả: Gọi RPC `get_system_stats()` kết hợp đếm bảng `teachers`, `top_students` (nếu đã migrate) và số lead `new` từ `leads` để hiển thị thanh tiến độ Storage (1024 MB), Database (500 MB), tổng số bài viết/giáo viên/học sinh Bảng Vàng/lead mới và phân bổ theo danh mục.
 
 ### FR-009 — Quản lý Bài viết & Sự kiện (CRUD, nháp/xuất bản, lịch sự kiện, media, preview)
 - Người sử dụng: Quản trị viên.
@@ -59,7 +59,7 @@
 
 ### FR-011 — Sao lưu dữ liệu JSON
 - Người sử dụng: Quản trị viên.
-- Mô tả: Tải toàn bộ `news_posts`, `teachers` (và `leads`) qua API, xuất file `backup-trungtam-abc-YYYY-MM-DD.json`.
+- Mô tả: Tải toàn bộ `news_posts`, `teachers`, `leads` và `top_students` (nếu đã migrate) qua API, xuất file `backup-trungtam-abc-YYYY-MM-DD.json`.
 
 ### FR-012 — Quản lý Leads đăng ký học (CRM gọn trong `/admin`)
 - Người sử dụng: Quản trị viên (`aal2`).
@@ -68,6 +68,11 @@
 ### FR-013 — UI Animation & SEO / Open Graph
 - Người sử dụng: Phụ huynh / học sinh & kênh chia sẻ Zalo/Facebook.
 - Mô tả: Trang công khai `/` có hiệu ứng mượt bằng thư viện **`motion`** (Hero stagger, scroll-reveal khi cuộn tới từng khối, chuyển tab & modal fade/scale mượt, skeleton loading khi fetch Supabase). **Bắt buộc tôn trọng `prefers-reduced-motion`**. Bổ sung đầy đủ thẻ `<meta name="description">` và Open Graph (`og:title`, `og:description`, `og:image`, `og:type`) trên `index.html`.
+
+### FR-014 — Bảng Vàng học sinh thành tích cao (Hall of Fame — `top_students`)
+- Người sử dụng: Phụ huynh / học sinh (`/`) và Quản trị viên (`/admin`).
+- Mô tả (Công khai `/`): Hiển thị khối **Gương mặt học sinh thành tích cao** theo phong cách Warm Academic Editorial, lọc theo khối (`all`, `tieu-hoc`, `thcs`, `thpt`), thẻ ảnh kèm ruy-băng điểm, modal xem chi tiết thành tích, tải dữ liệu từ Supabase `top_students` và tự fallback về 3 hồ sơ mẫu nếu bảng chưa migrate hoặc trống.
+- Mô tả (Quản trị `/admin`): Tab **Bảng Vàng học sinh** cho phép thêm/sửa/xóa/lọc học sinh theo khối (`level`, `sort_order`, `name`, `school`, `score`, `score_label`, `achievement`), tải ảnh nén WebP lên `news-media` (`students/`), xóa DB trước Storage; dữ liệu `top_students` được đếm ở thống kê và gộp vào sao lưu JSON (`FR-008`, `FR-011`).
 
 ## Tiêu chí nghiệm thu
 | Mã | Điều kiện ban đầu | Thao tác | Kết quả mong đợi |
@@ -81,6 +86,7 @@
 | AC-007 | Đã đăng nhập `aal2` | Thêm/sửa/xóa bài viết & sự kiện (đủ `status`, `event_date`, `location`, `is_featured`), giáo viên; xuất Backup JSON | DB cập nhật đúng, preview chạy đúng, file cũ trên Storage bị xóa, file backup JSON hợp lệ |
 | AC-008 | Đã đăng nhập `aal2` | Mở tab Leads, lọc theo `status`, đổi `new` → `contacted`, thêm ghi chú, bấm Xuất CSV | Cập nhật lưu bền vững trên Supabase; file CSV mở bằng Excel hiển thị đúng tiếng Việt có dấu |
 | AC-009 | Chạy `npm run build` và mở bản production | Kiểm tra bundle `/`, console, animation & `prefers-reduced-motion`, `og:*` tags, `check_provenance.py`, `check_docs.py` | 2 bundle tách biệt (`/` không chứa code `/admin`), không lỗi console, tắt animation khi bật `prefers-reduced-motion`, đủ thẻ OG, cả 2 check scripts exit 0 |
+| AC-010 | Mở `/` (có/chưa migrate `top_students`) hoặc `/admin` (`aal2`) | Lọc khối `all`/`tieu-hoc`/`thcs`/`thpt`, bấm thẻ mở modal chi tiết; Admin CRUD `top_students` & xuất Backup JSON | Trang `/` hiển thị 3 thẻ mẫu (hoặc dữ liệu DB), lọc đúng, modal mở/đóng sạch; Admin lưu/xóa DB trước Storage & backup gồm `top_students` |
 
 ## Yêu cầu chất lượng (NFR)
 - **Bảo mật & phân quyền:** Không lưu mật khẩu/key bí mật (`service_role`) trong repo; RLS `aal2` khóa ghi/xóa `news_posts`, `teachers`, Storage `news-media` và khóa đọc/sửa/xóa `leads`; `news_posts` công khai chỉ trả `status IN ('published', 'ended')`; toàn bộ text render HTML qua `escapeHtml()`; bỏ inline `onclick` nối chuỗi; khóa restriction trên Cloudinary upload preset.
@@ -104,6 +110,7 @@
 | FR-011 / AC-007 | `03_DESIGN` §Admin | TASK-004 | `src/admin/backup.js` | VERIFY-004 | Đã thêm `try/catch`; chờ test thật |
 | FR-012 / AC-008 | `03_DESIGN` §Admin & DB | TASK-001, TASK-004 | `src/shared/api/leads.api.js`, `src/admin/leads-manager.js` | VERIFY-004 | `tests/leads-csv.test.js` (UTF-8 BOM + formula injection) PASS; chờ test Excel/DB thật |
 | FR-013 / AC-009 | `03_DESIGN` §Public | TASK-002, TASK-003 | `index.html`, `src/shared/styles/main.css`, `src/public/animations.js` | VERIFY-005 | Playwright `scroll()` (`0 → 0.0938`), counter `10.000+`, `reducedMotion`, OG tags PASS |
+| FR-014 / AC-010 | `03_DESIGN` §Shared, Public, Admin & DB | TASK-007 | `src/shared/api/students.api.js`, `src/shared/data/fallback-students.data.js`, `src/public/students.js`, `src/admin/student-manager.js`, `backend/schema.sql` | VERIFY-006 | `tests/students.test.js` (4/4), Playwright `/` & `/admin.html` PASS (chờ migrate `top_students` thật) |
 | NFR / AC-009 | `03_DESIGN` §Ranh giới | TASK-005, TASK-006 | `vite.config.js`, `index.html`, `admin.html`, `src/**`, `backend/schema.sql`, `tests/**` | VERIFY-005 | `npm test` (32/32), `npm run build` (`972ms`, 0 leak admin), `check_provenance.py` (`PASS — 0 lỗi`), `check_docs.py` (`sạch`) |
 
 *Ghi chú: Chi tiết bằng chứng thực thi xem [06_VERIFICATION.md](06_VERIFICATION.md) và [../runs/2026-12-23/02_vite_mpa_build/EXEC.md](../runs/2026-12-23/02_vite_mpa_build/EXEC.md).*
@@ -111,4 +118,5 @@
 ## Nguồn và phạm vi
 - **Đặc tả gốc (suy ngược từ mã nguồn hiện hữu):** `index.html`, `admin.html`, `js/api/*.js`, `js/pages/home.page.js`, `js/pages/admin.page.js`.
 - **Quyết định bổ sung (2026-12-23):** Thêm yêu cầu `FR-012` (Leads CRM), `FR-013` (UI Animation + SEO/OG), mở rộng `FR-004`/`FR-009` (quản lý bài viết & sự kiện) và nâng cấp `FR-006` (Supabase `leads` thay `no-cors`).
+- **Quyết định bổ sung (2026-12-24):** Port `FR-014` (Bảng Vàng học sinh thành tích cao `top_students`) và đồng bộ cấu trúc Supabase thật (`bigint`, whitelist email admin) từ nhánh `origin/huuan`.
 - **Trạng thái:** `DRAFT` — chờ HoangDang duyệt.

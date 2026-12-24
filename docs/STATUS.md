@@ -5,24 +5,24 @@
 ## 0. Thông tin nhanh
 - **Dự án:** `web-ABC` — Website tuyển sinh & CMS quản trị Trung Tâm ABC
 - **Chế độ hồ sơ:** Lite *(gọn, không tạo `changes/` cho sửa nhỏ)*
-- **Cập nhật lần cuối:** 2026-12-24T21:33+07:00 — HoangDang
+- **Cập nhật lần cuối:** 2026-12-24T22:00+07:00 — HoangDang
 - **Kiến trúc:** **Vite MPA** (`/` Public + `/admin` CMS tách bundle) + **Tailwind CSS v4** + **`motion` v12** + **Supabase** (`news_posts` mở rộng + `leads`), **không dùng Rust**
-- **Giai đoạn hiện tại:** Đã triển khai **Tasks 1–5 chạy local** + QA/Review + sửa P1/P2 + **Motion UI** + đồng bộ `docs/` (`Đã triển khai, chưa xác minh` — chờ HoangDang check)
+- **Giai đoạn hiện tại:** Đã triển khai **Tasks 1–5**, **Warm Academic Editorial**, cổng **`3001`** và **port Hall of Fame (`top_students`) + schema thật từ `origin/huuan`** (`Đã triển khai, chưa xác minh` — chờ HoangDang check & chạy migration Supabase)
 - **Trạng thái tổng thể:** `DRAFT` *(chỉ chuyển `APPROVED` khi HoangDang xác nhận)*
 
 ## 1. Đã hoàn thành gần nhất (chạy local sẵn sàng)
 - [x] **Tasks 1–4:** Dựng Vite MPA, `src/shared/` (17 file), `src/public/` (9 file), `src/admin/` (8 file), `backend/schema.sql`, xóa legacy `js/`
-- [x] **Task 5 (Local QA & Review):** `npm test` (`32/32 PASS`), `npm run build` (`972ms`, 2 bundle tách biệt), Playwright (`/` & `/admin.html`), sửa 3 P1 + P2, nâng cấp Motion UI, đồng bộ `docs/`, `check_provenance.py` (`PASS — 0 lỗi`)
+- [x] **Task 5 (Local QA & Review):** `npm test` (`36/36 PASS`), `npm run build` (`1.08s`, 2 bundle tách biệt, cổng `3001`), Playwright (`/` & `/admin.html`), sửa 3 P1 + P2, Motion UI, Warm Academic Editorial, port Hall of Fame (`origin/huuan`), `check_provenance.py` (`PASS — 0 lỗi`)
 - [x] Báo cáo chi tiết: `runs/2026-12-23/02_vite_mpa_build/EXEC.md`
 
 ## 2. Việc tiếp theo (Task 6 — HoangDang tự thực hiện)
 1. Chạy thử local: `npm run dev` → mở `http://localhost:3001/` và `http://localhost:3001/admin.html`
-2. Xác nhận kiểu `id` + rà `pg_policies` cũ trên Supabase trước khi chạy `backend/schema.sql`
+2. Rà `pg_policies` & chạy `backend/schema.sql` (đã xác nhận `bigint`, 2 email admin whitelist, `news_posts` +4 cột, `leads`, `top_students`)
 3. Đổi mật khẩu Gmail cũ, khóa restriction Cloudinary Upload Preset, xử lý `video/videotestapp.zip` (~81 MB)
 4. Đổi `og:image` sang URL `https://` tuyệt đối & deploy `dist/` lên **Cloudflare Pages** / GitHub Pages
 
 ## 3. Vướng mắc / Lưu ý đang mở
-- Supabase hiện tại chưa migrate 4 cột mới của `news_posts` & bảng `leads` → trang `/` hiện tự fallback HTTP `200` (có 1 log HTTP `400` dự kiến trước khi chạy `schema.sql`)
+- Supabase hiện chưa migrate 4 cột mới của `news_posts`, bảng `leads` & `top_students` → trang `/` tự fallback dữ liệu mẫu (có 2 log HTTP `400`/`404` dự kiến trước khi chạy `schema.sql`)
 - Chưa test end-to-end với DB thật: gửi lead hợp lệ, đăng nhập MFA `aal2` CRUD, mở file CSV trên Excel
 
 ## 4. Bản đồ đọc nhanh cho phiên này

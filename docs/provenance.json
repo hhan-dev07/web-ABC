@@ -6,37 +6,37 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-007"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-010"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-011"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da"
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227"
         }
       ],
       "method": "ai-assisted",
@@ -56,6 +56,33 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -64,11 +91,11 @@
       "sources": [
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb"
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-004"
         }
       ],
@@ -84,6 +111,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/database/schema.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -92,12 +136,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-001"
         },
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c"
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc"
         }
       ],
       "method": "ai-assisted",
@@ -113,6 +157,23 @@
             "docs/architecture/home-modules.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/home-modules.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -121,12 +182,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-007"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -142,6 +203,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -150,12 +228,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-011"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -171,6 +249,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -179,17 +274,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "3-bảng-leads"
         }
       ],
@@ -205,6 +300,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -213,37 +326,37 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-007"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-010"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-011"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -264,6 +377,33 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -272,17 +412,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-009"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -298,6 +438,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -306,17 +464,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-010"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
           "section": "3-lỗi--trùng-lặp-sẽ-xử-lý-ở-task-004"
         }
       ],
@@ -333,6 +491,25 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -341,12 +518,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-008"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -362,6 +539,57 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/student-manager.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "section": "FR-014"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "section": "7-bảng-top_students"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-24T21:55:07+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -370,17 +598,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-010"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "2-bảng-teachers"
         }
       ],
@@ -396,6 +624,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -404,12 +650,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-013"
         }
       ],
@@ -426,6 +672,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -434,12 +697,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-005"
         }
       ],
@@ -456,6 +719,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -464,12 +744,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-006"
         }
       ],
@@ -486,6 +766,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -494,12 +791,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-003"
         }
       ],
@@ -516,6 +813,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -524,17 +838,17 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-001"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-013"
         }
       ],
@@ -552,6 +866,25 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -560,12 +893,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-001"
         }
       ],
@@ -582,6 +915,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -590,12 +940,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-004"
         }
       ],
@@ -612,6 +962,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -620,12 +987,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-002"
         }
       ],
@@ -642,6 +1009,52 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        }
+      ]
+    },
+    {
+      "path": "src/public/students.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "section": "1-danh-sách-module-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "section": "FR-014"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-24T21:55:07+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -650,12 +1063,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-003"
         }
       ],
@@ -672,6 +1085,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -680,7 +1110,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         }
       ],
@@ -688,19 +1118,28 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/api/leads.api.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "3-bảng-leads"
         }
       ],
@@ -708,19 +1147,29 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/api/media.api.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "4-storage-bucket-news-media"
         }
       ],
@@ -728,19 +1177,29 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/api/news.api.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -748,14 +1207,58 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
+    },
+    {
+      "path": "src/shared/api/students.api.js",
+      "sources": [
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "section": "7-bảng-top_students"
+        },
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "section": "FR-014"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-24T21:55:07+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        }
+      ]
     },
     {
       "path": "src/shared/api/supabase.client.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         }
       ],
@@ -763,19 +1266,28 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/api/teachers.api.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "2-bảng-teachers"
         }
       ],
@@ -783,14 +1295,24 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/config/env.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "1-srcsharedconfigenvjs"
         }
       ],
@@ -798,19 +1320,28 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/data/fallback-news.data.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -818,14 +1349,53 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
+    },
+    {
+      "path": "src/shared/data/fallback-students.data.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "section": "FR-014"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-24T21:55:07+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        }
+      ]
     },
     {
       "path": "src/shared/data/fallback-teachers.data.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -833,14 +1403,23 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/data/faq.data.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -848,14 +1427,23 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/data/programs.data.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -863,14 +1451,23 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/styles/main.css",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "5-srcsharedstylesmaincss"
         },
         {
@@ -883,19 +1480,28 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:57+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/utils/date.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -903,14 +1509,24 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:58+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/utils/device.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         }
       ],
@@ -918,14 +1534,23 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:58+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/utils/dom.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
@@ -938,14 +1563,23 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:58+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/utils/media-url.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
@@ -958,19 +1592,28 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:58+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "src/shared/utils/phone.js",
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
           "section": "3-bảng-leads"
         }
       ],
@@ -978,19 +1621,29 @@
       "created_by": "HoangDang",
       "recorded_at": "2026-12-23T08:38:58+07:00",
       "note": "",
-      "reviews": []
+      "reviews": [
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        }
+      ]
     },
     {
       "path": "tests/date.test.js",
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "AC-004"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-004"
         }
       ],
@@ -1007,6 +1660,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -1015,17 +1686,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-004"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-005"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "AC-003"
         }
       ],
@@ -1043,6 +1714,26 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -1051,12 +1742,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "AC-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-012"
         }
       ],
@@ -1073,6 +1764,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },
@@ -1081,12 +1790,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "AC-005"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
           "section": "FR-006"
         }
       ],
@@ -1103,6 +1812,53 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        },
+        {
+          "at": "2026-12-24T21:55:20+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        }
+      ]
+    },
+    {
+      "path": "tests/students.test.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "section": "FR-014"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "section": "7-bảng-top_students"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-24T21:55:07+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T21:56:34+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
         }
       ]
     },

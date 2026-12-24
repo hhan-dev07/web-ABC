@@ -7,9 +7,9 @@
 | Name | Đặc tả module trang chủ `/` (`index.html`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-24T14:05+07:00 |
+| Last updated | 2026-12-24T22:00+07:00 |
 | Updated by | HoangDang |
-| Phạm vi | Đặc tả triển khai `src/public/*` (9 module, tích hợp Motion UI `motion` v12) và `index.html` (`TASK-003`, `DRAFT`) |
+| Phạm vi | Đặc tả triển khai `src/public/*` (10 module, tích hợp Motion UI `motion` v12 & Hall of Fame) và `index.html` (`DRAFT`) |
 
 ## 1. Danh sách module (`src/public/`)
 | File | Yêu cầu | Trách nhiệm chính | Dữ liệu / API dùng |
@@ -18,6 +18,7 @@
 | `navbar.js` | `FR-001` | Đóng/mở mobile menu, nút Tải App (Android/iOS/modal chọn store), cập nhật `#current-year` | `APP_LINKS`, `detectDeviceOS`, `dom.js` |
 | `programs.js` | `FR-002` | Render 5 tab chương trình + 5 sub-tab năng khiếu (kèm chuyển tab mượt), nút tư vấn mở chatbox | `programs.data.js`, callback sang `chatbox.js`, `animations.js` |
 | `teachers.js` | `FR-003` | Hiện **skeleton loading**, tải `TeachersAPI.getAll()`, ghép lên trước dữ liệu mẫu, lọc nhóm, carousel, modal chi tiết | `TeachersAPI`, `fallback-teachers.data.js`, `dom.js`, `escapeHtml` |
+| `students.js` | `FR-014` | Khối **Bảng Vàng học sinh thành tích cao** (Hall of Fame): tải `StudentsAPI.getAll()`, fallback 3 mẫu, lọc khối (`all`, `tieu-hoc`, `thcs`, `thpt`), thẻ Editorial kèm ruy-băng điểm & modal chi tiết | `StudentsAPI`, `fallback-students.data.js`, `dom.js`, `media-url.js`, `animations.js` |
 | `news-events.js` | `FR-004` | Hiện **skeleton loading**, tải `NewsAPI.getPublic()` (chỉ `published`/`ended`, ưu tiên `is_featured`), ghép lên trước dữ liệu mẫu, hiện **`event_date`**, **`location`**, badge *"Sắp diễn ra"* / *"Đã kết thúc"*, lọc danh mục, modal chi tiết | `NewsAPI`, `fallback-news.data.js`, `media-url.js`, `date.js`, `dom.js`, `escapeHtml` |
 | `chatbox.js` | `FR-005`, `FR-006` | Đóng/mở/làm mới chatbox "Thầy Minh", 10 FAQ menu, khớp từ khóa, nhúng form đăng ký inline; thoát HTML mọi tin nhắn | `faq.data.js`, `lead-form.js`, `escapeHtml` |
 | `lead-form.js` | `FR-006` | Xử lý `#lead-form` và form inline chatbox bằng 1 hàm `normalizeVNPhone()`, gọi **`LeadsAPI.submit()`** (Supabase `leads`), hiển thị trạng thái đang gửi / thành công / lỗi thật kèm link Zalo dự phòng | `normalizeVNPhone`, `LeadsAPI` |
@@ -50,6 +51,7 @@
 | `onclick="filterTeachers('...')"` | `data-teacher-filter="..."` | `teachers.js` |
 | `onclick="scrollTeachersCarousel(±1)"` | `data-teacher-scroll="±1"` | `teachers.js` |
 | `onclick="openTeacherDetail('gv-leader')"` | `data-teacher-detail="gv-leader"` | `teachers.js` |
+| *(Hall of Fame — port từ `origin/huuan`)* | `data-student-level="..."`, `data-student-id="..."`, `data-action="close-student-modal"` | `students.js` |
 | `onclick="filterNews('...')"` | `data-news-filter="..."` | `news-events.js` |
 | `onclick="openChatbox()" / "toggleChatbox()" / "resetChat()" / "showAllFaqMenu()"` | `data-chat-action="..."` | `chatbox.js` |
 | `onclick="openFacilityLightbox(...)"` | `data-lightbox-src`, `data-lightbox-title`, `data-lightbox-desc` | `lightbox.js` |

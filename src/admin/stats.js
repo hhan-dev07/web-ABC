@@ -1,6 +1,7 @@
 // Sources: docs/02_REQUIREMENTS.md#FR-008; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin
 import { LeadsAPI } from '../shared/api/leads.api.js';
 import { NewsAPI } from '../shared/api/news.api.js';
+import { StudentsAPI } from '../shared/api/students.api.js';
 import { TeachersAPI } from '../shared/api/teachers.api.js';
 import { escapeHtml } from '../shared/utils/dom.js';
 
@@ -31,17 +32,20 @@ function updateLeadCountUI(newCount, hasError) {
 }
 
 export async function loadSystemStats() {
-  const [statsSettled, teachersSettled, leadsSettled] = await Promise.allSettled([
+  const [statsSettled, teachersSettled, studentsSettled, leadsSettled] = await Promise.allSettled([
     NewsAPI.getSystemStats(),
     TeachersAPI.count(),
+    StudentsAPI.count(),
     LeadsAPI.countNew()
   ]);
 
   const statsRes = statsSettled.status === 'fulfilled' ? statsSettled.value : { data: null, error: statsSettled.reason };
   const teachersRes = teachersSettled.status === 'fulfilled' ? teachersSettled.value : { count: 0, error: teachersSettled.reason };
+  const studentsRes = studentsSettled.status === 'fulfilled' ? studentsSettled.value : { count: 0, error: studentsSettled.reason };
   const leadsRes = leadsSettled.status === 'fulfilled' ? leadsSettled.value : { count: 0, error: leadsSettled.reason };
 
   const teacherCount = Number(teachersRes?.count || 0);
+  const studentSuffix = studentsRes?.error ? '' : ` • ${Number(studentsRes?.count || 0)} học sinh`;
   updateLeadCountUI(Number(leadsRes?.count || 0), Boolean(leadsRes?.error));
 
   const storageTextEl = document.getElementById('storage-text');
@@ -55,7 +59,7 @@ export async function loadSystemStats() {
   if (statsRes?.error || !data) {
     if (storageTextEl) storageTextEl.textContent = 'Chưa có dữ liệu';
     if (dbTextEl) dbTextEl.textContent = 'Chưa có dữ liệu';
-    if (totalPostsTextEl) totalPostsTextEl.textContent = `— bài • ${teacherCount} giáo viên`;
+    if (totalPostsTextEl) totalPostsTextEl.textContent = `— bài • ${teacherCount} giáo viên${studentSuffix}`;
     return;
   }
 
@@ -81,7 +85,7 @@ export async function loadSystemStats() {
   if (dbBarEl) dbBarEl.style.width = `${Math.max(dbPercentNum, 2)}%`;
 
   if (totalPostsTextEl) {
-    totalPostsTextEl.textContent = `${Number(data.total_posts || 0)} bài • ${teacherCount} giáo viên`;
+    totalPostsTextEl.textContent = `${Number(data.total_posts || 0)} bài • ${teacherCount} giáo viên${studentSuffix}`;
   }
   if (breakdownEl) {
     breakdownEl.innerHTML = [

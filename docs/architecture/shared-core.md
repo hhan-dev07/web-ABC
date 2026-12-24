@@ -7,7 +7,7 @@
 | Name | Đặc tả tầng lõi dùng chung (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-23T08:20+07:00 |
+| Last updated | 2026-12-24T22:00+07:00 |
 | Updated by | HoangDang |
 | Phạm vi | Thiết kế chi tiết `src/shared/` (`config/`, `api/`, `data/`, `utils/`, `styles/`) cho Vite MPA (`TASK-002`, `DRAFT`) |
 
@@ -29,6 +29,7 @@
 | `teachers.api.js` | `js/api/teachers.api.js` | `TeachersAPI` (`getAll`, `count`, `create`, `update`, `delete`) | Dùng chung cho cả `src/public/teachers.js` và `src/admin/teacher-manager.js` |
 | `media.api.js` | `js/api/media.api.js` | `MediaAPI` (`compressImageToWebP`, `uploadImageToSupabase`, `removeFromSupabase`, `uploadVideoToCloudinary`) | Giữ giới hạn video ≤100 MB & nén WebP phía client |
 | `leads.api.js` | *(mới — thay `sendToGoogleSheets`)* | `LeadsAPI` (`submit`, `getAll`, `countNew`, `updateStatus`, `remove`, `toCsv`) | `submit()` **`INSERT` trực tiếp vào bảng Supabase `leads`** trả về `{ data, error }` thật; các hàm quản lý yêu cầu session `aal2` |
+| `students.api.js` | *(port từ `origin/huuan`)* | `StudentsAPI` (`getAll`, `count`, `create`, `update`, `delete`) | CRUD bảng `top_students` (`sort_order` tăng dần, `created_at` giảm dần), lọc theo `level` (`all` \| `tieu-hoc` \| `thcs` \| `thpt`) |
 
 ## 3. `src/shared/data/` (dữ liệu tĩnh thuần, không chứa logic)
 | File | Chuyển từ (`js/pages/home.page.js`) | Nội dung |
@@ -37,6 +38,7 @@
 | `faq.data.js` | `faqKnowledgeBase` | 10 câu hỏi-đáp + danh sách `keywords` cho chatbox "Thầy Minh" |
 | `fallback-news.data.js` | `defaultStaticNewsPosts`, `newsCategoryMeta` | 4 bài mẫu dự phòng (bổ sung `status: 'published'`, `is_featured`, `event_date`, `location`) + nhãn/màu 3 danh mục tin & badge trạng thái sự kiện |
 | `fallback-teachers.data.js` | `defaultStaticTeachers`, `mapTeacherTheme` | 5 hồ sơ mẫu (gồm `gv-leader`) + theme theo nhóm giáo viên |
+| `fallback-students.data.js` | *(port từ `origin/huuan`)* | `DEFAULT_STUDENT_FALLBACK_IMG`, `topStudentLevelMeta`, `defaultTopStudents` (3 hồ sơ mẫu) & hàm `normalizeStudentRow(row)` |
 
 ## 4. `src/shared/utils/` (hàm thuần dùng chung)
 | File | Exports chính | Mục đích & điểm chuẩn hóa |

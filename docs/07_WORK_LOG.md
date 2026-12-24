@@ -7,7 +7,7 @@
 | Name | Nhật ký và thói quen (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-23T08:46+07:00 |
+| Last updated | 2026-12-24T22:00+07:00 |
 | Updated by | HoangDang |
 | Phạm vi | Nhật ký ngắn gọn các buổi làm việc và bàn giao ngữ cảnh (Chế độ Lite) |
 
@@ -17,6 +17,10 @@
 - **Bằng chứng kiểm tra:** `npm test` (32/32 PASS), `npm run build` (exit 0, 1.08s), `check_provenance.py` (`PASS — 0 lỗi`), Playwright `/` & `/admin.html` PASS.
 - **Chưa làm (Task 6 — HoangDang tự thực hiện):** Chạy `schema.sql` trên Supabase (sau khi check kiểu `id` + `pg_policies` cũ), đổi mật khẩu Gmail cũ, khóa Cloudinary preset, xử lý `video/videotestapp.zip`, deploy `dist/`.
 - **Cập nhật Motion UI (08:53):** Nâng cấp `src/public/animations.js` (kèm hooks ở `index.html`, `main.css`, `programs.js`, `teachers.js`, `news-events.js`, `chatbox.js`) theo presets `motion.dev/ui` bằng gói `motion` v12 vanilla JS sẵn có (scroll progress bar, parallax badge `10.000+`, number counter, bento stagger reveal, spring hover/press, card cascade, chat popover & message enter). Verified: `npm test` 32/32, `npm run build` 972ms, Playwright scroll/counter/reducedMotion PASS (0 JS runtime error).
+
+## Buổi 2026-12-24 (Đợt 2) — Port Hall of Fame (`top_students`) & merge `origin/huuan`
+- **Phạm vi:** Cập nhật `docs/` (`FR-014`/`AC-010`, `schema.md`, `architecture/*.md`), đồng bộ `backend/schema.sql` (`bigint`, email whitelist admin, DROP policy cũ, bảng `top_students`), thêm `src/shared/api/students.api.js`, `src/shared/data/fallback-students.data.js`, `src/public/students.js`, `src/admin/student-manager.js`, `tests/students.test.js`, cập nhật `index.html`, `admin.html`, `src/{public,admin}/main.js`, `src/admin/{stats,backup}.js`, `.gitignore` & `scripts/check_provenance.py` (bỏ qua `.vite/`).
+- **Kiểm chứng:** `npm test` (`36/36 PASS`), `npm run build` (`1.08s`, `NO_ADMIN_LEAKS`), Playwright `/` & `/admin.html` (`:3001`) PASS (chờ migrate `news_posts` & `top_students` trên Supabase thật), `check_provenance.py` & `check_docs.py` exit `0`.
 
 ## Buổi 2026-12-24 — Thiết kế lại UI/UX trang chủ (`Warm Academic Editorial`)
 - **Phạm vi:** `index.html`, `src/shared/styles/main.css`, `src/public/{programs,teachers,news-events,chatbox,navbar,animations}.js` (giữ nguyên `admin.html`, `src/admin/`, `backend/`, `tests/`).

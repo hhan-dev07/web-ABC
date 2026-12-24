@@ -7,9 +7,21 @@
 | Name | Kiểm chứng và debug (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-23T08:46+07:00 |
+| Last updated | 2026-12-24T22:00+07:00 |
 | Updated by | HoangDang |
-| Phạm vi | Bằng chứng kiểm chứng bộ `docs/` và **Tasks 1–5 (Vite MPA chạy local, QA + Independent Review)** |
+| Phạm vi | Bằng chứng kiểm chứng bộ `docs/`, **Tasks 1–5 (Vite MPA chạy local, QA + Independent Review)** và **port Hall of Fame (`origin/huuan`)** |
+
+## VERIFY-006 — Port Hall of Fame (`top_students`) & Schema thật từ `origin/huuan`
+- **Ngày, môi trường:** 2026-12-24, Windows PowerShell 5.1, Node v26.13.0, npm 11.20.0, Python 3.12.10
+
+| Kiểm tra | Lệnh / thao tác | Kết quả thực tế | Đánh giá |
+| --- | --- | --- | --- |
+| Unit tests | `npm test` (`node --test tests/*.test.js`) | `36 tests / 10 suites / 36 pass / 0 fail` (`163.73ms`, exit `0`; gồm `tests/students.test.js`) | Đạt |
+| Production build | `npm run build` | `367 modules transformed`, `1.08s`, exit `0`; `dist/index.html` `84.79 kB`, `dist/admin.html` `47.38 kB` | Đạt |
+| Cô lập bundle `/` | Quét `dist/assets/main-B4VbNHVl.js` | `NO_ADMIN_LEAKS` (0 symbol `students-admin-list`, `leads-admin-list`, `mfa-enroll`, `AuthAPI`, `exportBackupJSON`, `enrollTOTP`, `verifyOTP`) | Đạt |
+| Playwright `/` (`:3001`) | `vite preview --strictPort` (`1440×900` & `390×844`) | `3` thẻ mẫu mặc định, lọc `tieu-hoc` → `1` thẻ, mở modal `"Bé Bảo Châu"` (khóa scroll) & đóng sạch (clear HTML), `overflowDesktop: false`, `overflowMobile: false`, `0` broken images; `2` lỗi console dự kiến từ DB chưa migrate (`top_students` `404` fallback mẫu, `news_posts` `400` fallback) | Đạt (chờ migrate DB) |
+| Playwright `/admin.html` (`:3001`) | `vite preview --strictPort` | `0` errors, `0` warnings; `loginVisible: true`, `dashboardHidden: true`, có `#admin-tab-students` / `#panel-students` / `#student-form`, `inlineHandlers: 0` | Đạt |
+| Truy vết & chuẩn tài liệu | `python scripts/check_provenance.py` & `python scripts/check_docs.py` | Đã thêm 5 file mới + `.vite` vào ignore/`KIT_DIRS` + `--ack` các nguồn đổi; `PASS — 0 lỗi, 0 cảnh báo`, `check_docs: sạch (docs).` | Đạt |
 
 ## VERIFY-005 — Tasks 1–5 Vite MPA (Subagents + QA + Independent Review)
 - **Ngày, môi trường:** 2026-12-23, Windows PowerShell 5.1, Node v26.13.0, npm 11.20.0, Python 3.12.10

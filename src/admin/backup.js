@@ -1,17 +1,20 @@
 // Sources: docs/02_REQUIREMENTS.md#FR-011; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin
 import { LeadsAPI } from '../shared/api/leads.api.js';
 import { NewsAPI } from '../shared/api/news.api.js';
+import { StudentsAPI } from '../shared/api/students.api.js';
 import { TeachersAPI } from '../shared/api/teachers.api.js';
 
 export async function exportBackupJSON() {
   let newsRes;
   let teachersRes;
+  let studentsRes;
   let leadsRes;
 
   try {
-    [newsRes, teachersRes, leadsRes] = await Promise.all([
+    [newsRes, teachersRes, studentsRes, leadsRes] = await Promise.all([
       NewsAPI.getAll('all', 'all'),
       TeachersAPI.getAll('all'),
+      StudentsAPI.getAll('all'),
       LeadsAPI.getAll('all')
     ]);
   } catch (err) {
@@ -29,9 +32,13 @@ export async function exportBackupJSON() {
     exported_at: new Date().toISOString(),
     news_posts: newsRes.data || [],
     teachers: teachersRes.data || [],
+    top_students: studentsRes.error ? [] : (studentsRes.data || []),
     leads: leadsRes.error ? [] : (leadsRes.data || [])
   };
 
+  if (studentsRes.error) {
+    backupPayload.top_students_error = studentsRes.error.message || 'Không thể tải bảng top_students.';
+  }
   if (leadsRes.error) {
     backupPayload.leads_error = leadsRes.error.message || 'Không thể tải bảng leads.';
   }
@@ -46,7 +53,10 @@ export async function exportBackupJSON() {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-  if (leadsRes.error) {
-    alert('Đã xuất backup bài viết & giáo viên. Lưu ý: bảng leads chưa tải được (' + leadsRes.error.message + ').');
+  const warnings = [];
+  if (studentsRes.error) warnings.push(`bảng top_students (${studentsRes.error.message})`);
+  if (leadsRes.error) warnings.push(`bảng leads (${leadsRes.error.message})`);
+  if (warnings.length > 0) {
+    alert('Đã xuất backup bài viết & giáo viên. Lưu ý: chưa tải được ' + warnings.join(', ') + '.');
   }
 }

@@ -9,6 +9,7 @@ import { closeFacilityLightbox, initLightbox } from './lightbox.js';
 import { closeAppModal, initNavbar } from './navbar.js';
 import { closeNewsDetailModal, initNewsEvents } from './news-events.js';
 import { initPrograms } from './programs.js';
+import { closeStudentDetail, initStudents } from './students.js';
 import { closeTeacherDetail, initTeachers } from './teachers.js';
 
 function bindGlobalImageFallbacks() {
@@ -40,6 +41,7 @@ function bootstrap() {
   initNavbar();
   initPrograms();
   initTeachers();
+  initStudents();
   initNewsEvents();
   initChatbox();
   initLeadForm();
@@ -49,6 +51,7 @@ function bootstrap() {
   bindEscapeToClose(() => [
     closeNewsDetailModal,
     closeTeacherDetail,
+    closeStudentDetail,
     closeAppModal,
     closeFacilityLightbox
   ]);

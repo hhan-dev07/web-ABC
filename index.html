@@ -735,6 +735,40 @@
         </div>
       </div>
 
+      <!-- Gương mặt học sinh thành tích cao (Hall of Fame) -->
+      <div id="bang-vang-hoc-sinh" data-reveal class="mb-20">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="space-y-2.5 max-w-xl">
+            <p class="inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C2410C]">
+              <span class="w-6 h-px bg-[#C2410C]"></span>
+              <span>Bảng vàng học viên</span>
+            </p>
+            <h3 class="font-serif font-semibold text-2xl sm:text-3xl text-[#1F1610] leading-tight tracking-[-0.015em]">
+              Gương mặt học sinh thành tích cao
+            </h3>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-motion-press data-student-level="all" id="student-tab-all" class="student-level-tab px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-[#1F1610] text-white transition-colors cursor-pointer whitespace-nowrap">
+              Tất cả
+            </button>
+            <button type="button" data-motion-press data-student-level="tieu-hoc" id="student-tab-tieu-hoc" class="student-level-tab px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-[#FAF8F4] text-[#5C5147] border border-[#E7DFD3] hover:text-[#1F1610] transition-colors cursor-pointer whitespace-nowrap">
+              Tiểu học
+            </button>
+            <button type="button" data-motion-press data-student-level="thcs" id="student-tab-thcs" class="student-level-tab px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-[#FAF8F4] text-[#5C5147] border border-[#E7DFD3] hover:text-[#1F1610] transition-colors cursor-pointer whitespace-nowrap">
+              THCS
+            </button>
+            <button type="button" data-motion-press data-student-level="thpt" id="student-tab-thpt" class="student-level-tab px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-[#FAF8F4] text-[#5C5147] border border-[#E7DFD3] hover:text-[#1F1610] transition-colors cursor-pointer whitespace-nowrap">
+              THPT
+            </button>
+          </div>
+        </div>
+
+        <div id="top-students-grid" class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth no-scrollbar lg:grid lg:grid-cols-3 lg:gap-7 lg:overflow-visible lg:pb-0">
+          <!-- Rendered by src/public/students.js -->
+        </div>
+      </div>
+
       <!-- 3 Editorial Testimonials -->
       <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-6 pb-4 scroll-smooth no-scrollbar mb-20 md:grid md:grid-cols-3 md:gap-7 md:overflow-visible md:pb-0">
         <!-- Review 1 -->
@@ -1090,6 +1124,16 @@
           <span id="chat-unread-dot" class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">1</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CHI TIẾT HỌC SINH THÀNH TÍCH CAO ==================== -->
+  <div id="student-detail-modal" class="fixed inset-0 z-[92] hidden items-center justify-center bg-[#16100C]/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-[#E7DFD3] relative">
+      <button type="button" data-action="close-student-modal" aria-label="Đóng thông tin học sinh" class="sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-[#1F1610] text-[#1F1610] hover:text-white shadow-md border border-[#E7DFD3] flex items-center justify-center transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <div id="student-detail-body" class="clear-both"></div>
     </div>
   </div>
 

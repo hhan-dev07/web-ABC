@@ -36,7 +36,7 @@ CODE_SUFFIXES = {".py", ".js", ".jsx", ".ts", ".tsx", ".vue", ".svelte", ".html"
                  ".go", ".rs", ".java", ".kt", ".cs", ".php", ".rb", ".swift", ".c", ".h", ".cpp",
                  ".sql", ".sh", ".ps1"}
 # The kit's own folders are not project code.
-KIT_DIRS = {"skills", "scripts", "docs", "rules", "runs", "experimental", "dist",
+KIT_DIRS = {"skills", "scripts", "docs", "rules", "runs", "experimental", "dist", ".vite",
             ".agents", ".claude", ".githooks", ".git", "node_modules", ".venv", "venv", "__pycache__"}
 
 
