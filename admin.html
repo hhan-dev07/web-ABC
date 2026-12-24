@@ -3,12 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <title>Quản Trị Nội Dung - TRUNG TÂM ABC</title>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body class="bg-amber-50/40 min-h-screen text-slate-800 font-sans overflow-x-hidden">
+<body class="bg-amber-50/40 min-h-screen text-slate-800 font-sans overflow-x-clip">
 
   <!-- MÀN HÌNH ĐĂNG NHẬP & XÁC THỰC OTP -->
   <div id="login-section" class="min-h-screen flex items-center justify-center p-4">
@@ -171,6 +173,11 @@
           <i class="fa-solid fa-chalkboard-user"></i>
           <span>Quản lý Đội ngũ Giáo viên</span>
         </button>
+        <button type="button" id="admin-tab-students" onclick="switchAdminTab('students')"
+          class="flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-trophy"></i>
+          <span>Quản lý Học sinh thành tích</span>
+        </button>
       </div>
 
       <!-- ==================== TAB 1: QUẢN LÝ TIN TỨC & SỰ KIỆN ==================== -->
@@ -250,6 +257,11 @@
                 <input type="url" id="post-external-url" placeholder="https://www.youtube.com/watch?v=..."
                   class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white" />
               </div>
+
+              <label id="post-clear-media-wrap" class="hidden items-center gap-2 text-xs text-red-600 font-medium cursor-pointer pt-1">
+                <input type="checkbox" id="post-clear-media" class="rounded border-slate-300 text-red-600 focus:ring-red-500" />
+                <span>Xóa ảnh/video hiện tại của bài viết</span>
+              </label>
             </div>
 
             <!-- nút xem trước bài viết và nút xuất bản bài viết -->
@@ -401,6 +413,110 @@
           </div>
         </section>
       </div>
+
+      <!-- ==================== TAB 3: QUẢN LÝ HỌC SINH THÀNH TÍCH CAO ==================== -->
+      <div id="panel-students" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="student-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-trophy text-amber-500"></i> Thêm Học Sinh Thành Tích Cao
+            </h2>
+            <button type="button" id="cancel-edit-student-btn" onclick="resetStudentForm()"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+              Hủy sửa
+            </button>
+          </div>
+
+          <form id="student-form" class="space-y-3.5">
+            <input type="hidden" id="edit-student-id" value="" />
+            <input type="hidden" id="edit-student-old-url" value="" />
+            <input type="hidden" id="edit-student-old-path" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Khối học</label>
+                <select id="student-level" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white text-sm">
+                  <option value="tieu-hoc">Tiểu học</option>
+                  <option value="thcs">THCS</option>
+                  <option value="thpt">THPT</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
+                <input type="number" id="student-sort" value="1" min="1" max="100" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Họ và tên học sinh</label>
+              <input type="text" id="student-name" required placeholder="VD: Nguyễn Gia Minh"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Trường học</label>
+              <input type="text" id="student-school" required placeholder="VD: TH Bình Hưng Hòa – Bình Tân"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Điểm / Giải trên ruy-băng</label>
+                <input type="text" id="student-score" required placeholder="VD: 920 hoặc 9.5"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Nhãn dưới điểm</label>
+                <input type="text" id="student-score-label" required placeholder="VD: IC3 Spark, Toán HK1"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Mô tả thành tích (hiển thị khi bấm xem chi tiết)</label>
+              <textarea id="student-achievement" rows="3" placeholder="VD: Đạt 920/1000 điểm IC3 Spark ngay lần thi đầu tiên..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70">
+              <label class="block text-sm font-medium text-slate-700 mb-1">
+                <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Ảnh học sinh (tự nén WebP)
+              </label>
+              <input type="file" id="student-image" accept="image/*"
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+              <p class="text-[11px] text-slate-500 mt-1">• Nên chọn ảnh ngang tỷ lệ 4:3 hoặc ảnh rõ mặt, không sát mép trên.</p>
+              <p id="student-edit-image-hint" class="text-xs text-amber-700 mt-1 hidden"></p>
+              <p id="student-compress-status" class="text-xs text-emerald-700 font-medium mt-1 hidden"></p>
+            </div>
+
+            <button type="submit" id="submit-student-btn"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu học sinh thành tích cao
+            </button>
+          </form>
+        </section>
+
+        <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-award text-amber-500"></i> Danh Sách Học Sinh Bảng Vàng
+            </h2>
+            <select id="filter-student-level" onchange="loadStudentsAdmin()"
+              class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white outline-none">
+              <option value="all">Tất cả khối</option>
+              <option value="tieu-hoc">Tiểu học</option>
+              <option value="thcs">THCS</option>
+              <option value="thpt">THPT</option>
+            </select>
+          </div>
+
+          <div id="students-admin-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải danh sách học sinh...</p>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
   <!-- ==================== MODAL XEM TRƯỚC BÀI VIẾT ==================== -->
@@ -479,15 +595,13 @@
     </div>
   </div>
 
-
-    </div>
-  </div>
-
   <script src="js/config/env.js"></script>
+  <script src="js/utils/dom.util.js"></script>
   <script src="js/api/auth.api.js"></script>
   <script src="js/api/media.api.js"></script>
   <script src="js/api/news.api.js"></script>
   <script src="js/api/teachers.api.js"></script>
+  <script src="js/api/students.api.js"></script>
   <script src="js/pages/admin.page.js"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-﻿const CATEGORY_LABELS = {
+const CATEGORY_LABELS = {
   'su-kien': { text: 'Sự kiện', badge: 'bg-amber-100 text-amber-800' },
   'khai-giang': { text: 'Khai giảng', badge: 'bg-orange-100 text-orange-800' },
   'chia-se': { text: 'Chia sẻ', badge: 'bg-blue-100 text-blue-800' }
@@ -10,34 +10,46 @@ const TEACHER_CAT_LABELS = {
   'nang-khieu': { text: 'Tin học IC3 & Năng khiếu', badge: 'bg-emerald-100 text-emerald-800' }
 };
 
+const STUDENT_LEVEL_LABELS = {
+  'tieu-hoc': { text: 'Tiểu học', badge: 'bg-amber-100 text-amber-800' },
+  'thcs': { text: 'THCS', badge: 'bg-blue-100 text-blue-800' },
+  'thpt': { text: 'THPT', badge: 'bg-emerald-100 text-emerald-800' }
+};
+
 let cachedPosts = [];
 let cachedTeachers = [];
+let cachedStudents = [];
 let currentMfaFactorId = null;
 
 function switchAdminTab(tabName) {
   const btnNews = document.getElementById('admin-tab-news');
   const btnTeachers = document.getElementById('admin-tab-teachers');
+  const btnStudents = document.getElementById('admin-tab-students');
   const panelNews = document.getElementById('panel-news');
   const panelTeachers = document.getElementById('panel-teachers');
+  const panelStudents = document.getElementById('panel-students');
 
   const activeClass = 'flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer';
   const inactiveClass = 'flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer';
 
+  [btnNews, btnTeachers, btnStudents].forEach(b => { if (b) b.className = inactiveClass; });
+  [panelNews, panelTeachers, panelStudents].forEach(p => {
+    if (!p) return;
+    p.classList.add('hidden');
+    p.classList.remove('grid');
+  });
+
   if (tabName === 'teachers') {
-    btnTeachers.className = activeClass;
-    btnNews.className = inactiveClass;
-    panelNews.classList.add('hidden');
-    panelNews.classList.remove('grid');
-    panelTeachers.classList.remove('hidden');
-    panelTeachers.classList.add('grid');
+    if (btnTeachers) btnTeachers.className = activeClass;
+    if (panelTeachers) { panelTeachers.classList.remove('hidden'); panelTeachers.classList.add('grid'); }
     loadTeachersAdmin();
+  } else if (tabName === 'students') {
+    if (btnStudents) btnStudents.className = activeClass;
+    if (panelStudents) { panelStudents.classList.remove('hidden'); panelStudents.classList.add('grid'); }
+    loadStudentsAdmin();
   } else {
-    btnNews.className = activeClass;
-    btnTeachers.className = inactiveClass;
-    panelTeachers.classList.add('hidden');
-    panelTeachers.classList.remove('grid');
-    panelNews.classList.remove('hidden');
-    panelNews.classList.add('grid');
+    if (btnNews) btnNews.className = activeClass;
+    if (panelNews) { panelNews.classList.remove('hidden'); panelNews.classList.add('grid'); }
     loadPosts();
   }
 }
@@ -77,7 +89,7 @@ async function checkAuth() {
     document.getElementById('login-section').classList.add('hidden');
     document.getElementById('dashboard-section').classList.remove('hidden');
     document.getElementById('user-badge').textContent = `Đang đăng nhập (Bảo mật OTP): ${session.user.email}`;
-    await Promise.all([loadSystemStats(), loadPosts(), loadTeachersAdmin()]);
+    await Promise.all([loadSystemStats(), loadPosts(), loadTeachersAdmin(), loadStudentsAdmin()]);
     return;
   }
 
@@ -181,10 +193,12 @@ async function handleLogout() {
 }
 
 async function loadSystemStats() {
-  const [{ data, error }, { count: teacherCount }] = await Promise.all([
+  const [{ data, error }, { count: teacherCount }, studentsCountRes] = await Promise.all([
     NewsAPI.getSystemStats(),
-    TeachersAPI.count()
+    TeachersAPI.count(),
+    typeof StudentsAPI !== 'undefined' ? StudentsAPI.count() : Promise.resolve({ count: 0 })
   ]);
+  const studentCount = studentsCountRes?.count || 0;
 
   if (error || !data) {
     document.getElementById('storage-text').textContent = 'Chưa có dữ liệu';
@@ -208,7 +222,7 @@ async function loadSystemStats() {
   document.getElementById('db-text').textContent = `${dbMB} MB / 500 MB`;
   document.getElementById('db-bar').style.width = `${Math.max(dbPercent, 2)}%`;
 
-  document.getElementById('total-posts-text').textContent = `${data.total_posts} bài • ${teacherCount || 0} giáo viên`;
+  document.getElementById('total-posts-text').textContent = `${data.total_posts} bài • ${teacherCount || 0} GV • ${studentCount} HS`;
   document.getElementById('category-breakdown').innerHTML = `
     <span class="px-2 py-1 bg-amber-50 text-amber-700 rounded-lg">Sự kiện: ${data.su_kien_count}</span>
     <span class="px-2 py-1 bg-orange-50 text-orange-700 rounded-lg">Khai giảng: ${data.khai_giang_count}</span>
@@ -238,6 +252,14 @@ function startEditPost(id) {
     : 'Bài viết chưa có ảnh/video. Bạn có thể tải tệp mới lên.';
   hint.classList.remove('hidden');
 
+  const clearWrap = document.getElementById('post-clear-media-wrap');
+  const clearChk = document.getElementById('post-clear-media');
+  if (clearChk) clearChk.checked = false;
+  if (clearWrap) {
+    clearWrap.classList.toggle('hidden', !post.media_url);
+    clearWrap.classList.toggle('flex', Boolean(post.media_url));
+  }
+
   document.getElementById('post-form-heading').innerHTML = '<i class="fa-solid fa-pen text-amber-500"></i> Chỉnh Sửa Bài Viết';
   document.getElementById('submit-post-btn').innerHTML = '<i class="fa-solid fa-check"></i> Cập nhật bài viết';
   document.getElementById('cancel-edit-post-btn').classList.remove('hidden');
@@ -251,6 +273,13 @@ function resetPostForm() {
   document.getElementById('edit-post-old-path').value = '';
   document.getElementById('post-author').value = 'Ban Học Thuật ABC';
   document.getElementById('post-edit-image-hint').classList.add('hidden');
+  const clearWrap = document.getElementById('post-clear-media-wrap');
+  const clearChk = document.getElementById('post-clear-media');
+  if (clearChk) clearChk.checked = false;
+  if (clearWrap) {
+    clearWrap.classList.add('hidden');
+    clearWrap.classList.remove('flex');
+  }
   document.getElementById('compress-status').classList.add('hidden');
   document.getElementById('video-upload-progress-wrap').classList.add('hidden');
   document.getElementById('post-form-heading').innerHTML = '<i class="fa-solid fa-pen-to-square text-amber-500"></i> Đăng Bài Viết Mới';
@@ -277,14 +306,16 @@ document.getElementById('post-form').addEventListener('submit', async (e) => {
   const author = document.getElementById('post-author').value.trim();
   const selectedFile = document.getElementById('post-image').files[0];
   const externalUrl = document.getElementById('post-external-url').value.trim();
+  const clearMedia = Boolean(document.getElementById('post-clear-media')?.checked);
 
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang xử lý & lưu...';
   progressWrap.classList.add('hidden');
 
+  let newlyUploadedPath = null;
   try {
-    let mediaUrl = externalUrl || oldUrl;
-    let filePath = externalUrl ? null : oldPath;
+    let mediaUrl = clearMedia ? null : (externalUrl || oldUrl);
+    let filePath = clearMedia ? null : (externalUrl ? null : oldPath);
 
     if (selectedFile) {
       const isVideo = selectedFile.type.startsWith('video/') || /\.(mp4|mov|webm|avi)$/i.test(selectedFile.name);
@@ -300,9 +331,7 @@ document.getElementById('post-form').addEventListener('submit', async (e) => {
           progressText.textContent = `Đang tải video (${sizeMB} MB) lên Cloudinary: ${percent}%`;
         });
 
-        await MediaAPI.removeFromSupabase(oldPath);
         filePath = null;
-
         statusEl.textContent = `Đã tải video lên Cloudinary thành công (${sizeMB} MB)!`;
         statusEl.classList.remove('hidden');
       } else {
@@ -310,17 +339,22 @@ document.getElementById('post-form').addEventListener('submit', async (e) => {
         statusEl.textContent = `Đã nén ảnh: ${uploaded.originalKB} KB → ${uploaded.compressedKB} KB (WebP)`;
         statusEl.classList.remove('hidden');
 
-        await MediaAPI.removeFromSupabase(oldPath);
         mediaUrl = uploaded.publicUrl;
         filePath = uploaded.filePath;
+        newlyUploadedPath = uploaded.filePath;
       }
-    } else if (externalUrl && oldPath) {
-      await MediaAPI.removeFromSupabase(oldPath);
     }
 
     const payload = { category, title, summary, content, author, media_url: mediaUrl, file_path: filePath };
     const { error } = editId ? await NewsAPI.update(editId, payload) : await NewsAPI.create(payload);
-    if (error) throw error;
+    if (error) {
+      if (newlyUploadedPath) await MediaAPI.removeFromSupabase(newlyUploadedPath);
+      throw error;
+    }
+
+    if (oldPath && (selectedFile || externalUrl || clearMedia)) {
+      await MediaAPI.removeFromSupabase(oldPath);
+    }
 
     alert(editId ? 'Cập nhật bài viết thành công!' : 'Đăng bài viết thành công!');
     resetPostForm();
@@ -342,7 +376,7 @@ async function loadPosts() {
   const { data, error } = await NewsAPI.getAll(filterCat);
 
   if (error) {
-    listEl.innerHTML = `<p class="text-sm text-red-500">Lỗi tải dữ liệu: ${error.message}</p>`;
+    listEl.innerHTML = `<p class="text-sm text-red-500">Lỗi tải dữ liệu: ${escapeHtml(error.message)}</p>`;
     return;
   }
 
@@ -355,14 +389,15 @@ async function loadPosts() {
   listEl.innerHTML = cachedPosts.map((post) => {
     const cat = CATEGORY_LABELS[post.category] || { text: post.category, badge: 'bg-slate-100 text-slate-700' };
     const dateStr = new Date(post.created_at).toLocaleDateString('vi-VN');
-    const safePath = post.file_path ? `'${post.file_path}'` : 'null';
     const isVideoUrl = post.media_url && (/\/video\/upload\//i.test(post.media_url) || /\.(mp4|webm|mov)(\?|$)/i.test(post.media_url));
+    const safeMediaUrl = escapeAttrUrl(post.media_url);
+    const safeId = escapeHtml(post.id);
 
     let thumbHtml = `<div class="w-20 h-20 rounded-lg bg-amber-50 text-amber-400 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-newspaper text-2xl"></i></div>`;
-    if (isVideoUrl) {
+    if (isVideoUrl && safeMediaUrl) {
       thumbHtml = `<div class="w-20 h-20 rounded-lg bg-slate-900 text-amber-400 flex flex-col items-center justify-center flex-shrink-0 text-xs font-bold gap-1"><i class="fa-solid fa-circle-play text-2xl"></i><span>VIDEO</span></div>`;
-    } else if (post.media_url) {
-      thumbHtml = `<img src="${post.media_url}" alt="" class="w-20 h-20 object-cover rounded-lg flex-shrink-0 bg-slate-100" onerror="this.style.display='none'" />`;
+    } else if (safeMediaUrl) {
+      thumbHtml = `<img src="${safeMediaUrl}" alt="" class="w-20 h-20 object-cover rounded-lg flex-shrink-0 bg-slate-100" onerror="this.style.display='none'" />`;
     }
 
     return `
@@ -370,18 +405,18 @@ async function loadPosts() {
         ${thumbHtml}
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap mb-1">
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${cat.text}</span>
-            <span class="text-xs text-slate-400">${dateStr} • ${post.author}</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${escapeHtml(cat.text)}</span>
+            <span class="text-xs text-slate-400">${escapeHtml(dateStr)} • ${escapeHtml(post.author)}</span>
           </div>
-          <h3 class="font-bold text-slate-800 text-sm line-clamp-1">${post.title}</h3>
-          <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${post.summary}</p>
+          <h3 class="font-bold text-slate-800 text-sm line-clamp-1">${escapeHtml(post.title)}</h3>
+          <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${escapeHtml(post.summary)}</p>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button onclick="startEditPost(${post.id})" title="Sửa bài viết"
+          <button type="button" data-action="edit-post" data-id="${safeId}" title="Sửa bài viết"
             class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer">
             <i class="fa-solid fa-pen-to-square"></i>
           </button>
-          <button onclick="deletePost(${post.id}, ${safePath})" title="Xóa bài viết"
+          <button type="button" data-action="delete-post" data-id="${safeId}" title="Xóa bài viết"
             class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer">
             <i class="fa-solid fa-trash-can"></i>
           </button>
@@ -391,17 +426,20 @@ async function loadPosts() {
   }).join('');
 }
 
-async function deletePost(id, filePath) {
+async function deletePost(id) {
+  const post = cachedPosts.find(p => String(p.id) === String(id));
   if (!confirm('Bạn có chắc chắn muốn xóa bài viết này?')) return;
-  await MediaAPI.removeFromSupabase(filePath);
   const { error } = await NewsAPI.delete(id);
   if (error) {
     alert('Lỗi khi xóa bài: ' + error.message);
-  } else {
-    if (document.getElementById('edit-post-id').value == id) resetPostForm();
-    loadSystemStats();
-    loadPosts();
+    return;
   }
+  if (post?.file_path) {
+    await MediaAPI.removeFromSupabase(post.file_path);
+  }
+  if (document.getElementById('edit-post-id').value == id) resetPostForm();
+  loadSystemStats();
+  loadPosts();
 }
 
 // ==================== QUẢN LÝ ĐỘI NGŨ GIÁO VIÊN ====================
@@ -469,6 +507,7 @@ document.getElementById('teacher-form').addEventListener('submit', async (e) => 
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang lưu hồ sơ...';
 
+  let newlyUploadedPath = null;
   try {
     let image_url = oldUrl;
     let file_path = oldPath;
@@ -478,14 +517,21 @@ document.getElementById('teacher-form').addEventListener('submit', async (e) => 
       statusEl.textContent = `Đã nén ảnh chân dung: ${uploaded.originalKB} KB → ${uploaded.compressedKB} KB (WebP)`;
       statusEl.classList.remove('hidden');
 
-      await MediaAPI.removeFromSupabase(oldPath);
       image_url = uploaded.publicUrl;
       file_path = uploaded.filePath;
+      newlyUploadedPath = uploaded.filePath;
     }
 
     const payload = { category, sort_order, name, subject_label, badge, degree, summary, bio, image_url, file_path };
     const { error } = editId ? await TeachersAPI.update(editId, payload) : await TeachersAPI.create(payload);
-    if (error) throw error;
+    if (error) {
+      if (newlyUploadedPath) await MediaAPI.removeFromSupabase(newlyUploadedPath);
+      throw error;
+    }
+
+    if (oldPath && newlyUploadedPath) {
+      await MediaAPI.removeFromSupabase(oldPath);
+    }
 
     alert(editId ? 'Cập nhật hồ sơ giáo viên thành công!' : 'Thêm giáo viên mới thành công!');
     resetTeacherForm();
@@ -507,7 +553,7 @@ async function loadTeachersAdmin() {
   const { data, error } = await TeachersAPI.getAll(filterCat);
 
   if (error) {
-    listEl.innerHTML = `<p class="text-sm text-red-500">Lỗi tải danh sách giáo viên: ${error.message}</p>`;
+    listEl.innerHTML = `<p class="text-sm text-red-500">Lỗi tải danh sách giáo viên: ${escapeHtml(error.message)}</p>`;
     return;
   }
 
@@ -519,30 +565,31 @@ async function loadTeachersAdmin() {
 
   listEl.innerHTML = cachedTeachers.map((t) => {
     const cat = TEACHER_CAT_LABELS[t.category] || { text: t.category, badge: 'bg-slate-100 text-slate-700' };
-    const safePath = t.file_path ? `'${t.file_path}'` : 'null';
+    const safeImageUrl = escapeAttrUrl(t.image_url);
+    const safeId = escapeHtml(t.id);
 
     return `
       <div class="p-4 rounded-xl border border-slate-200 hover:border-amber-300 transition flex gap-3.5 items-start">
-        ${t.image_url
-          ? `<img src="${t.image_url}" alt="${t.name}" class="w-16 h-20 object-cover object-top rounded-lg flex-shrink-0 bg-amber-50 border border-amber-100" onerror="this.style.display='none'" />`
+        ${safeImageUrl
+          ? `<img src="${safeImageUrl}" alt="${escapeHtml(t.name)}" class="w-16 h-20 object-cover object-top rounded-lg flex-shrink-0 bg-amber-50 border border-amber-100" onerror="this.style.display='none'" />`
           : `<div class="w-16 h-20 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-user-tie text-2xl"></i></div>`
         }
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap mb-1">
-            <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${cat.text}</span>
-            <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">${t.badge}</span>
-            <span class="text-xs text-slate-400">Thứ tự: #${t.sort_order}</span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${escapeHtml(cat.text)}</span>
+            <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">${escapeHtml(t.badge)}</span>
+            <span class="text-xs text-slate-400">Thứ tự: #${escapeHtml(t.sort_order)}</span>
           </div>
-          <h3 class="font-bold text-slate-800 text-sm">${t.name}</h3>
-          <p class="text-xs font-medium text-amber-700 mt-0.5">${t.subject_label} • ${t.degree}</p>
-          <p class="text-xs text-slate-500 line-clamp-2 mt-1">${t.summary}</p>
+          <h3 class="font-bold text-slate-800 text-sm">${escapeHtml(t.name)}</h3>
+          <p class="text-xs font-medium text-amber-700 mt-0.5">${escapeHtml(t.subject_label)} • ${escapeHtml(t.degree)}</p>
+          <p class="text-xs text-slate-500 line-clamp-2 mt-1">${escapeHtml(t.summary)}</p>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button onclick="startEditTeacher(${t.id})" title="Sửa hồ sơ giáo viên"
+          <button type="button" data-action="edit-teacher" data-id="${safeId}" title="Sửa hồ sơ giáo viên"
             class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer">
             <i class="fa-solid fa-pen-to-square"></i>
           </button>
-          <button onclick="deleteTeacher(${t.id}, ${safePath})" title="Xóa giáo viên"
+          <button type="button" data-action="delete-teacher" data-id="${safeId}" title="Xóa giáo viên"
             class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer">
             <i class="fa-solid fa-trash-can"></i>
           </button>
@@ -552,27 +599,215 @@ async function loadTeachersAdmin() {
   }).join('');
 }
 
-async function deleteTeacher(id, filePath) {
+async function deleteTeacher(id) {
+  const teacher = cachedTeachers.find(item => String(item.id) === String(id));
   if (!confirm('Bạn có chắc chắn muốn xóa hồ sơ giáo viên này?')) return;
-  await MediaAPI.removeFromSupabase(filePath);
   const { error } = await TeachersAPI.delete(id);
   if (error) {
     alert('Lỗi khi xóa giáo viên: ' + error.message);
-  } else {
-    if (document.getElementById('edit-teacher-id').value == id) resetTeacherForm();
-    loadSystemStats();
-    loadTeachersAdmin();
+    return;
   }
+  if (teacher?.file_path) {
+    await MediaAPI.removeFromSupabase(teacher.file_path);
+  }
+  if (document.getElementById('edit-teacher-id').value == id) resetTeacherForm();
+  loadSystemStats();
+  loadTeachersAdmin();
+}
+
+// ==================== QUẢN LÝ HỌC SINH THÀNH TÍCH CAO ====================
+function startEditStudent(id) {
+  const s = cachedStudents.find(item => String(item.id) === String(id));
+  if (!s) return;
+
+  document.getElementById('edit-student-id').value = s.id;
+  document.getElementById('edit-student-old-url').value = s.image_url || '';
+  document.getElementById('edit-student-old-path').value = s.file_path || '';
+
+  document.getElementById('student-level').value = s.level || 'tieu-hoc';
+  document.getElementById('student-sort').value = s.sort_order ?? 10;
+  document.getElementById('student-name').value = s.name || '';
+  document.getElementById('student-school').value = s.school || '';
+  document.getElementById('student-score').value = s.score || '';
+  document.getElementById('student-score-label').value = s.score_label || '';
+  document.getElementById('student-achievement').value = s.achievement || '';
+
+  const hint = document.getElementById('student-edit-image-hint');
+  hint.textContent = s.image_url
+    ? 'Đang giữ ảnh học sinh hiện tại. Chỉ chọn tệp mới nếu muốn đổi ảnh.'
+    : 'Chưa có ảnh học sinh. Bạn có thể chọn ảnh để tải lên.';
+  hint.classList.remove('hidden');
+
+  document.getElementById('student-form-heading').innerHTML = '<i class="fa-solid fa-pen text-amber-500"></i> Sửa Học Sinh Thành Tích Cao';
+  document.getElementById('submit-student-btn').innerHTML = '<i class="fa-solid fa-check"></i> Cập nhật học sinh';
+  document.getElementById('cancel-edit-student-btn').classList.remove('hidden');
+  document.getElementById('panel-students').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetStudentForm() {
+  document.getElementById('student-form')?.reset();
+  document.getElementById('edit-student-id').value = '';
+  document.getElementById('edit-student-old-url').value = '';
+  document.getElementById('edit-student-old-path').value = '';
+  document.getElementById('student-sort').value = '1';
+  document.getElementById('student-edit-image-hint').classList.add('hidden');
+  document.getElementById('student-compress-status').classList.add('hidden');
+  document.getElementById('student-form-heading').innerHTML = '<i class="fa-solid fa-trophy text-amber-500"></i> Thêm Học Sinh Thành Tích Cao';
+  document.getElementById('submit-student-btn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu học sinh thành tích cao';
+  document.getElementById('cancel-edit-student-btn').classList.add('hidden');
+}
+
+document.getElementById('student-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submit-student-btn');
+  const statusEl = document.getElementById('student-compress-status');
+
+  const editId = document.getElementById('edit-student-id').value;
+  const oldUrl = document.getElementById('edit-student-old-url').value || null;
+  const oldPath = document.getElementById('edit-student-old-path').value || null;
+
+  const level = document.getElementById('student-level').value;
+  const sort_order = parseInt(document.getElementById('student-sort').value, 10) || 10;
+  const name = document.getElementById('student-name').value.trim();
+  const school = document.getElementById('student-school').value.trim();
+  const score = document.getElementById('student-score').value.trim();
+  const score_label = document.getElementById('student-score-label').value.trim();
+  const achievement = document.getElementById('student-achievement').value.trim();
+  const imageFile = document.getElementById('student-image').files[0];
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang lưu học sinh...';
+
+  let newlyUploadedPath = null;
+  try {
+    let image_url = oldUrl;
+    let file_path = oldPath;
+
+    if (imageFile) {
+      const uploaded = await MediaAPI.uploadImageToSupabase(imageFile, 'students', 900, 0.85);
+      statusEl.textContent = `Đã nén ảnh học sinh: ${uploaded.originalKB} KB → ${uploaded.compressedKB} KB (WebP)`;
+      statusEl.classList.remove('hidden');
+
+      image_url = uploaded.publicUrl;
+      file_path = uploaded.filePath;
+      newlyUploadedPath = uploaded.filePath;
+    }
+
+    const payload = { level, sort_order, name, school, score, score_label, achievement, image_url, file_path };
+    const { error } = editId ? await StudentsAPI.update(editId, payload) : await StudentsAPI.create(payload);
+    if (error) {
+      if (newlyUploadedPath) await MediaAPI.removeFromSupabase(newlyUploadedPath);
+      throw error;
+    }
+
+    if (oldPath && newlyUploadedPath) {
+      await MediaAPI.removeFromSupabase(oldPath);
+    }
+
+    alert(editId ? 'Cập nhật học sinh thành công!' : 'Thêm học sinh thành tích cao thành công!');
+    resetStudentForm();
+    loadSystemStats();
+    loadStudentsAdmin();
+  } catch (err) {
+    alert('Có lỗi xảy ra: ' + (err?.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = editId
+      ? '<i class="fa-solid fa-check"></i> Cập nhật học sinh'
+      : '<i class="fa-solid fa-floppy-disk"></i> Lưu học sinh thành tích cao';
+  }
+});
+
+async function loadStudentsAdmin() {
+  const listEl = document.getElementById('students-admin-list');
+  const filterSelect = document.getElementById('filter-student-level');
+  if (!listEl || typeof StudentsAPI === 'undefined') return;
+
+  const filterLevel = filterSelect ? filterSelect.value : 'all';
+  const { data, error } = await StudentsAPI.getAll(filterLevel);
+
+  if (error) {
+    listEl.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+      <p class="font-bold mb-1">Chưa tải được bảng <code>top_students</code> trên Supabase</p>
+      <p>${escapeHtml(error.message)}</p>
+      <p class="mt-1">Hãy chạy mục <strong>5. BẢNG HỌC SINH THÀNH TÍCH CAO</strong> trong file <code>backend/schema.sql</code> trên Supabase SQL Editor rồi tải lại trang.</p>
+    </div>`;
+    return;
+  }
+
+  cachedStudents = data || [];
+  if (cachedStudents.length === 0) {
+    listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Chưa có học sinh nào trong khối này.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = cachedStudents.map((s) => {
+    const lvl = STUDENT_LEVEL_LABELS[s.level] || { text: s.level, badge: 'bg-slate-100 text-slate-700' };
+    const safeImageUrl = escapeAttrUrl(s.image_url);
+    const safeId = escapeHtml(s.id);
+
+    return `
+      <div class="p-4 rounded-xl border border-slate-200 hover:border-amber-300 transition flex gap-3.5 items-start">
+        <div class="relative w-20 h-16 rounded-lg overflow-hidden bg-amber-50 border border-amber-100 flex-shrink-0 flex items-center justify-center">
+          ${safeImageUrl
+            ? `<img src="${safeImageUrl}" alt="${escapeHtml(s.name)}" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />`
+            : `<i class="fa-solid fa-user-graduate text-xl text-amber-500"></i>`
+          }
+          <span class="absolute top-0 right-0 bg-[#DC2626] text-white text-[10px] font-bold px-1.5 py-0.5 rounded-bl-md">${escapeHtml(s.score)}</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${lvl.badge}">${escapeHtml(lvl.text)}</span>
+            <span class="text-xs font-semibold text-red-700 bg-red-50 px-2 py-0.5 rounded-md">${escapeHtml(s.score)} • ${escapeHtml(s.score_label)}</span>
+            <span class="text-xs text-slate-400">Thứ tự: #${escapeHtml(s.sort_order)}</span>
+          </div>
+          <h3 class="font-bold text-slate-800 text-sm">${escapeHtml(s.name)}</h3>
+          <p class="text-xs font-medium text-slate-600 mt-0.5">${escapeHtml(s.school)}</p>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" data-action="edit-student" data-id="${safeId}" title="Sửa học sinh"
+            class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+          <button type="button" data-action="delete-student" data-id="${safeId}" title="Xóa học sinh"
+            class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function deleteStudent(id) {
+  const student = cachedStudents.find(item => String(item.id) === String(id));
+  if (!confirm('Bạn có chắc chắn muốn xóa học sinh này khỏi Bảng vàng?')) return;
+  const { error } = await StudentsAPI.delete(id);
+  if (error) {
+    alert('Lỗi khi xóa học sinh: ' + error.message);
+    return;
+  }
+  if (student?.file_path) {
+    await MediaAPI.removeFromSupabase(student.file_path);
+  }
+  if (document.getElementById('edit-student-id').value == id) resetStudentForm();
+  loadSystemStats();
+  loadStudentsAdmin();
 }
 
 async function exportBackupJSON() {
-  const [newsRes, teachersRes] = await Promise.all([NewsAPI.getAll(), TeachersAPI.getAll()]);
+  const [newsRes, teachersRes, studentsRes] = await Promise.all([
+    NewsAPI.getAll(),
+    TeachersAPI.getAll(),
+    typeof StudentsAPI !== 'undefined' ? StudentsAPI.getAll() : Promise.resolve({ data: [], error: null })
+  ]);
   if (newsRes.error || teachersRes.error) return alert('Không thể tải dữ liệu sao lưu.');
 
   const backupPayload = {
     exported_at: new Date().toISOString(),
     news_posts: newsRes.data,
-    teachers: teachersRes.data
+    teachers: teachersRes.data,
+    top_students: studentsRes?.error ? [] : (studentsRes?.data || [])
   };
 
   const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
@@ -583,6 +818,30 @@ async function exportBackupJSON() {
   a.click();
   URL.revokeObjectURL(url);
 }
+
+document.getElementById('posts-list')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = Number(btn.dataset.id) || btn.dataset.id;
+  if (btn.dataset.action === 'edit-post') startEditPost(id);
+  if (btn.dataset.action === 'delete-post') deletePost(id);
+});
+
+document.getElementById('teachers-admin-list')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = Number(btn.dataset.id) || btn.dataset.id;
+  if (btn.dataset.action === 'edit-teacher') startEditTeacher(id);
+  if (btn.dataset.action === 'delete-teacher') deleteTeacher(id);
+});
+
+document.getElementById('students-admin-list')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = Number(btn.dataset.id) || btn.dataset.id;
+  if (btn.dataset.action === 'edit-student') startEditStudent(id);
+  if (btn.dataset.action === 'delete-student') deleteStudent(id);
+});
 
 checkAuth();
 let previewMediaObjectUrl = null;
@@ -601,28 +860,41 @@ function buildPreviewMediaHtml(fileInput, externalUrlInput) {
 
   const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
   const externalUrl = externalUrlInput ? externalUrlInput.value.trim() : "";
+  const clearMedia = Boolean(document.getElementById("post-clear-media")?.checked);
+  const fallbackOldUrl = clearMedia ? "" : (document.getElementById("edit-post-old-url")?.value || "").trim();
+  const effectiveUrl = externalUrl || fallbackOldUrl;
 
   // 1. Ưu tiên ảnh hoặc video đang chọn từ máy tính
   if (file) {
     previewMediaObjectUrl = URL.createObjectURL(file);
-    if (file.type.startsWith("image/")) {
-      return `<img src="${previewMediaObjectUrl}" alt="Ảnh xem trước" class="w-full max-h-96 object-cover" />`;
+    const safeBlobUrl = escapeAttrUrl(previewMediaObjectUrl, true);
+    if (file.type.startsWith("image/") && safeBlobUrl) {
+      return `<img src="${safeBlobUrl}" alt="Ảnh xem trước" class="w-full max-h-96 object-cover" />`;
     }
-    if (file.type.startsWith("video/")) {
-      return `<video src="${previewMediaObjectUrl}" controls class="w-full max-h-96 bg-black"></video>`;
+    if (file.type.startsWith("video/") && safeBlobUrl) {
+      return `<video src="${safeBlobUrl}" controls class="w-full max-h-96 bg-black"></video>`;
     }
-    return `<p class="p-4 text-xs text-slate-600">Tệp đã chọn: <strong>${file.name}</strong></p>`;
+    return `<p class="p-4 text-xs text-slate-600">Tệp đã chọn: <strong>${escapeHtml(file.name)}</strong></p>`;
   }
 
-  // 2. Nếu không chọn file thì kiểm tra link YouTube
-  const ytEmbed = getYouTubeEmbedUrl(externalUrl);
+  // 2. Nếu không chọn file thì kiểm tra link YouTube (mới nhập hoặc đang lưu)
+  const ytEmbed = getYouTubeEmbedUrl(effectiveUrl);
   if (ytEmbed) {
-    return `<div class="aspect-video w-full"><iframe src="${ytEmbed}" class="w-full h-full" allowfullscreen></iframe></div>`;
+    return `<div class="aspect-video w-full"><iframe src="${escapeAttrUrl(ytEmbed)}" class="w-full h-full" allowfullscreen></iframe></div>`;
   }
 
-  // 3. Link ngoài khác (Google Drive, v.v.)
-  if (externalUrl) {
-    return `<p class="p-4 text-xs text-slate-600 break-all">Link đính kèm: <a href="${externalUrl}" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">${externalUrl}</a></p>`;
+  // 3. Video Cloudinary / MP4 / WebM đã lưu
+  const safeEffectiveUrl = escapeAttrUrl(effectiveUrl);
+  if (safeEffectiveUrl && (/\/video\/upload\//i.test(effectiveUrl) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(effectiveUrl))) {
+    return `<video src="${safeEffectiveUrl}" controls class="w-full max-h-96 bg-black"></video>`;
+  }
+
+  // 4. Ảnh đã lưu (Supabase WebP) hoặc link ngoài khác
+  if (safeEffectiveUrl) {
+    if (/\.(webp|jpe?g|png|gif|avif)(\?.*)?$/i.test(effectiveUrl) || effectiveUrl.includes('/storage/v1/object/public/')) {
+      return `<img src="${safeEffectiveUrl}" alt="Ảnh xem trước" class="w-full max-h-96 object-cover" />`;
+    }
+    return `<p class="p-4 text-xs text-slate-600 break-all">Link đính kèm: <a href="${safeEffectiveUrl}" target="_blank" rel="noopener noreferrer" class="text-amber-700 underline">${escapeHtml(effectiveUrl)}</a></p>`;
   }
 
   return `<p class="p-4 text-xs text-slate-400 italic">Chưa chọn ảnh bìa, video hoặc link ngoài</p>`;
@@ -671,66 +943,6 @@ function confirmPublishFromPreview() {
   }
 }
 
-function openTeacherPreview() {
-  const modal = document.getElementById("teacher-preview-modal");
-  if (!modal) return;
-
-  const catSelect = document.getElementById("teacher-category");
-  const catText = catSelect && catSelect.selectedOptions[0] ? catSelect.selectedOptions[0].textContent.trim() : "";
-  const sortVal = document.getElementById("teacher-sort")?.value || "1";
-  const nameVal = (document.getElementById("teacher-name")?.value || "").trim();
-  const subjectVal = (document.getElementById("teacher-subject-label")?.value || "").trim();
-  const badgeVal = (document.getElementById("teacher-badge")?.value || "").trim();
-  const degreeVal = (document.getElementById("teacher-degree")?.value || "").trim();
-  const summaryVal = (document.getElementById("teacher-summary")?.value || "").trim();
-  const bioVal = (document.getElementById("teacher-bio")?.value || "").trim();
-  const fileInput = document.getElementById("teacher-image");
-
-  if (previewTeacherObjectUrl) {
-    URL.revokeObjectURL(previewTeacherObjectUrl);
-    previewTeacherObjectUrl = null;
-  }
-
-  const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
-  const avatarEl = document.getElementById("preview-teacher-avatar");
-  if (file) {
-    previewTeacherObjectUrl = URL.createObjectURL(file);
-    avatarEl.innerHTML = `<img src="${previewTeacherObjectUrl}" alt="Ảnh xem trước" class="w-full h-full object-cover object-top" />`;
-  } else {
-    avatarEl.innerHTML = `<i class="fa-solid fa-user-tie text-3xl text-amber-400"></i>`;
-  }
-
-  document.getElementById("preview-teacher-category").textContent = catText;
-  document.getElementById("preview-teacher-sort").textContent = `Thứ tự: #${sortVal}`;
-  document.getElementById("preview-teacher-badge").textContent = badgeVal || "Giáo viên";
-  document.getElementById("preview-teacher-name").textContent = nameVal || "(Chưa nhập họ tên)";
-  document.getElementById("preview-teacher-subject").textContent = subjectVal || "(Chưa nhập môn phụ trách)";
-  document.getElementById("preview-teacher-degree").textContent = degreeVal || "(Chưa nhập học vị / chứng chỉ)";
-  document.getElementById("preview-teacher-summary").textContent = summaryVal || "(Chưa nhập tóm tắt ngắn)";
-  document.getElementById("preview-teacher-bio").textContent = bioVal || "(Chưa nhập tiểu sử chi tiết)";
-
-  modal.classList.remove("hidden");
-  modal.classList.add("flex");
-}
-
-function closeTeacherPreview() {
-  const modal = document.getElementById("teacher-preview-modal");
-  if (!modal) return;
-  modal.classList.add("hidden");
-  modal.classList.remove("flex");
-  if (previewTeacherObjectUrl) {
-    URL.revokeObjectURL(previewTeacherObjectUrl);
-    previewTeacherObjectUrl = null;
-  }
-}
-
-function confirmSaveTeacherFromPreview() {
-  closeTeacherPreview();
-  const submitBtn = document.getElementById("submit-teacher-btn");
-  if (submitBtn) {
-    submitBtn.click();
-  }
-}
 let previewTeacherObjectUrl = null;
 
 function openTeacherPreview() {
@@ -754,10 +966,19 @@ function openTeacherPreview() {
   }
 
   const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+  const oldTeacherUrl = (document.getElementById("edit-teacher-old-url")?.value || "").trim();
   const avatarEl = document.getElementById("preview-teacher-avatar");
   if (file) {
     previewTeacherObjectUrl = URL.createObjectURL(file);
-    avatarEl.innerHTML = `<img src="${previewTeacherObjectUrl}" alt="Ảnh xem trước" class="w-full h-full object-cover object-top" />`;
+    const safeBlobUrl = escapeAttrUrl(previewTeacherObjectUrl, true);
+    avatarEl.innerHTML = safeBlobUrl
+      ? `<img src="${safeBlobUrl}" alt="Ảnh xem trước" class="w-full h-full object-cover object-top" />`
+      : `<i class="fa-solid fa-user-tie text-3xl text-amber-400"></i>`;
+  } else if (oldTeacherUrl) {
+    const safeOldTeacherUrl = escapeAttrUrl(oldTeacherUrl);
+    avatarEl.innerHTML = safeOldTeacherUrl
+      ? `<img src="${safeOldTeacherUrl}" alt="Ảnh hiện tại" class="w-full h-full object-cover object-top" />`
+      : `<i class="fa-solid fa-user-tie text-3xl text-amber-400"></i>`;
   } else {
     avatarEl.innerHTML = `<i class="fa-solid fa-user-tie text-3xl text-amber-400"></i>`;
   }

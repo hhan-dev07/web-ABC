@@ -4,6 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TRUNG TÂM ABC - Dạy Thành Tâm - Học Thành Tài</title>
+  <meta name="description" content="Trung Tâm ABC - Dạy Thành Tâm, Học Thành Tài. Luyện chữ đẹp, bồi dưỡng văn hóa Lớp 1–12 (Toán, Văn, Anh, KHTN), năng khiếu (Cờ vua, Võ thuật, Hội họa, Kickboxing) và Tin học Quốc tế IC3." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Favicon & App Icons -->
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="apple-touch-icon" href="images/logo.jpg" />
+
+  <!-- OpenGraph / Chia sẻ mạng xã hội (Zalo, Facebook) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="TRUNG TÂM ABC" />
+  <meta property="og:title" content="TRUNG TÂM ABC - Dạy Thành Tâm - Học Thành Tài" />
+  <meta property="og:description" content="Nền tảng vững chắc từ Nét chữ đẹp đến Tư duy toàn diện cho con (Lớp 1–12), Năng khiếu và Tin học Quốc tế IC3. Đồng bộ tiến độ qua App ABC Learning Hub." />
+  <meta property="og:image" content="images/anh-bia.jpg" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TRUNG TÂM ABC - Dạy Thành Tâm - Học Thành Tài" />
+  <meta name="twitter:description" content="Luyện chữ đẹp, bồi dưỡng văn hóa Lớp 1–12, Năng khiếu & Tin học Quốc tế IC3 tại Trung Tâm ABC." />
+  <meta name="twitter:image" content="images/anh-bia.jpg" />
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -57,6 +77,11 @@
   </script>
 
   <style>
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
     /* Tùy chỉnh thanh cuộn mượt mà */
     ::-webkit-scrollbar {
       width: 6px;
@@ -108,14 +133,14 @@
     }
   </style>
 </head>
-<body class="bg-[#FFFFFF] text-[#475569] antialiased selection:bg-orange-100 selection:text-[#EA580C] pb-20 md:pb-0 overflow-x-hidden">
+<body class="bg-[#FFFFFF] text-[#475569] antialiased selection:bg-orange-100 selection:text-[#EA580C] pb-20 md:pb-0 overflow-x-clip">
 
   <!-- ==================== THANH ĐIỀU HƯỚNG DÍNH TRÊN CÙNG (STICKY NAVBAR) ==================== -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-lg border-b border-[#FDE68A]/70 shadow-[0_4px_24px_-8px_rgba(120,53,15,0.06)]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-16 md:h-20 gap-3">
         <!-- Logo ABC trong khung bo góc viền vàng nhạt + Tiêu đề TRUNG TÂM ABC -->
-        <a href="#" class="flex items-center gap-3 group shrink-0">
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 xl:flex-initial">
           <div class="rounded-2xl border border-[#FDE68A]/80 bg-white p-1.5 shadow-sm transition-transform duration-300 group-hover:scale-105 shrink-0 flex items-center justify-center">
             <img
               src="images/logo.jpg"
@@ -158,9 +183,9 @@
             </svg>
           </div>
 
-          <div class="whitespace-nowrap">
-            <span class="block font-display font-extrabold text-[#78350F] text-base sm:text-lg md:text-xl leading-tight tracking-tight uppercase">TRUNG TÂM ABC</span>
-            <span class="block text-[10px] sm:text-xs font-bold text-[#EA580C] tracking-wider uppercase mt-0.5">DẠY THÀNH TÂM - HỌC THÀNH TÀI</span>
+          <div class="min-w-0">
+            <span class="block font-display font-extrabold text-[#78350F] text-sm sm:text-lg md:text-xl leading-tight tracking-tight uppercase truncate">TRUNG TÂM ABC</span>
+            <span class="block text-[9.5px] sm:text-xs font-bold text-[#EA580C] tracking-wider uppercase mt-0.5 truncate">DẠY THÀNH TÂM - HỌC THÀNH TÀI</span>
           </div>
         </a>
 
@@ -225,7 +250,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
 
         <!-- Left Content -->
-        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+        <div class="lg:col-span-7 min-w-0 space-y-7 text-center lg:text-left">
           <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/90 border border-[#FED7AA] text-[#EA580C] text-xs sm:text-sm font-bold shadow-card">
             <span class="relative flex h-2.5 w-2.5">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#F97316] opacity-75"></span>
@@ -257,15 +282,15 @@
               <i class="fa-solid fa-arrow-right text-sm"></i>
             </a>
 
-            <div class="grid grid-cols-2 sm:flex sm:items-center gap-3 shrink-0">
+            <div class="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto shrink-0">
               <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
-                class="h-12 sm:h-[52px] px-5 rounded-2xl bg-white hover:bg-blue-50/70 text-[#0068FF] border border-blue-200/80 font-bold text-sm inline-flex items-center justify-center gap-2 shadow-card hover:-translate-y-0.5 transition-all whitespace-nowrap shrink-0">
+                class="h-12 sm:h-[52px] px-3 sm:px-5 rounded-2xl bg-white hover:bg-blue-50/70 text-[#0068FF] border border-blue-200/80 font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-card hover:-translate-y-0.5 transition-all whitespace-nowrap min-w-0">
                 <span class="w-5 h-5 rounded-full bg-[#0068FF] text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">Z</span>
                 <span>Chat Zalo</span>
               </a>
 
               <button type="button" onclick="openSmartAppStore(event)"
-                class="h-12 sm:h-[52px] px-5 rounded-2xl bg-[#FFFBEB] hover:bg-amber-100/80 text-[#78350F] border border-[#FDE68A] font-bold text-sm inline-flex items-center justify-center gap-2 shadow-card hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap shrink-0">
+                class="h-12 sm:h-[52px] px-3 sm:px-5 rounded-2xl bg-[#FFFBEB] hover:bg-amber-100/80 text-[#78350F] border border-[#FDE68A] font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shadow-card hover:-translate-y-0.5 transition-all cursor-pointer whitespace-nowrap min-w-0">
                 <i class="fa-brands fa-google-play text-[#EA580C] shrink-0"></i>
                 <span>Tải App ABC</span>
               </button>
@@ -315,8 +340,8 @@
   </section>
 
   <!-- ==================== KHỐI 2: KỊCH BẢN NỖI ĐAU & LỘ TRÌNH GIẢI PHÁP TOÀN DIỆN ==================== -->
-  <section id="giai-phap" class="py-20 md:py-28 bg-[#FFFFFF]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="giai-phap" class="py-20 md:py-28 bg-[#FFFFFF] overflow-x-clip w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
       <div class="text-center max-w-3xl mx-auto mb-14 md:mb-16">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFBEB] border border-[#FED7AA] text-xs font-bold uppercase tracking-widest text-[#F97316]">
           <i class="fa-solid fa-compass"></i>
@@ -336,7 +361,7 @@
       </div>
 
       <!-- 3 Pillar Cards (Vuốt ngang mượt trên Mobile, Lưới 3 cột cân đối trên Desktop) -->
-      <div id="solutions-carousel" class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-6 pb-4 scroll-smooth no-scrollbar lg:grid lg:grid-cols-3 lg:gap-7 lg:overflow-visible lg:pb-0">
+      <div id="solutions-carousel" class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-6 pb-4 scroll-smooth no-scrollbar lg:grid lg:grid-cols-3 lg:gap-7 lg:overflow-visible lg:pb-0">
 
         <!-- Card 1: Luyện chữ đẹp & Tư thế -->
         <article class="shrink-0 snap-start w-[88%] sm:w-[70%] lg:w-auto rounded-3xl bg-[#FFFBEB]/85 border border-[#FDE68A]/80 p-6 sm:p-8 flex flex-col justify-between shadow-card hover:shadow-softHover hover:-translate-y-1 transition-all duration-300">
@@ -586,7 +611,7 @@
           </a>
         </div>
 
-        <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 pb-2 scroll-smooth no-scrollbar lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
+        <div class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 pb-2 scroll-smooth no-scrollbar lg:grid lg:grid-cols-4 lg:overflow-visible lg:pb-0">
           <!-- Bước 01 -->
           <div class="shrink-0 snap-start w-[82%] sm:w-[45%] lg:w-auto bg-white rounded-2xl p-5 border border-[#FDE68A]/70 shadow-card hover:-translate-y-0.5 transition-all">
             <span class="inline-block text-xs font-extrabold text-[#EA580C] bg-[#FFF7ED] border border-[#FED7AA]/70 px-3 py-1 rounded-xl mb-3">Bước 01</span>
@@ -620,8 +645,8 @@
   </section>
 
   <!-- ==================== KHỐI 3: CHƯƠNG TRÌNH ĐÀO TẠO & LỘ TRÌNH HỌC (5 TABS TƯƠNG TÁC) ==================== -->
-  <section id="chuong-trinh" class="py-20 md:py-28 bg-[#FFFBEB] border-y border-[#FDE68A]/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="chuong-trinh" class="py-20 md:py-28 bg-[#FFFBEB] border-y border-[#FDE68A]/60 overflow-x-clip w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
       <div class="text-center max-w-3xl mx-auto mb-12">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#FED7AA] text-xs font-bold uppercase tracking-widest text-[#F97316] shadow-sm">
           Hệ thống đào tạo đa lĩnh vực
@@ -670,8 +695,8 @@
   </section>
 
   <!-- ==================== KHỐI 4: ĐỘI NGŨ GIÁO VIÊN TIÊU BIỂU & CƠ SỞ VẬT CHẤT ==================== -->
-  <section id="giao-vien" class="py-20 md:py-28 bg-[#FFFFFF]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="giao-vien" class="py-20 md:py-28 bg-[#FFFFFF] overflow-x-clip w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
       <!-- Teachers Header -->
       <div class="text-center max-w-3xl mx-auto mb-14">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFBEB] border border-[#FED7AA] text-xs font-bold uppercase tracking-widest text-[#F97316]">
@@ -779,8 +804,20 @@
         </button>
       </div>
 
+      <!-- Nút mũi tên cuộn ngang trên Mobile -->
+      <div class="flex items-center justify-end mb-3 sm:hidden">
+        <button
+          type="button"
+          onclick="scrollHorizontalCarousel('teachers-grid')"
+          aria-label="Xem thêm giáo viên"
+          class="w-9 h-9 rounded-full bg-[#FFFBEB] hover:bg-[#F97316] text-[#78350F] hover:text-white border border-[#FDE68A] flex items-center justify-center shadow-sm transition-colors cursor-pointer shrink-0"
+        >
+          <i class="fa-solid fa-arrow-right text-sm"></i>
+        </button>
+      </div>
+
       <!-- Thanh trượt ngang Giáo viên có nút mũi tên Trái / Phải -->
-      <div class="relative mb-6 group/carousel">
+      <div class="relative mb-20 group/carousel">
         <!-- Nút mũi tên Trái -->
         <button
           type="button"
@@ -795,7 +832,7 @@
         <!-- Vùng cuộn ngang (ẩn thanh cuộn mặc định, trượt mượt từng thẻ) -->
         <div
           id="teachers-grid"
-          class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 px-1 no-scrollbar"
+          class="w-full max-w-full min-w-0 flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-2 px-1 no-scrollbar"
         ></div>
 
         <!-- Nút mũi tên Phải -->
@@ -807,19 +844,6 @@
           class="hidden sm:flex absolute -right-4 lg:-right-6 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-white hover:bg-[#F97316] text-[#78350F] hover:text-white border border-[#FDE68A] shadow-soft items-center justify-center transition-all duration-200 cursor-pointer"
         >
           <i class="fa-solid fa-chevron-right text-base"></i>
-        </button>
-      </div>
-
-      <!-- Thanh điều hướng phụ cho điện thoại & hiển thị tổng số giáo viên -->
-      <div class="flex items-center justify-center gap-4 mb-20">
-        <button type="button" onclick="scrollTeachersCarousel(-1)" aria-label="Giáo viên trước" class="sm:hidden w-10 h-10 rounded-full bg-[#FFFBEB] hover:bg-[#F97316] text-[#78350F] hover:text-white border border-[#FDE68A] flex items-center justify-center shadow-sm transition-colors cursor-pointer">
-          <i class="fa-solid fa-chevron-left text-xs"></i>
-        </button>
-        <span id="teachers-count-indicator" class="text-xs sm:text-sm font-bold text-[#78350F] bg-[#FFFBEB] px-4 py-2 rounded-full border border-[#FDE68A]">
-          Hiển thị 4 giáo viên • Kéo hoặc bấm mũi tên để xem thêm
-        </span>
-        <button type="button" onclick="scrollTeachersCarousel(1)" aria-label="Giáo viên tiếp theo" class="sm:hidden w-10 h-10 rounded-full bg-[#FFFBEB] hover:bg-[#F97316] text-[#78350F] hover:text-white border border-[#FDE68A] flex items-center justify-center shadow-sm transition-colors cursor-pointer">
-          <i class="fa-solid fa-chevron-right text-xs"></i>
         </button>
       </div>
 
@@ -835,17 +859,27 @@
 
       <!-- Facilities Gallery (3 không gian học tập chuẩn) -->
       <div class="bg-gradient-to-br from-[#78350F] via-[#682D0D] to-[#451A03] rounded-3xl p-6 sm:p-10 text-white shadow-soft border border-amber-800/40">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-[#FBBF24]">Không gian học tập an toàn &amp; hiện đại</span>
-            <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1.5">Cơ sở vật chất chuẩn học đường tại Trung Tâm ABC</h3>
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-5 md:mb-8 gap-4">
+          <div class="flex items-end justify-between gap-3 w-full md:w-auto">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-[#FBBF24]">Không gian học tập an toàn &amp; hiện đại</span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-3xl mt-1.5">Cơ sở vật chất chuẩn học đường tại Trung Tâm ABC</h3>
+            </div>
+            <button
+              type="button"
+              onclick="scrollHorizontalCarousel('facility-carousel')"
+              aria-label="Xem thêm ảnh cơ sở vật chất"
+              class="lg:hidden w-9 h-9 rounded-full bg-white/15 hover:bg-[#F97316] text-white border border-white/25 flex items-center justify-center shadow-sm transition-colors cursor-pointer shrink-0"
+            >
+              <i class="fa-solid fa-arrow-right text-sm"></i>
+            </button>
           </div>
           <p class="text-sm text-amber-100/90 max-w-md leading-relaxed">
             Trang bị bàn ghế chống gù điều chỉnh độ cao, ánh sáng chống cận, phòng máy tính thực hành IC3 cấu hình cao và sảnh chờ phụ huynh thoáng mát.
           </p>
         </div>
 
-        <div id="facility-carousel" class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-2 scroll-smooth no-scrollbar lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0">
+        <div id="facility-carousel" class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-2 scroll-smooth no-scrollbar lg:grid lg:grid-cols-3 lg:overflow-visible lg:pb-0">
           <button type="button"
             onclick="openFacilityLightbox('images/lop-hoc.jpg', 'Phòng học bàn ghế chống gù & ánh sáng chuẩn chống cận', 'Không gian lớp học tiêu chuẩn cho học sinh Tiểu học & THCS')"
             class="shrink-0 snap-start w-[85%] sm:w-[48%] lg:w-auto min-w-[260px] group relative rounded-2xl overflow-hidden aspect-[16/10] text-left cursor-pointer border border-white/15 focus:outline-none focus:ring-2 focus:ring-amber-300">
@@ -896,8 +930,8 @@
   </section>
 
   <!-- ==================== KHỐI 5: TIN TỨC & SỰ KIỆN (CÓ BỘ LỌC) ==================== -->
-  <section id="tin-tuc" class="py-20 md:py-28 bg-[#FFFBEB] border-y border-[#FDE68A]/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="tin-tuc" class="py-20 md:py-28 bg-[#FFFBEB] border-y border-[#FDE68A]/60 overflow-x-clip w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
       <div class="text-center max-w-3xl mx-auto mb-10">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-[#FED7AA] text-xs font-bold uppercase tracking-widest text-[#F97316]">
           Cập nhật hoạt động mới nhất
@@ -911,7 +945,7 @@
       </div>
 
       <!-- Bộ lọc danh mục Tin tức -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-6 md:mb-10">
         <button type="button" onclick="filterNews('all')" id="news-filter-all" class="news-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#F97316] text-white shadow-sm transition-all cursor-pointer">
           Tất cả tin tức
         </button>
@@ -926,8 +960,20 @@
         </button>
       </div>
 
+      <!-- Nút mũi tên cuộn ngang Tin tức trên Mobile -->
+      <div class="flex items-center justify-end mb-3 md:hidden">
+        <button
+          type="button"
+          onclick="scrollHorizontalCarousel('news-grid')"
+          aria-label="Xem thêm tin tức"
+          class="w-9 h-9 rounded-full bg-white hover:bg-[#F97316] text-[#78350F] hover:text-white border border-amber-200 flex items-center justify-center shadow-sm transition-colors cursor-pointer shrink-0"
+        >
+          <i class="fa-solid fa-arrow-right text-sm"></i>
+        </button>
+      </div>
+
      <!-- Lưới hiển thị danh sách Tin tức & Sự kiện (Vuốt ngang trên Mobile, 3 cột trên Desktop) -->
-<div id="news-grid" class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-3 lg:gap-7 md:overflow-visible md:pb-0">
+<div id="news-grid" class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-3 lg:gap-7 md:overflow-visible md:pb-0">
   <!-- Bài viết được render tự động bằng JavaScript -->
 </div>
 
@@ -935,8 +981,8 @@
   </section>
 
   <!-- ==================== KHỐI 6: GÓC MINH CHỨNG & KHỐI ĐĂNG KÝ HỌC ĐỘC LẬP ==================== -->
-  <section id="minh-chung" class="py-20 md:py-28 bg-[#FFFFFF]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="minh-chung" class="py-20 md:py-28 bg-[#FFFFFF] overflow-x-clip w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
       <div class="text-center max-w-3xl mx-auto mb-14">
         <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFFBEB] border border-[#FED7AA] text-xs font-bold uppercase tracking-widest text-[#F97316]">
           Niềm tin từ hàng ngàn gia đình
@@ -946,8 +992,20 @@
         </h2>
       </div>
 
+      <!-- Nút mũi tên cuộn ngang Bảng vàng trên Mobile/Tablet -->
+      <div class="flex items-center justify-end mb-3 lg:hidden">
+        <button
+          type="button"
+          onclick="scrollHorizontalCarousel('achievements-carousel')"
+          aria-label="Xem thêm thành tích bảng vàng"
+          class="w-9 h-9 rounded-full bg-[#FFFBEB] hover:bg-[#F97316] text-[#78350F] hover:text-white border border-[#FDE68A] flex items-center justify-center shadow-sm transition-colors cursor-pointer shrink-0"
+        >
+          <i class="fa-solid fa-arrow-right text-sm"></i>
+        </button>
+      </div>
+
       <!-- Bảng Vàng Thành Tích Nổi Bật -->
-      <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 pb-3 scroll-smooth no-scrollbar mb-14 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0">
+      <div id="achievements-carousel" class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 pb-3 scroll-smooth no-scrollbar mb-14 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0">
         <div class="shrink-0 snap-start w-[72%] sm:w-[46%] lg:w-auto bg-[#FFFBEB]/70 rounded-3xl p-6 border border-[#FDE68A]/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 text-center">
           <div class="w-12 h-12 rounded-2xl bg-white border border-[#FDE68A] text-[#F59E0B] flex items-center justify-center text-xl mx-auto mb-3 shadow-sm">
             <i class="fa-solid fa-award"></i>
@@ -981,8 +1039,65 @@
         </div>
       </div>
 
+      <!-- Gương mặt học sinh thành tích cao (Hall of Fame — 3 khối: Tiểu học / THCS / THPT) -->
+      <div class="mb-20">
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl md:text-3xl text-[#78350F]">
+            Gương mặt học sinh thành tích cao
+          </h3>
+          <p class="text-xs sm:text-sm text-[#57534E] mt-2">
+            Chọn khối học để xem những học viên tiêu biểu của Trung Tâm ABC
+          </p>
+        </div>
+
+        <!-- Thanh chọn 3 khối giống mẫu (Tiểu học | THCS | THPT) -->
+        <div class="flex justify-center mb-8">
+          <div class="inline-flex items-center p-1.5 rounded-full bg-[#FFFBEB] border border-[#FDE68A] shadow-sm" role="tablist" aria-label="Chọn khối học sinh">
+            <button type="button" id="student-tab-tieu-hoc" onclick="filterTopStudents('tieu-hoc')"
+              class="student-level-tab px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-red-100 transition-all cursor-pointer whitespace-nowrap">
+              Tiểu học
+            </button>
+            <button type="button" id="student-tab-thcs" onclick="filterTopStudents('thcs')"
+              class="student-level-tab px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold text-[#57534E] hover:text-[#78350F] transition-all cursor-pointer whitespace-nowrap">
+              THCS
+            </button>
+            <button type="button" id="student-tab-thpt" onclick="filterTopStudents('thpt')"
+              class="student-level-tab px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold text-[#57534E] hover:text-[#78350F] transition-all cursor-pointer whitespace-nowrap">
+              THPT
+            </button>
+          </div>
+        </div>
+
+        <!-- Nút mũi tên cuộn ngang trên Mobile/Tablet -->
+        <div class="flex items-center justify-end mb-3 lg:hidden">
+          <button
+            type="button"
+            onclick="scrollHorizontalCarousel('top-students-grid')"
+            aria-label="Xem thêm học sinh thành tích cao"
+            class="w-9 h-9 rounded-full bg-[#FFFBEB] hover:bg-[#F97316] text-[#78350F] hover:text-white border border-[#FDE68A] flex items-center justify-center shadow-sm transition-colors cursor-pointer shrink-0"
+          >
+            <i class="fa-solid fa-arrow-right text-sm"></i>
+          </button>
+        </div>
+
+        <!-- Lưới học sinh (Vuốt ngang trên Mobile/Tablet, 4 cột trên Desktop) -->
+        <div id="top-students-grid" class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth no-scrollbar lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:pb-0">
+          <!-- Render tự động bằng js/modules/students.module.js -->
+        </div>
+      </div>
+
+      <!-- Modal chi tiết thành tích học sinh -->
+      <div id="student-detail-modal" class="fixed inset-0 z-[92] hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#FDE68A] relative animate-fade-up">
+          <button type="button" onclick="closeStudentDetail()" aria-label="Đóng thông tin học sinh" class="sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-red-500 text-slate-700 hover:text-white shadow-md flex items-center justify-center transition-colors cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+          <div id="student-detail-body" class="clear-both"></div>
+        </div>
+      </div>
+
       <!-- Lưới 3 Thẻ Nhận Xét Phụ Huynh -->
-      <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-6 pb-4 scroll-smooth no-scrollbar mb-20 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
+      <div class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-6 pb-4 scroll-smooth no-scrollbar mb-20 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
         <!-- Review 1: Chị Thu Hương -->
         <div class="shrink-0 snap-start w-[86%] sm:w-[70%] md:w-auto bg-[#FFFBEB]/60 p-6 sm:p-7 rounded-3xl border border-[#FDE68A]/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
           <div>
@@ -1209,8 +1324,8 @@
   </section>
 
   <!-- ==================== KHỐI 7: FOOTER 3 CỘT & BẢN ĐỒ CƠ SỞ ==================== -->
-  <footer id="co-so" class="bg-gradient-to-b from-[#78350F] to-[#451A03] text-white/90 pt-16 pb-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <footer id="co-so" class="bg-gradient-to-b from-[#78350F] to-[#451A03] text-white/90 pt-16 pb-10 overflow-x-clip w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 pb-12 border-b border-amber-700/60">
 
         <!-- Cột 1: Thương hiệu & Giới thiệu -->
@@ -1482,6 +1597,16 @@
   </div>
 
   <script src="js/config/env.js"></script>
+  <script src="js/utils/dom.util.js"></script>
+  <script src="js/api/news.api.js"></script>
+  <script src="js/api/teachers.api.js"></script>
+  <script src="js/api/students.api.js"></script>
+  <script src="js/data/home.data.js"></script>
+  <script src="js/modules/lead.module.js"></script>
+  <script src="js/modules/news.module.js"></script>
+  <script src="js/modules/teachers.module.js"></script>
+  <script src="js/modules/students.module.js"></script>
+  <script src="js/modules/chatbox.module.js"></script>
   <script src="js/pages/home.page.js"></script>
   <script>
     function openFacilityLightbox(src, title, desc) {

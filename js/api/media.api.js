@@ -1,4 +1,4 @@
-﻿const MediaAPI = {
+const MediaAPI = {
   compressImageToWebP(file, maxWidth = 1200, quality = 0.82) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -57,14 +57,19 @@
   },
 
   async removeFromSupabase(filePath) {
-    if (!filePath) return;
-    await supabaseClient.storage.from('news-media').remove([filePath]);
+    if (!filePath) return { ok: true, error: null };
+    const { error } = await supabaseClient.storage.from('news-media').remove([filePath]);
+    if (error) {
+      console.warn('Không thể xóa tệp trên Supabase Storage:', error.message);
+      return { ok: false, error };
+    }
+    return { ok: true, error: null };
   },
 
   uploadVideoToCloudinary(file, onProgress) {
     return new Promise((resolve, reject) => {
-      if (typeof CLOUDINARY_CONFIG === 'undefined' || !CLOUDINARY_CONFIG.cloudName) {
-        return reject(new Error('Chưa cấu hình CLOUDINARY_CONFIG trong tệp js/config/env.js'));
+      if (typeof CLOUDINARY_CONFIG === 'undefined' || !CLOUDINARY_CONFIG.cloudName || !CLOUDINARY_CONFIG.uploadPreset) {
+        return reject(new Error('Chưa cấu hình đầy đủ CLOUDINARY_CONFIG trong tệp js/config/env.js'));
       }
       if (file.size > 100 * 1024 * 1024) {
         return reject(new Error('Dung lượng video vượt quá 100MB. Vui lòng nén nhẹ video trước khi tải lên.'));
