@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vibe Coding"
+  short_description: "Detailed coding workflow organized into step folders"
+  default_prompt: "Dùng $vibe-coding để lập kế hoạch và triển khai project của tôi theo từng module, kiểm chứng thay đổi và giải thích code."

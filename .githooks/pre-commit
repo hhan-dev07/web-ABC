@@ -1,0 +1,16 @@
+#!/bin/sh
+# Sources: AGENTS.md (Traceability); runs/2026-11-15/01_controlled_vibe_kit/PLAN.md; rules/DOCS.md §12
+# Block the commit when a code file has no registered Markdown source or a change record breaks rules/DOCS.md.
+PY=python
+command -v "$PY" >/dev/null 2>&1 || PY=python3
+if ! "$PY" scripts/check_provenance.py; then
+  echo ""
+  echo "Commit bị chặn: sửa các lỗi lưu vết ở trên (xem AGENTS.md, mục Traceability)."
+  exit 1
+fi
+if ! "$PY" scripts/check_docs.py; then
+  echo ""
+  echo "Commit bị chặn: sửa các lỗi hồ sơ tài liệu ở trên (xem rules/DOCS.md)."
+  exit 1
+fi
+exit 0

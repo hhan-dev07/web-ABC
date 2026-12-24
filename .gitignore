@@ -1,5 +1,10 @@
+node_modules/
+dist/
 .env
+.env.local
 
 video/videotestapp.mp4
 
-video/videotestapp.mp4
+/.agents/
+/.claude/skills/
+__pycache__/
