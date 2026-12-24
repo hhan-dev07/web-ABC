@@ -1,12 +1,15 @@
+<!-- Sources: docs/02_REQUIREMENTS.md#FR-007; docs/02_REQUIREMENTS.md#FR-008; docs/02_REQUIREMENTS.md#FR-009; docs/02_REQUIREMENTS.md#FR-010; docs/02_REQUIREMENTS.md#FR-011; docs/02_REQUIREMENTS.md#FR-012; docs/architecture/admin-modules.md -->
 <!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quản Trị Nội Dung - TRUNG TÂM ABC</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="bg-amber-50/40 min-h-screen text-slate-800 font-sans overflow-x-hidden">
 
@@ -17,20 +20,20 @@
         <div class="w-14 h-14 bg-amber-500 text-white rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow">
           <i class="fa-solid fa-shield-halved"></i>
         </div>
-        <h1 class="text-2xl font-bold text-slate-800">Quản Trị Trung Tâm ABC</h1>
+        <h1 class="text-2xl font-display font-bold text-slate-800">Quản Trị Trung Tâm ABC</h1>
         <p id="login-subtitle" class="text-sm text-slate-500 mt-1">Đăng nhập bằng tài khoản Admin được cấp</p>
       </div>
 
       <!-- BƯỚC 1: NHẬP EMAIL & MẬT KHẨU -->
       <form id="login-form" class="space-y-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Email quản trị</label>
+          <label for="admin-email" class="block text-sm font-medium text-slate-700 mb-1">Email quản trị</label>
           <input type="email" id="admin-email" required placeholder="admin@trungtamabc.edu.vn"
             class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
-          <input type="password" id="admin-password" required placeholder="••••••••"
+          <label for="admin-password" class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
+          <input type="password" id="admin-password" required autocomplete="current-password" placeholder="••••••••"
             class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none" />
         </div>
         <p id="login-error" class="text-sm text-red-600 hidden"></p>
@@ -79,7 +82,7 @@
           class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-2.5 rounded-xl transition shadow cursor-pointer">
           Xác nhận mã OTP
         </button>
-        <button type="button" onclick="handleLogout()"
+        <button type="button" id="btn-mfa-logout" data-action="logout"
           class="w-full text-xs text-slate-500 hover:text-red-600 py-1 cursor-pointer">
           Đăng nhập bằng tài khoản khác
         </button>
@@ -100,18 +103,21 @@
         <div class="flex items-center gap-3">
           <span class="w-10 h-10 bg-amber-500 text-white rounded-xl flex items-center justify-center font-bold text-lg">ABC</span>
           <div>
-            <h1 class="font-bold text-slate-800 leading-tight">Hệ Thống Quản Trị Nội Dung Trung Tâm ABC</h1>
+            <h1 class="font-display font-bold text-slate-800 leading-tight">Hệ Thống Quản Trị Nội Dung Trung Tâm ABC</h1>
             <p id="user-badge" class="text-xs text-slate-500"></p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="exportBackupJSON()" class="px-3.5 py-2 text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition cursor-pointer">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="btn-export-backup" data-action="backup"
+            class="px-3.5 py-2 text-sm bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition cursor-pointer">
             <i class="fa-solid fa-download mr-1"></i> Sao lưu JSON
           </button>
-          <a href="index.html" target="_blank" class="px-3.5 py-2 text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 rounded-xl font-medium transition">
+          <a href="index.html" target="_blank" rel="noopener noreferrer"
+            class="px-3.5 py-2 text-sm bg-amber-100 hover:bg-amber-200 text-amber-800 rounded-xl font-medium transition">
             <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Xem Web
           </a>
-          <button onclick="handleLogout()" class="px-3.5 py-2 text-sm bg-red-50 hover:bg-red-100 text-red-600 rounded-xl font-medium transition cursor-pointer">
+          <button type="button" id="btn-logout" data-action="logout"
+            class="px-3.5 py-2 text-sm bg-red-50 hover:bg-red-100 text-red-600 rounded-xl font-medium transition cursor-pointer">
             <i class="fa-solid fa-right-from-bracket mr-1"></i> Đăng xuất
           </button>
         </div>
@@ -120,17 +126,17 @@
 
     <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
       <!-- KHU VỰC THỐNG KÊ HỆ THỐNG & DUNG LƯỢNG -->
-      <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex justify-between items-center mb-2">
             <span class="text-sm font-medium text-slate-500">Kho lưu trữ ảnh (1 GB Free)</span>
             <i class="fa-solid fa-hard-drive text-amber-500"></i>
           </div>
-          <div class="text-2xl font-bold text-slate-800" id="storage-text">Đang tải...</div>
+          <div class="text-xl font-bold text-slate-800" id="storage-text">Đang tải...</div>
           <div class="w-full bg-slate-100 h-2.5 rounded-full mt-3 overflow-hidden">
             <div id="storage-bar" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
           </div>
-          <p id="storage-note" class="text-xs text-slate-500 mt-2">Ảnh nén WebP (Supabase) • Video lưu Cloudinary</p>
+          <p id="storage-note" class="text-xs text-slate-500 mt-2">Ảnh nén WebP (Supabase) • Video Cloudinary</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
@@ -138,49 +144,70 @@
             <span class="text-sm font-medium text-slate-500">Cơ sở dữ liệu (500 MB Free)</span>
             <i class="fa-solid fa-database text-amber-500"></i>
           </div>
-          <div class="text-2xl font-bold text-slate-800" id="db-text">Đang tải...</div>
+          <div class="text-xl font-bold text-slate-800" id="db-text">Đang tải...</div>
           <div class="w-full bg-slate-100 h-2.5 rounded-full mt-3 overflow-hidden">
             <div id="db-bar" class="bg-emerald-500 h-full transition-all duration-500" style="width: 0%"></div>
           </div>
-          <p class="text-xs text-slate-500 mt-2">Lưu trữ bài viết & hồ sơ đội ngũ giáo viên</p>
+          <p class="text-xs text-slate-500 mt-2">Bài viết, giáo viên & leads đăng ký</p>
         </div>
 
         <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex justify-between items-center mb-2">
-            <span class="text-sm font-medium text-slate-500">Tổng quan nội dung đã đăng</span>
+            <span class="text-sm font-medium text-slate-500">Tổng quan nội dung</span>
             <i class="fa-solid fa-layer-group text-amber-500"></i>
           </div>
-          <div class="text-2xl font-bold text-slate-800" id="total-posts-text">0 bài • 0 giáo viên</div>
-          <div class="flex gap-2 mt-3 text-xs font-medium flex-wrap" id="category-breakdown">
+          <div class="text-xl font-bold text-slate-800" id="total-posts-text">0 bài • 0 giáo viên</div>
+          <div class="flex gap-1.5 mt-3 text-xs font-medium flex-wrap" id="category-breakdown">
             <span class="px-2 py-1 bg-amber-50 text-amber-700 rounded-lg">Sự kiện: 0</span>
             <span class="px-2 py-1 bg-orange-50 text-orange-700 rounded-lg">Khai giảng: 0</span>
             <span class="px-2 py-1 bg-blue-50 text-blue-700 rounded-lg">Chia sẻ: 0</span>
           </div>
         </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-amber-100 shadow-sm flex flex-col justify-between">
+          <div class="flex justify-between items-center mb-2">
+            <span class="text-sm font-medium text-slate-500">Lead mới chờ tư vấn</span>
+            <i class="fa-solid fa-user-clock text-orange-500"></i>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span id="leads-new-badge" class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-orange-100 text-orange-800 font-bold text-xl">0</span>
+            <span id="leads-new-note" class="text-xs text-slate-500">phụ huynh mới</span>
+          </div>
+          <button type="button" data-admin-tab="leads"
+            class="mt-3 text-xs font-semibold text-amber-700 hover:text-amber-900 flex items-center gap-1 cursor-pointer w-fit">
+            Mở danh sách Leads <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
       </section>
 
       <!-- THANH CHUYỂN TAB QUẢN LÝ -->
       <div class="bg-white p-2 rounded-2xl border border-amber-100 shadow-sm flex flex-wrap gap-2">
-        <button type="button" id="admin-tab-news" onclick="switchAdminTab('news')"
-          class="flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+        <button type="button" id="admin-tab-news" data-admin-tab="news"
+          class="flex-1 min-w-[180px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-newspaper"></i>
-          <span>Quản lý Tin tức & Sự kiện</span>
+          <span>Quản lý Bài viết & Sự kiện</span>
         </button>
-        <button type="button" id="admin-tab-teachers" onclick="switchAdminTab('teachers')"
-          class="flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+        <button type="button" id="admin-tab-teachers" data-admin-tab="teachers"
+          class="flex-1 min-w-[180px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-chalkboard-user"></i>
           <span>Quản lý Đội ngũ Giáo viên</span>
         </button>
+        <button type="button" id="admin-tab-leads" data-admin-tab="leads"
+          class="flex-1 min-w-[180px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-address-book"></i>
+          <span>Quản lý Leads đăng ký</span>
+          <span id="tab-leads-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-orange-500 text-white hidden">0</span>
+        </button>
       </div>
 
-      <!-- ==================== TAB 1: QUẢN LÝ TIN TỨC & SỰ KIỆN ==================== -->
+      <!-- ==================== TAB 1: QUẢN LÝ BÀI VIẾT & SỰ KIỆN ==================== -->
       <div id="panel-news" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
           <div class="flex items-center justify-between mb-4">
             <h2 id="post-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-pen-to-square text-amber-500"></i> Đăng Bài Viết Mới
+              <i class="fa-solid fa-pen-to-square text-amber-500"></i> Đăng Bài Viết / Sự Kiện
             </h2>
-            <button type="button" id="cancel-edit-post-btn" onclick="resetPostForm()"
+            <button type="button" id="cancel-edit-post-btn"
               class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
               Hủy sửa
             </button>
@@ -191,43 +218,76 @@
             <input type="hidden" id="edit-post-old-url" value="" />
             <input type="hidden" id="edit-post-old-path" value="" />
 
-            <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Chuyên mục hiển thị</label>
-              <select id="post-category" required
-                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white">
-                <option value="su-kien">Sự kiện & Hoạt động nổi bật</option>
-                <option value="khai-giang">Thông báo Khai giảng khóa mới</option>
-                <option value="chia-se">Góc chia sẻ & Kinh nghiệm học tập</option>
-              </select>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="post-category" class="block text-sm font-medium text-slate-700 mb-1">Chuyên mục hiển thị</label>
+                <select id="post-category" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white text-sm">
+                  <option value="su-kien">Sự kiện & Hoạt động</option>
+                  <option value="khai-giang">Thông báo Khai giảng</option>
+                  <option value="chia-se">Góc chia sẻ & Kinh nghiệm</option>
+                </select>
+              </div>
+              <div>
+                <label for="post-status" class="block text-sm font-medium text-slate-700 mb-1">Trạng thái</label>
+                <select id="post-status" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white text-sm">
+                  <option value="published" selected>Đã xuất bản (công khai)</option>
+                  <option value="draft">Nháp (chỉ Admin thấy)</option>
+                  <option value="ended">Đã kết thúc (lưu tư liệu)</option>
+                </select>
+              </div>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Tiêu đề bài viết</label>
+              <label for="post-title" class="block text-sm font-medium text-slate-700 mb-1">Tiêu đề bài viết / sự kiện</label>
               <input type="text" id="post-title" required placeholder="VD: Khai giảng lớp Kỹ năng sống khóa Hè..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 bg-amber-50/40 rounded-xl border border-amber-200/60">
+              <div>
+                <label for="post-event-date" class="block text-xs font-semibold text-slate-700 mb-1">
+                  <i class="fa-regular fa-calendar text-amber-600 mr-1"></i> Ngày giờ sự kiện (tùy chọn)
+                </label>
+                <input type="datetime-local" id="post-event-date"
+                  class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white" />
+              </div>
+              <div>
+                <label for="post-location" class="block text-xs font-semibold text-slate-700 mb-1">
+                  <i class="fa-solid fa-location-dot text-amber-600 mr-1"></i> Địa điểm tổ chức (tùy chọn)
+                </label>
+                <input type="text" id="post-location" placeholder="VD: Cơ sở chính Trung Tâm ABC"
+                  class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white" />
+              </div>
+              <label for="post-is-featured" class="sm:col-span-2 flex items-center gap-2 text-sm font-medium text-amber-950 cursor-pointer pt-1">
+                <input type="checkbox" id="post-is-featured"
+                  class="w-4 h-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer" />
+                <span><i class="fa-solid fa-star text-amber-500 mr-1"></i> Ghim nổi bật lên đầu trang chủ</span>
+              </label>
+            </div>
+
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Tóm tắt ngắn (hiện trên thẻ tin)</label>
+              <label for="post-summary" class="block text-sm font-medium text-slate-700 mb-1">Tóm tắt ngắn (hiện trên thẻ tin)</label>
               <textarea id="post-summary" rows="2" required placeholder="Mô tả ngắn gọn 1-2 câu thu hút phụ huynh..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Nội dung chi tiết</label>
+              <label for="post-content" class="block text-sm font-medium text-slate-700 mb-1">Nội dung chi tiết</label>
               <textarea id="post-content" rows="5" required placeholder="Nhập đầy đủ nội dung bài viết, thời gian, địa điểm..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none"></textarea>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Người đăng / Tác giả</label>
+              <label for="post-author" class="block text-sm font-medium text-slate-700 mb-1">Người đăng / Tác giả</label>
               <input type="text" id="post-author" value="Ban Học Thuật ABC" required
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none" />
             </div>
 
             <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-3">
               <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">
+                <label for="post-image" class="block text-sm font-medium text-slate-700 mb-1">
                   <i class="fa-solid fa-photo-film text-amber-600 mr-1"></i> Tải Ảnh bìa hoặc Video hoạt động (Tối đa 100MB)
                 </label>
                 <input type="file" id="post-image" accept="image/*,video/mp4,video/webm,video/quicktime"
@@ -244,7 +304,7 @@
               </div>
 
               <div class="border-t border-amber-200/70 pt-2.5">
-                <label class="block text-xs font-medium text-slate-600 mb-1">
+                <label for="post-external-url" class="block text-xs font-medium text-slate-600 mb-1">
                   Hoặc dán link Video YouTube / Google Drive (nếu không tải tệp lên):
                 </label>
                 <input type="url" id="post-external-url" placeholder="https://www.youtube.com/watch?v=..."
@@ -252,9 +312,8 @@
               </div>
             </div>
 
-            <!-- nút xem trước bài viết và nút xuất bản bài viết -->
             <div class="flex flex-col sm:flex-row gap-2.5">
-              <button type="button" id="btn-preview-post" onclick="openPostPreview()"
+              <button type="button" id="btn-preview-post"
                 class="sm:w-2/5 bg-amber-50 hover:bg-amber-100 text-[#78350F] border border-amber-300 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-eye"></i> Xem trước
               </button>
@@ -269,15 +328,29 @@
         <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-              <i class="fa-solid fa-list-check text-amber-500"></i> Danh Sách Bài Viết Đã Đăng
+              <i class="fa-solid fa-list-check text-amber-500"></i> Danh Sách Bài Viết & Sự Kiện
             </h2>
-            <select id="filter-category" onchange="loadPosts()"
-              class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white outline-none">
-              <option value="all">Tất cả chuyên mục</option>
-              <option value="su-kien">Sự kiện</option>
-              <option value="khai-giang">Khai giảng</option>
-              <option value="chia-se">Chia sẻ</option>
-            </select>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-category" aria-label="Lọc theo chuyên mục"
+                class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white outline-none">
+                <option value="all">Tất cả chuyên mục</option>
+                <option value="su-kien">Sự kiện</option>
+                <option value="khai-giang">Khai giảng</option>
+                <option value="chia-se">Chia sẻ</option>
+              </select>
+              <select id="filter-post-status" aria-label="Lọc theo trạng thái"
+                class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white outline-none">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="published">Đã xuất bản</option>
+                <option value="draft">Nháp</option>
+                <option value="ended">Đã kết thúc</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="news-schema-banner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900">
+            <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+            Cơ sở dữ liệu hiện tại chưa có 4 cột sự kiện mới (<code>status</code>, <code>event_date</code>, <code>location</code>, <code>is_featured</code>). Hãy chạy migration trong <code>backend/schema.sql</code> để dùng đầy đủ tính năng lọc trạng thái & lịch sự kiện.
           </div>
 
           <div id="posts-list" class="space-y-3">
@@ -293,7 +366,7 @@
             <h2 id="teacher-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
               <i class="fa-solid fa-user-plus text-amber-500"></i> Thêm Giáo Viên Mới
             </h2>
-            <button type="button" id="cancel-edit-teacher-btn" onclick="resetTeacherForm()"
+            <button type="button" id="cancel-edit-teacher-btn"
               class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
               Hủy sửa
             </button>
@@ -306,7 +379,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Nhóm bộ môn lọc</label>
+                <label for="teacher-category" class="block text-sm font-medium text-slate-700 mb-1">Nhóm bộ môn lọc</label>
                 <select id="teacher-category" required
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none bg-white text-sm">
                   <option value="chu-dep">Luyện chữ đẹp & Tiểu học</option>
@@ -315,51 +388,51 @@
                 </select>
               </div>
               <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
+                <label for="teacher-sort" class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
                 <input type="number" id="teacher-sort" value="1" min="1" max="100" required
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
               </div>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Họ và tên Thầy / Cô</label>
+              <label for="teacher-name" class="block text-sm font-medium text-slate-700 mb-1">Họ và tên Thầy / Cô</label>
               <input type="text" id="teacher-name" required placeholder="VD: Cô Nguyễn Thị Lan Anh"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Môn / Chuyên môn phụ trách</label>
+                <label for="teacher-subject-label" class="block text-sm font-medium text-slate-700 mb-1">Môn / Chuyên môn phụ trách</label>
                 <input type="text" id="teacher-subject-label" required placeholder="VD: Luyện chữ đẹp & Toán Tiểu học"
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
               </div>
               <div>
-                <label class="block text-sm font-medium text-slate-700 mb-1">Nhãn nổi bật</label>
+                <label for="teacher-badge" class="block text-sm font-medium text-slate-700 mb-1">Nhãn nổi bật</label>
                 <input type="text" id="teacher-badge" required placeholder="VD: 8 năm kinh nghiệm"
                   class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
               </div>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Học vị / Chứng chỉ / Chức danh</label>
+              <label for="teacher-degree" class="block text-sm font-medium text-slate-700 mb-1">Học vị / Chứng chỉ / Chức danh</label>
               <input type="text" id="teacher-degree" required placeholder="VD: Cử nhân Giáo dục Tiểu học"
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Tóm tắt ngắn (hiện trên thẻ giáo viên)</label>
+              <label for="teacher-summary" class="block text-sm font-medium text-slate-700 mb-1">Tóm tắt ngắn (hiện trên thẻ giáo viên)</label>
               <textarea id="teacher-summary" rows="2" required placeholder="Mô tả ngắn gọn điểm mạnh & phong cách giảng dạy..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
             </div>
 
             <div>
-              <label class="block text-sm font-medium text-slate-700 mb-1">Tiểu sử & Thành tích chi tiết</label>
+              <label for="teacher-bio" class="block text-sm font-medium text-slate-700 mb-1">Tiểu sử & Thành tích chi tiết</label>
               <textarea id="teacher-bio" rows="4" required placeholder="Thông tin chi tiết về quá trình giảng dạy, phương pháp kèm cặp, thành tích học sinh..."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
             </div>
 
             <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70">
-              <label class="block text-sm font-medium text-slate-700 mb-1">
+              <label for="teacher-image" class="block text-sm font-medium text-slate-700 mb-1">
                 <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Ảnh chân dung Thầy / Cô
               </label>
               <input type="file" id="teacher-image" accept="image/*"
@@ -369,8 +442,8 @@
               <p id="teacher-compress-status" class="text-xs text-emerald-700 font-medium mt-1 hidden"></p>
             </div>
 
-                                  <div class="flex flex-col sm:flex-row gap-2.5">
-              <button type="button" id="btn-preview-teacher" onclick="openTeacherPreview()"
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="btn-preview-teacher"
                 class="sm:w-2/5 bg-amber-50 hover:bg-amber-100 text-[#78350F] border border-amber-300 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-eye"></i> Xem trước
               </button>
@@ -387,7 +460,7 @@
             <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
               <i class="fa-solid fa-users text-amber-500"></i> Danh Sách Giáo Viên Đã Thêm
             </h2>
-            <select id="filter-teacher-cat" onchange="loadTeachersAdmin()"
+            <select id="filter-teacher-cat" aria-label="Lọc theo nhóm bộ môn"
               class="px-3 py-1.5 text-sm rounded-xl border border-slate-300 bg-white outline-none">
               <option value="all">Tất cả bộ môn</option>
               <option value="chu-dep">Luyện chữ đẹp & Tiểu học</option>
@@ -401,24 +474,63 @@
           </div>
         </section>
       </div>
+
+      <!-- ==================== TAB 3: QUẢN LÝ LEADS ĐĂNG KÝ ==================== -->
+      <div id="panel-leads" class="hidden">
+        <section class="bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                <i class="fa-solid fa-address-book text-amber-500"></i> Danh Sách Phụ Huynh Đăng Ký (Leads)
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">Theo dõi trạng thái liên hệ, lưu ghi chú chăm sóc và xuất CSV mở bằng Excel.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filter-lead-status" aria-label="Lọc lead theo trạng thái"
+                class="px-3 py-2 text-sm rounded-xl border border-slate-300 bg-white outline-none">
+                <option value="all">Tất cả trạng thái</option>
+                <option value="new">Mới đăng ký</option>
+                <option value="contacted">Đã liên hệ</option>
+                <option value="enrolled">Đã ghi danh</option>
+              </select>
+              <button type="button" id="btn-export-leads-csv"
+                class="px-3.5 py-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold transition shadow-sm flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-file-csv"></i> Xuất CSV
+              </button>
+            </div>
+          </div>
+
+          <div id="leads-status-banner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900"></div>
+
+          <div id="leads-admin-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải danh sách Leads...</p>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
+
   <!-- ==================== MODAL XEM TRƯỚC BÀI VIẾT ==================== -->
   <div id="post-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-amber-100 p-6 relative">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4 gap-2">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#78350F]">Bản xem trước (Chưa đăng)</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#78350F]">Bản xem trước (Chưa lưu)</span>
           <span id="preview-category" class="text-xs font-semibold text-amber-700"></span>
+          <span id="preview-status-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-semibold"></span>
+          <span id="preview-featured-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white">
+            <i class="fa-solid fa-star mr-1"></i>Nổi bật
+          </span>
         </div>
-        <button type="button" onclick="closePostPreview()" aria-label="Đóng xem trước"
+        <button type="button" data-close-modal="post-preview" aria-label="Đóng xem trước"
           class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
       <h2 id="preview-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-800 mb-1.5"></h2>
-      <p id="preview-author" class="text-xs text-slate-500 mb-4"></p>
+      <p id="preview-author" class="text-xs text-slate-500 mb-2"></p>
+      <div id="preview-event-meta" class="hidden mb-4 p-3 rounded-xl bg-amber-50/70 border border-amber-200/70 text-xs text-amber-900 flex flex-wrap gap-3"></div>
 
       <div id="preview-media" class="mb-4 rounded-2xl overflow-hidden bg-slate-50 border border-slate-100"></div>
 
@@ -426,13 +538,13 @@
       <div id="preview-content" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-6"></div>
 
       <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
-        <button type="button" onclick="closePostPreview()"
+        <button type="button" data-close-modal="post-preview"
           class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">
           Quay lại sửa
         </button>
-        <button type="button" onclick="confirmPublishFromPreview()"
+        <button type="button" id="btn-confirm-publish-post"
           class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer">
-          Xác nhận xuất bản
+          Xác nhận lưu & xuất bản
         </button>
       </div>
     </div>
@@ -441,13 +553,13 @@
   <!-- ==================== MODAL XEM TRƯỚC HỒ SƠ GIÁO VIÊN ==================== -->
   <div id="teacher-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-amber-100 p-6 relative">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4 gap-2">
         <div class="flex items-center gap-2 flex-wrap">
           <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#78350F]">Bản xem trước (Chưa lưu)</span>
           <span id="preview-teacher-category" class="text-xs font-semibold text-amber-700"></span>
           <span id="preview-teacher-sort" class="text-xs text-slate-400"></span>
         </div>
-        <button type="button" onclick="closeTeacherPreview()" aria-label="Đóng xem trước giáo viên"
+        <button type="button" data-close-modal="teacher-preview" aria-label="Đóng xem trước giáo viên"
           class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -467,11 +579,11 @@
       <div id="preview-teacher-bio" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-6"></div>
 
       <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
-        <button type="button" onclick="closeTeacherPreview()"
+        <button type="button" data-close-modal="teacher-preview"
           class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">
           Quay lại sửa
         </button>
-        <button type="button" onclick="confirmSaveTeacherFromPreview()"
+        <button type="button" id="btn-confirm-save-teacher"
           class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer">
           Xác nhận lưu hồ sơ
         </button>
@@ -479,15 +591,6 @@
     </div>
   </div>
 
-
-    </div>
-  </div>
-
-  <script src="js/config/env.js"></script>
-  <script src="js/api/auth.api.js"></script>
-  <script src="js/api/media.api.js"></script>
-  <script src="js/api/news.api.js"></script>
-  <script src="js/api/teachers.api.js"></script>
-  <script src="js/pages/admin.page.js"></script>
+  <script type="module" src="/src/admin/main.js"></script>
 </body>
 </html>
