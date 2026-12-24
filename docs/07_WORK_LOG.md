@@ -1,0 +1,45 @@
+# Nhật ký và thói quen
+
+## 0. Thông tin tài liệu
+
+| Trường | Nội dung |
+| --- | --- |
+| Name | Nhật ký và thói quen (`web-ABC`) |
+| Created date | 2026-12-23 |
+| Created by | HoangDang |
+| Last updated | 2026-12-23T08:46+07:00 |
+| Updated by | HoangDang |
+| Phạm vi | Nhật ký ngắn gọn các buổi làm việc và bàn giao ngữ cảnh (Chế độ Lite) |
+
+## Buổi 2026-12-23 (Đợt 2) — Triển khai Tasks 1–5 bằng 5 Subagent độc lập
+- **Đầu việc:** `TASK-001`–`TASK-005` (`runs/2026-12-23/02_vite_mpa_build/EXEC.md`)
+- **Kết quả:** Dựng hoàn chỉnh Vite MPA (`src/shared/`, `src/public/`, `src/admin/`), `backend/schema.sql`, gỡ legacy `js/`, viết 32 unit tests, đăng ký 42 file trong `docs/provenance.json`, chạy QA Playwright + Review độc lập và sửa hết 3 lỗi P1 + các P2 chính.
+- **Bằng chứng kiểm tra:** `npm test` (32/32 PASS), `npm run build` (exit 0, 1.08s), `check_provenance.py` (`PASS — 0 lỗi`), Playwright `/` & `/admin.html` PASS.
+- **Chưa làm (Task 6 — HoangDang tự thực hiện):** Chạy `schema.sql` trên Supabase (sau khi check kiểu `id` + `pg_policies` cũ), đổi mật khẩu Gmail cũ, khóa Cloudinary preset, xử lý `video/videotestapp.zip`, deploy `dist/`.
+- **Cập nhật Motion UI (08:53):** Nâng cấp `src/public/animations.js` (kèm hooks ở `index.html`, `main.css`, `programs.js`, `teachers.js`, `news-events.js`, `chatbox.js`) theo presets `motion.dev/ui` bằng gói `motion` v12 vanilla JS sẵn có (scroll progress bar, parallax badge `10.000+`, number counter, bento stagger reveal, spring hover/press, card cascade, chat popover & message enter). Verified: `npm test` 32/32, `npm run build` 972ms, Playwright scroll/counter/reducedMotion PASS (0 JS runtime error).
+
+## Buổi 2026-12-23 (Đợt 1) — Dựng khung tài liệu & chốt kiến trúc Vite MPA
+- **Đầu việc:** `TASK-000` (chỉ tài liệu & skills, **không chỉnh code hay tạo `package.json`**)
+- **Kết quả / thay đổi chính:**
+  - Khảo sát toàn bộ kiến trúc hiện tại của `web-ABC` (`index.html`, `admin.html`, `js/**`, `backend/schema.sql`, `README.md`, `HUONG-DAN-ADMIN.md`).
+  - Cài bộ kit `Vibe Coding` (19 skills, `.githooks/pre-commit`, `scripts/`) ở chế độ **Lite**.
+  - Tổ chức toàn bộ tài liệu trực tiếp dưới `docs/` (không dùng `workflow/`): bộ cốt lõi `STATUS.md` + `00`–`09`, chia chi tiết `docs/architecture/`, `docs/database/`, `docs/operations/`, kèm `docs/guides/` và `docs/templates/`.
+  - Cập nhật `scripts/check_docs.py`, `scripts/check_provenance.py`, `AGENTS.md`, `rules/DOCS.md`, `skills/vibe-coding/SKILL.md` sang đường dẫn `docs/` và đồng bộ lại skills.
+  - Tạo kế hoạch tác nghiệp đầu tiên tại `runs/2026-12-23/01_docs_and_architecture/PLAN.md`.
+  - Viết lại `README.md` gọn sạch, loại bỏ dòng ghi chú mật khẩu Gmail plaintext.
+  - **Cập nhật 08:20:** Sau khi trao đổi về lỗ hổng bảo mật, nhu cầu tách riêng `/admin` + đăng/sửa sự kiện + không dùng Rust cho dự án thật của trung tâm, đã cập nhật toàn bộ `docs/`, `README.md` và `PLAN.md` sang kiến trúc chốt **Vite MPA (`/` + `/admin`) + Tailwind CSS build + `motion` + Supabase (`news_posts` mở rộng 4 cột + bảng `leads`)**. Kiểm tra thêm `npm --version` (`11.20.0`).
+- **Lần sửa:** Chế độ Lite (không tạo `changes/`; theo dõi bằng `runs/` + `07_WORK_LOG.md`).
+- **Bằng chứng kiểm tra:** Xem chi tiết kết quả chạy lệnh mới nhất tại [06_VERIFICATION.md](06_VERIFICATION.md).
+- **Điều chưa hiểu / chưa xác minh:** Kiểu `id` (`uuid` vs `bigint`/`serial`) của bảng Supabase thật; nội dung thật của RPC `get_system_stats()`; tình trạng sử dụng file `video/videotestapp.zip` (~81 MB).
+- **Bước tiếp theo:**
+  1. HoangDang rà soát & duyệt `docs/01_DEFINE.md`, `02_REQUIREMENTS.md`, `03_DESIGN.md`, `04_BREAKDOWN.md` và `PLAN.md`.
+  2. HoangDang đổi mật khẩu tài khoản Gmail từng ghi plaintext trong `README.md` cũ.
+  3. Khi duyệt xong, triển khai lần lượt `TASK-001` -> `TASK-005` (mỗi task 1 lần kiểm chứng).
+
+## Khi tiếp tục với AI
+- Đọc `AGENTS.md` + `docs/STATUS.md` trước tiên.
+- Chỉ mở các mục liên quan trong `01_DEFINE.md`, `02_REQUIREMENTS.md`, `03_DESIGN.md`, `04_BREAKDOWN.md`.
+
+## Nguồn và phạm vi
+- **Đặc tả gốc:** Bộ mẫu `Vibe Coding` (`docs/07_WORK_LOG.md`).
+- **Quyết định bổ sung:** Tóm tắt buổi làm việc 2026-12-23.

@@ -1,0 +1,1125 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "path": "admin.html",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-007"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-008"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-009"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-010"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-011"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-012"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:55+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "backend/schema.sql",
+      "sources": [
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-004"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:55+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "index.html",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-001"
+        },
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:55+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/home-modules.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/auth-mfa.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-007"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:55+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/backup.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-011"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:55+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/leads-manager.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-012"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "3-bảng-leads"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:55+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/main.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-007"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-008"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-009"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-010"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-011"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-012"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:55+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/news-events-manager.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-009"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "1-bảng-news_posts"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:55+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/preview-modal.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-009"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-010"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "section": "3-lỗi--trùng-lặp-sẽ-xử-lý-ở-task-004"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/stats.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-008"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/teacher-manager.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-010"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "68d6eeb86c967f7d895861af9484aee690897d81e1be642590cb2093a55213da",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "2-bảng-teachers"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/animations.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-013"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/chatbox.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-005"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/lead-form.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-006"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/lightbox.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-003"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/main.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-001"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-013"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/navbar.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-001"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/news-events.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-004"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/programs.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-002"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/teachers.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "05779b079eb6410dfbe143cc9b4e2ae059278514a72923e2e1844f057683472c",
+          "section": "1-danh-sách-module-dự-kiến-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-003"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:56+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/shared/api/auth.api.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/api/leads.api.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "3-bảng-leads"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/api/media.api.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "4-storage-bucket-news-media"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/api/news.api.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "1-bảng-news_posts"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/api/supabase.client.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/api/teachers.api.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "2-bảng-teachers"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/config/env.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "1-srcsharedconfigenvjs"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/data/fallback-news.data.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "1-bảng-news_posts"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/data/fallback-teachers.data.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/data/faq.data.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/data/programs.data.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/styles/main.css",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "5-srcsharedstylesmaincss"
+        },
+        {
+          "path": "docs/03_DESIGN.md",
+          "sha256": "8413fce70b65de21fa7447a50cb45ada7bc20a27a74674c3faad7a87e00941e2",
+          "section": "DEC-001"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:57+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/utils/date.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "1-bảng-news_posts"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:58+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/utils/device.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:58+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/utils/dom.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
+        },
+        {
+          "path": "docs/03_DESIGN.md",
+          "sha256": "8413fce70b65de21fa7447a50cb45ada7bc20a27a74674c3faad7a87e00941e2",
+          "section": "DEC-004"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:58+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/utils/media-url.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
+        },
+        {
+          "path": "docs/03_DESIGN.md",
+          "sha256": "8413fce70b65de21fa7447a50cb45ada7bc20a27a74674c3faad7a87e00941e2",
+          "section": "DEC-004"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:58+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "src/shared/utils/phone.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "a617f28400542efc1bdb90bc00418a8c3d26595f2af2db081489c4ea5c05311d",
+          "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "554821a68ba75f69de92b4d61a50bf46f9d4b1ebdc185472ddde4d18868a03fb",
+          "section": "3-bảng-leads"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:58+07:00",
+      "note": "",
+      "reviews": []
+    },
+    {
+      "path": "tests/date.test.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "AC-004"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-004"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:44:22+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "tests/dom-and-media.test.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-004"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-005"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "AC-003"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:44:22+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "tests/leads-csv.test.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "AC-008"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-012"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:44:22+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "tests/phone.test.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "AC-005"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "97b7ebde3ce23553bbf7d87dead15bb0617d6d547cb47665bce8647c728a0d94",
+          "section": "FR-006"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:44:22+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-24T14:06:16+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced docs with implemented Vite MPA, Motion UI, and test evidence"
+        }
+      ]
+    },
+    {
+      "path": "vite.config.js",
+      "sources": [
+        {
+          "path": "docs/03_DESIGN.md",
+          "sha256": "8413fce70b65de21fa7447a50cb45ada7bc20a27a74674c3faad7a87e00941e2",
+          "section": "DEC-001"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-23T08:38:58+07:00",
+      "note": "",
+      "reviews": []
+    }
+  ]
+}
