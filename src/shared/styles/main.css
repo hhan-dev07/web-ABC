@@ -1,0 +1,151 @@
+/* Sources: docs/architecture/shared-core.md#5-srcsharedstylesmaincss; docs/03_DESIGN.md#DEC-001 */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", sans-serif;
+  --font-display: "Plus Jakarta Sans", sans-serif;
+
+  --color-brandBrown-950: #451A03;
+  --color-brandBrown-900: #78350F;
+  --color-brandBrown-800: #92400E;
+  --color-brandBrown-700: #B45309;
+
+  --color-brandOrange-500: #F97316;
+  --color-brandOrange-600: #EA580C;
+  --color-brandOrange-50: #FFF7ED;
+
+  --color-brandAmber-400: #FBBF24;
+  --color-brandAmber-500: #F59E0B;
+  --color-brandAmber-100: #FEF3C7;
+  --color-brandAmber-50: #FFFBEB;
+
+  --color-brandBlue: #1A73E8;
+  --color-brandGreen: #43A047;
+
+  /* Kebab-case aliases for Tailwind v4 utility generation */
+  --color-brand-brown-950: #451A03;
+  --color-brand-brown-900: #78350F;
+  --color-brand-brown-800: #92400E;
+  --color-brand-brown-700: #B45309;
+
+  --color-brand-orange-500: #F97316;
+  --color-brand-orange-600: #EA580C;
+  --color-brand-orange-50: #FFF7ED;
+
+  --color-brand-amber-400: #FBBF24;
+  --color-brand-amber-500: #F59E0B;
+  --color-brand-amber-100: #FEF3C7;
+  --color-brand-amber-50: #FFFBEB;
+
+  --color-brand-blue: #1A73E8;
+  --color-brand-green: #43A047;
+
+  --shadow-soft: 0 12px 36px -10px rgba(120, 53, 15, 0.08), 0 4px 12px -4px rgba(120, 53, 15, 0.04);
+  --shadow-soft-hover: 0 20px 46px -12px rgba(249, 115, 22, 0.16), 0 8px 20px -6px rgba(120, 53, 15, 0.06);
+  --shadow-card: 0 6px 24px -6px rgba(120, 53, 15, 0.07);
+}
+
+/* Preserve camelCase shadow utility alias used in legacy markup */
+.shadow-softHover {
+  box-shadow: var(--shadow-soft-hover);
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFFBEB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FCD34D;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F59E0B;
+}
+
+/* Hide horizontal scrollbar for mobile carousels while keeping smooth scroll */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pulse ring effect for floating Chatbox button */
+@keyframes pulseRing {
+  0% { transform: scale(0.95); opacity: 0.7; }
+  70% { transform: scale(1.25); opacity: 0; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+.chat-pulse::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  background-color: #F97316;
+  z-index: -1;
+  animation: pulseRing 2s infinite;
+}
+
+/* Smooth fade-slide transition */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.35s ease-out forwards;
+}
+
+/* Skeleton loading shimmer */
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #FEF3C7 25%, #FFFBEB 50%, #FEF3C7 75%);
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.4s ease-in-out infinite;
+}
+
+/* Top scroll progress bar driven by Motion scroll() */
+.scroll-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #F59E0B, #F97316, #EA580C);
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* Respect user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .chat-pulse::before {
+    animation: none;
+    opacity: 0;
+  }
+
+  .scroll-progress-bar {
+    display: none;
+  }
+}
