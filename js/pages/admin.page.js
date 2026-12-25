@@ -1015,4 +1015,74 @@ function confirmSaveTeacherFromPreview() {
   }
 }
 
+let previewStudentObjectUrl = null;
+
+function openStudentPreview() {
+  const modal = document.getElementById("student-preview-modal");
+  if (!modal) return;
+
+  const levelSelect = document.getElementById("student-level");
+  const levelText = levelSelect && levelSelect.selectedOptions[0] ? levelSelect.selectedOptions[0].textContent.trim() : "";
+  const sortVal = document.getElementById("student-sort")?.value || "1";
+  const nameVal = (document.getElementById("student-name")?.value || "").trim();
+  const schoolVal = (document.getElementById("student-school")?.value || "").trim();
+  const scoreVal = (document.getElementById("student-score")?.value || "").trim();
+  const scoreLabelVal = (document.getElementById("student-score-label")?.value || "").trim();
+  const achievementVal = (document.getElementById("student-achievement")?.value || "").trim();
+  const fileInput = document.getElementById("student-image");
+
+  if (previewStudentObjectUrl) {
+    URL.revokeObjectURL(previewStudentObjectUrl);
+    previewStudentObjectUrl = null;
+  }
+
+  const file = fileInput && fileInput.files && fileInput.files[0] ? fileInput.files[0] : null;
+  const oldStudentUrl = (document.getElementById("edit-student-old-url")?.value || "").trim();
+  const photoEl = document.getElementById("preview-student-photo");
+  if (file) {
+    previewStudentObjectUrl = URL.createObjectURL(file);
+    const safeBlobUrl = escapeAttrUrl(previewStudentObjectUrl, true);
+    photoEl.innerHTML = safeBlobUrl
+      ? `<img src="${safeBlobUrl}" alt="Ảnh xem trước học sinh" class="w-full h-full object-cover object-top" />`
+      : `<i class="fa-solid fa-user-graduate text-4xl text-amber-400"></i>`;
+  } else if (oldStudentUrl) {
+    const safeOldUrl = escapeAttrUrl(oldStudentUrl);
+    photoEl.innerHTML = safeOldUrl
+      ? `<img src="${safeOldUrl}" alt="Ảnh hiện tại" class="w-full h-full object-cover object-top" />`
+      : `<i class="fa-solid fa-user-graduate text-4xl text-amber-400"></i>`;
+  } else {
+    photoEl.innerHTML = `<i class="fa-solid fa-user-graduate text-4xl text-amber-400"></i>`;
+  }
+
+  document.getElementById("preview-student-level").textContent = levelText;
+  document.getElementById("preview-student-sort").textContent = `Thứ tự: #${sortVal}`;
+  document.getElementById("preview-student-score").textContent = scoreVal || "—";
+  document.getElementById("preview-student-score-label").textContent = scoreLabelVal || "Thành tích";
+  document.getElementById("preview-student-name").textContent = nameVal || "(Chưa nhập họ tên)";
+  document.getElementById("preview-student-school").textContent = schoolVal || "(Chưa nhập trường học)";
+  document.getElementById("preview-student-achievement").textContent = achievementVal || "(Chưa nhập mô tả chi tiết)";
+
+  modal.classList.remove("hidden");
+  modal.classList.add("flex");
+}
+
+function closeStudentPreview() {
+  const modal = document.getElementById("student-preview-modal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.classList.remove("flex");
+  if (previewStudentObjectUrl) {
+    URL.revokeObjectURL(previewStudentObjectUrl);
+    previewStudentObjectUrl = null;
+  }
+}
+
+function confirmSaveStudentFromPreview() {
+  closeStudentPreview();
+  const submitBtn = document.getElementById("submit-student-btn");
+  if (submitBtn) {
+    submitBtn.click();
+  }
+}
+
 

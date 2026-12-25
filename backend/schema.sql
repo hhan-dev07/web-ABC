@@ -239,3 +239,8 @@ CREATE POLICY "Require MFA for top_students changes"
   FOR ALL
   TO authenticated
   USING ((auth.jwt() ->> 'aal'::text) = 'aal2'::text);
+
+-- Cấp quyền truy cập bảng & sequence cho Supabase API roles (bắt buộc nếu tạo bảng qua SQL Editor)
+GRANT SELECT ON TABLE public.top_students TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.top_students TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
