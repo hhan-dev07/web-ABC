@@ -29,6 +29,9 @@ CREATE TABLE IF NOT EXISTS public.teachers (
   degree text NOT NULL,
   summary text NOT NULL,
   bio text NOT NULL,
+  quote text DEFAULT ''::text,
+  highlights text[] DEFAULT '{}'::text[],
+  gallery_images jsonb DEFAULT '[]'::jsonb,
   image_url text,
   file_path text,
   sort_order integer DEFAULT 10
@@ -244,3 +247,13 @@ CREATE POLICY "Require MFA for top_students changes"
 GRANT SELECT ON TABLE public.top_students TO anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.top_students TO authenticated;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+
+-- ----------------------------------------------------------------------------
+-- 6. NÂNG CẤP HỒ SƠ PROFILE RIÊNG CHO GIÁO VIÊN (CHẠY 1 LẦN TRÊN SQL EDITOR)
+-- ----------------------------------------------------------------------------
+ALTER TABLE public.teachers
+  ADD COLUMN IF NOT EXISTS quote text DEFAULT ''::text,
+  ADD COLUMN IF NOT EXISTS highlights text[] DEFAULT '{}'::text[],
+  ADD COLUMN IF NOT EXISTS gallery_images jsonb DEFAULT '[]'::jsonb;
+
+NOTIFY pgrst, 'reload schema';

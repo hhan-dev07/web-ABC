@@ -27,6 +27,64 @@ function mapTeacherTheme(category) {
     };
 }
 
+function normalizeTeacherHighlights(rawHighlights, teacher) {
+    if (Array.isArray(rawHighlights)) {
+        const cleaned = rawHighlights.map(s => String(s || '').trim()).filter(Boolean);
+        if (cleaned.length > 0) return cleaned.slice(0, 4);
+    } else if (typeof rawHighlights === 'string' && rawHighlights.trim()) {
+        const cleaned = rawHighlights.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        if (cleaned.length > 0) return cleaned.slice(0, 4);
+    }
+
+    const fallback = [];
+    if (teacher?.badge) fallback.push(teacher.badge);
+    if (teacher?.degree) fallback.push(teacher.degree);
+    if (teacher?.subjectLabel) fallback.push(teacher.subjectLabel);
+    if (teacher?.summary) fallback.push(teacher.summary);
+    return fallback.map(s => String(s || '').trim()).filter(Boolean).slice(0, 4);
+}
+
+function normalizeTeacherGallery(rawGallery) {
+    if (!Array.isArray(rawGallery)) return [];
+    return rawGallery
+        .map(item => {
+            if (typeof item === 'string') return { url: item.trim(), path: '', caption: '' };
+            if (item && typeof item === 'object' && item.url) {
+                return {
+                    url: String(item.url).trim(),
+                    path: String(item.path || '').trim(),
+                    caption: String(item.caption || '').trim()
+                };
+            }
+            return null;
+        })
+        .filter(item => item && item.url);
+}
+
+function buildTeacherHighlightItemHTML(line, idx) {
+    const icons = ['fa-solid fa-award', 'fa-solid fa-graduation-cap', 'fa-solid fa-star', 'fa-solid fa-circle-check'];
+    const iconClass = icons[idx % icons.length];
+    const raw = String(line || '').trim();
+    const parts = raw.split(/\s+[–•-]\s+|:\s+/);
+    let contentHtml = escapeHtml(raw);
+    if (parts.length >= 2 && parts[0].length <= 36) {
+        contentHtml = `<strong class="font-extrabold text-white">${escapeHtml(parts[0])}</strong> <span class="text-white/90">${escapeHtml(raw.slice(parts[0].length))}</span>`;
+    } else {
+        const words = raw.split(/\s+/);
+        if (words.length >= 4) {
+            const lead = words.slice(0, 2).join(' ');
+            const rest = words.slice(2).join(' ');
+            contentHtml = `<strong class="font-extrabold text-white">${escapeHtml(lead)}</strong> <span class="text-white/90">${escapeHtml(rest)}</span>`;
+        }
+    }
+    return `
+        <li class="flex items-start gap-2.5 text-xs leading-snug text-white">
+            <i class="${iconClass} text-[#FDE68A] mt-0.5 shrink-0 text-[11px]"></i>
+            <span class="line-clamp-2">${contentHtml}</span>
+        </li>
+    `;
+}
+
 async function fetchTeachersFromSupabase() {
     if (typeof TeachersAPI === 'undefined') return;
     try {
@@ -53,6 +111,14 @@ async function fetchTeachersFromSupabase() {
                     degree: row.degree,
                     summary: row.summary,
                     bio: row.bio,
+                    quote: row.quote || '',
+                    highlights: normalizeTeacherHighlights(row.highlights, {
+                        badge: row.badge,
+                        degree: row.degree,
+                        subjectLabel: row.subject_label,
+                        summary: row.summary
+                    }),
+                    galleryImages: normalizeTeacherGallery(row.gallery_images),
                     image: row.image_url || theme.fallbackImg,
                     fallbackImg: theme.fallbackImg
                 };
@@ -84,11 +150,13 @@ window.renderTeachersGrid = function () {
         const safeImg = escapeAttrUrl(teacher.image);
         const safeFallback = escapeAttrUrl(teacher.fallbackImg);
         const safeName = escapeHtml(teacher.name);
+        const highlights = normalizeTeacherHighlights(teacher.highlights, teacher);
+        const highlightsHtml = highlights.map((line, idx) => buildTeacherHighlightItemHTML(line, idx)).join('');
 
         return `
         <article data-teacher-id="${safeTeacherId}"
             class="snap-center shrink-0 w-[72vw] max-w-[285px] sm:w-[250px] md:w-[270px] lg:w-[285px] group cursor-pointer flex flex-col">
-            <div class="relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-amber-50/70 shadow-sm border border-slate-200/70 group-hover:shadow-soft group-hover:-translate-y-1 transition-all duration-300">
+            <div class="relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-amber-50/70 shadow-sm border border-slate-200/70 group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300">
                 <img
                     src="${safeImg || safeFallback}"
                     onerror="this.onerror=null;this.src='${safeFallback}';"
@@ -96,12 +164,25 @@ window.renderTeachersGrid = function () {
                     draggable="false"
                     class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 pointer-events-none"
                 />
-                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none"></div>
-                <div class="absolute bottom-3.5 left-3.5 right-3.5">
-                    <span class="inline-flex items-center gap-1.5 max-w-full truncate bg-slate-900/70 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow">
+
+                <!-- Mặc định: Badge gọn góc dưới ảnh (tự mờ đi khi rê chuột vào) -->
+                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-0"></div>
+                <div class="absolute bottom-3.5 left-3.5 right-3.5 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-2 pointer-events-none">
+                    <span class="inline-flex items-center gap-1.5 max-w-full truncate bg-slate-900/75 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow">
                         <i class="fa-solid fa-award text-[10px] text-[#FDE68A] shrink-0"></i>
                         <span class="truncate">${escapeHtml(teacher.badge)}</span>
                     </span>
+                </div>
+
+                <!-- Khi rê chuột vào: Lớp nền tối mờ + hiện các thông tin nổi bật kiểu DOL -->
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/70 to-slate-900/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5 pointer-events-none">
+                    <ul class="space-y-2.5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                        ${highlightsHtml}
+                    </ul>
+                    <div class="mt-3.5 pt-2.5 border-t border-white/20 flex items-center justify-between text-[11px] font-bold text-[#FDE68A]">
+                        <span>Xem trang Profile riêng</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
                 </div>
             </div>
 
@@ -192,72 +273,8 @@ window.filterTeachers = function (category) {
 };
 
 window.openTeacherDetail = function (teacherId) {
-    const teacher = teachersList.find(t => t.id === teacherId);
-    if (!teacher) return;
-
-    const modal = document.getElementById('teacher-detail-modal');
-    const body = document.getElementById('teacher-detail-body');
-    if (!modal || !body) return;
-
-    const bioParagraphs = (teacher.bio || '')
-        .split('\n')
-        .filter(p => p.trim() !== '')
-        .map(p => `<p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(p)}</p>`)
-        .join('');
-
-    const safeImg = escapeAttrUrl(teacher.image);
-    const safeFallback = escapeAttrUrl(teacher.fallbackImg);
-    const safeName = escapeHtml(teacher.name);
-
-    body.innerHTML = `
-        <div class="grid grid-cols-1 sm:grid-cols-5 gap-6 p-6 sm:p-8 pt-2">
-            <div class="sm:col-span-2">
-                <div class="aspect-[3/4] rounded-2xl overflow-hidden bg-[#FFFBEB] border border-amber-200 shadow-md">
-                    <img
-                        src="${safeImg || safeFallback}"
-                        onerror="this.onerror=null;this.src='${safeFallback}';"
-                        alt="${safeName}"
-                        class="w-full h-full object-cover object-top"
-                    />
-                </div>
-                <div class="mt-3 text-center">
-                    <span class="inline-block ${teacher.badgeClass} text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
-                        ${escapeHtml(teacher.badge)}
-                    </span>
-                </div>
-            </div>
-
-            <div class="sm:col-span-3 flex flex-col justify-between space-y-4">
-                <div class="space-y-3">
-                    <p class="text-xs font-bold uppercase tracking-wider ${teacher.themeColor}">${escapeHtml(teacher.subjectLabel)}</p>
-                    <h3 class="font-display font-extrabold text-2xl text-[#78350F]">${safeName}</h3>
-
-                    <div class="flex items-start gap-2.5 text-xs sm:text-sm font-semibold p-3 rounded-xl border ${teacher.boxBg}">
-                        <i class="${teacher.icon} mt-0.5 shrink-0"></i>
-                        <span>${escapeHtml(teacher.degree)}</span>
-                    </div>
-
-                    <div class="pt-2 border-t border-slate-100 space-y-2.5">
-                        ${bioParagraphs}
-                    </div>
-                </div>
-
-                <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center gap-3">
-                    <a href="#dang-ky-form" onclick="closeTeacherDetail()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all">
-                        <span>Đăng ký học với Thầy/Cô</span>
-                        <i class="fa-solid fa-arrow-right text-xs"></i>
-                    </a>
-                    <button type="button" onclick="closeTeacherDetail()" class="px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors cursor-pointer">
-                        Đóng
-                    </button>
-                </div>
-            </div>
-        </div>
-        `;
-
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
+    if (!teacherId) return;
+    window.location.href = `teacher.html?id=${encodeURIComponent(teacherId)}`;
 };
 
 window.closeTeacherDetail = function () {

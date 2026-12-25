@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hồ sơ Giáo viên — TRUNG TÂM ABC</title>
+  <meta name="description"
+    content="Thông tin chi tiết, triết lý giáo dục và khoảnh khắc lớp học cùng học sinh tại Trung Tâm ABC." />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="apple-touch-icon" href="images/logo.jpg" />
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 12px 36px -10px rgba(120, 53, 15, 0.10), 0 4px 12px -4px rgba(120, 53, 15, 0.05)',
+            card: '0 6px 24px -6px rgba(120, 53, 15, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="bg-white text-slate-800 font-sans antialiased">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="index.html#giao-vien" class="flex items-center gap-3 min-w-0">
+        <div class="rounded-xl bg-white p-1 border border-amber-100 shadow-sm shrink-0">
+          <img src="images/logo.jpg" alt="Logo TRUNG TÂM ABC" class="w-9 h-9 sm:w-10 sm:h-10 rounded-lg object-contain" />
+        </div>
+        <div class="min-w-0">
+          <p class="font-display font-extrabold text-sm sm:text-base text-[#451A03] leading-tight truncate">TRUNG TÂM ABC</p>
+          <p class="text-[10px] sm:text-[11px] font-bold text-[#EA580C] uppercase tracking-wide truncate">Dạy thành tâm - Học thành tài</p>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="index.html#giao-vien"
+          class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full bg-slate-100 hover:bg-amber-50 text-slate-700 hover:text-[#451A03] text-xs sm:text-sm font-bold transition-colors">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span class="hidden sm:inline">Đội ngũ giáo viên</span>
+          <span class="sm:hidden">Quay lại</span>
+        </a>
+        <a href="index.html#dang-ky-form"
+          class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-full bg-[#F97316] hover:bg-[#EA580C] text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+          <span>Đăng ký học</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TRẠNG THÁI ĐANG TẢI / KHÔNG TÌM THẤY ==================== -->
+  <main id="profile-loading" class="min-h-[60vh] flex items-center justify-center p-6">
+    <div class="text-center space-y-3">
+      <i class="fa-solid fa-spinner fa-spin text-3xl text-[#F97316]"></i>
+      <p class="text-sm font-medium text-slate-500">Đang tải hồ sơ giáo viên...</p>
+    </div>
+  </main>
+
+  <main id="profile-not-found" class="hidden min-h-[60vh] items-center justify-center p-6">
+    <div class="max-w-md w-full bg-[#FFFBEB] border border-[#FDE68A] rounded-3xl p-8 text-center space-y-4 shadow-soft">
+      <div class="w-14 h-14 rounded-2xl bg-white border border-amber-200 text-[#DC2626] flex items-center justify-center text-2xl mx-auto">
+        <i class="fa-solid fa-user-slash"></i>
+      </div>
+      <h1 class="font-display font-extrabold text-xl text-[#451A03]">Không tìm thấy hồ sơ giáo viên</h1>
+      <p class="text-sm text-slate-600 leading-relaxed">Hồ sơ này có thể đã được cập nhật hoặc xóa khỏi hệ thống.</p>
+      <a href="index.html#giao-vien"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-sm transition-colors">
+        <i class="fa-solid fa-arrow-left text-xs"></i>
+        <span>Về danh sách giáo viên</span>
+      </a>
+    </div>
+  </main>
+
+  <!-- ==================== NỘI DUNG PROFILE GIÁO VIÊN ==================== -->
+  <main id="profile-content" class="hidden">
+    <!-- 1. HERO (Phong cách DOL: Nền kem ấm, tên + trích dẫn trái, ảnh tròn phải) -->
+    <section class="relative bg-gradient-to-br from-[#FFFBEB] via-[#FFF7ED]/80 to-[#FEF3C7]/45 pt-10 sm:pt-14 pb-20 sm:pb-24 overflow-x-clip">
+      <!-- Họa tiết trang trí nhẹ -->
+      <div aria-hidden="true" class="absolute top-12 right-12 w-32 h-32 rounded-full bg-amber-200/35 blur-2xl pointer-events-none"></div>
+      <div aria-hidden="true" class="absolute bottom-8 left-8 w-40 h-40 rounded-full bg-orange-200/25 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-center">
+          <!-- Cột trái: Thông tin & Trích dẫn -->
+          <div class="md:col-span-7 space-y-4 sm:space-y-5 order-2 md:order-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="profile-badge"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-red-200/80 text-[#DC2626] text-xs font-bold shadow-sm">
+                <i class="fa-solid fa-award text-[11px]"></i>
+                <span id="profile-badge-text"></span>
+              </span>
+              <span id="profile-category-pill"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100/90 text-[#78350F] text-xs font-bold"></span>
+            </div>
+
+            <div>
+              <h1 id="profile-name"
+                class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-[#451A03] leading-[1.18] tracking-tight"></h1>
+              <p id="profile-subtitle" class="text-sm sm:text-base font-semibold text-slate-600 mt-2"></p>
+            </div>
+
+            <div id="profile-quote-wrap" class="pt-1">
+              <span aria-hidden="true" class="block font-display font-extrabold text-5xl leading-none text-[#EA580C] -mb-3 select-none">“</span>
+              <blockquote id="profile-quote"
+                class="text-base sm:text-lg lg:text-[19px] font-medium text-[#451A03] leading-relaxed italic max-w-xl"></blockquote>
+            </div>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a href="index.html#dang-ky-form"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-sm shadow-md shadow-red-500/20 hover:-translate-y-0.5 transition-all">
+                <span>Đăng ký học với Thầy/Cô</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </a>
+              <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white hover:bg-blue-50 text-[#0068FF] border border-blue-200 font-bold text-sm shadow-sm transition-all">
+                <i class="fa-solid fa-comment-dots"></i>
+                <span>Tư vấn qua Zalo</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cột phải: Ảnh chân dung tròn + vòng nền ấm kiểu DOL -->
+          <div class="md:col-span-5 flex justify-center md:justify-end order-1 md:order-2">
+            <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-[340px] lg:h-[340px]">
+              <div aria-hidden="true"
+                class="absolute inset-0 rounded-full bg-gradient-to-br from-[#FDE68A]/85 via-[#FED7AA]/75 to-[#FDBA74]/55"></div>
+              <div class="relative w-full h-full rounded-full overflow-hidden border-[6px] border-white shadow-soft">
+                <img id="profile-image" src="" alt="" class="w-full h-full object-cover object-top" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THẺ TRẮNG NỔI BẬT (chồng nhẹ lên mép dưới Hero kiểu DOL) -->
+    <section class="relative z-20 -mt-10 sm:-mt-12 px-4 sm:px-6 lg:px-8">
+      <div id="profile-highlights-card"
+        class="max-w-5xl mx-auto bg-white rounded-3xl shadow-soft border border-slate-100 px-4 sm:px-8 py-6 sm:py-7">
+        <div id="profile-highlights-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-0 lg:divide-x lg:divide-slate-200/80">
+          <!-- Render tự động bằng teacher.page.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TRIẾT LÝ GIÁO DỤC & TIỂU SỬ CHI TIẾT -->
+    <section class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-[#451A03]">
+          Triết lý giáo dục &amp; <span class="text-[#DC2626]">Kinh nghiệm</span>
+        </h2>
+        <div id="profile-bio-wrap" class="mt-6 text-left sm:text-center text-sm sm:text-base text-slate-600 leading-relaxed space-y-4">
+          <!-- Render tự động -->
+        </div>
+        <button type="button" id="profile-bio-toggle"
+          class="hidden mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-[#DC2626] hover:text-[#991B1B] cursor-pointer">
+          <span id="profile-bio-toggle-text">Xem thêm</span>
+          <i id="profile-bio-toggle-icon" class="fa-solid fa-chevron-down text-xs"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. KHOẢNH KHẮC GIỮA GIÁO VIÊN VÀ HỌC VIÊN -->
+    <section id="profile-gallery-section" class="py-14 sm:py-20 bg-[#FFFBEB]/55 border-t border-amber-100 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-red-200/80 text-[#DC2626] text-xs font-bold uppercase tracking-wider">
+            <i class="fa-solid fa-camera-retro text-[11px]"></i>
+            Hình ảnh thực tế lớp học
+          </span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#451A03] mt-3">
+            Khoảnh khắc giữa <span class="text-[#DC2626]">giáo viên và học viên</span>
+          </h2>
+        </div>
+
+        <div id="profile-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Render tự động bằng teacher.page.js -->
+        </div>
+
+        <div id="profile-gallery-empty" class="hidden max-w-lg mx-auto text-center py-10 px-6 bg-white rounded-3xl border border-amber-200/70">
+          <i class="fa-regular fa-images text-3xl text-amber-400 mb-3"></i>
+          <p class="text-sm font-medium text-slate-600">Hình ảnh lớp học chụp cùng học viên của Thầy/Cô đang được cập nhật.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CÁC GIÁO VIÊN KHÁC -->
+    <section class="py-14 sm:py-16 bg-white border-t border-slate-100 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-display font-extrabold text-xl sm:text-2xl text-[#451A03]">
+              Xem thêm đội ngũ <span class="text-[#DC2626]">Giáo viên ABC</span>
+            </h2>
+          </div>
+          <a href="index.html#giao-vien" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#EA580C] hover:text-[#DC2626]">
+            <span>Về trang chủ</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+        <div id="other-teachers-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ĐƠN GIẢN ==================== -->
+  <footer class="bg-gradient-to-b from-[#78350F] to-[#451A03] text-amber-100/90 py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <p class="font-semibold text-white">TRUNG TÂM GIÁO DỤC KỸ NĂNG ABC — Dạy thành tâm, Học thành tài</p>
+      <p>54 Đ. Liên Khu 5-6, Bình Hưng Hòa B, Bình Tân • Zalo: <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer" class="text-[#FDE68A] font-bold hover:underline">0903932858</a></p>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX PHÓNG TO ẢNH LỚP HỌC ==================== -->
+  <div id="gallery-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="relative max-w-4xl w-full bg-slate-950 rounded-3xl overflow-hidden border border-white/15 shadow-2xl">
+      <button type="button" id="lightbox-close-btn" aria-label="Đóng ảnh"
+        class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain bg-black mx-auto" />
+      <p id="lightbox-caption" class="text-center text-sm text-amber-100 py-3.5 px-5 border-t border-white/10 empty:hidden"></p>
+    </div>
+  </div>
+
+  <script src="js/config/env.js?v=20261225c"></script>
+  <script src="js/utils/dom.util.js?v=20261225c"></script>
+  <script src="js/api/teachers.api.js?v=20261225c"></script>
+  <script src="js/data/home.data.js?v=20261225c"></script>
+  <script src="js/pages/teacher.page.js?v=20261225c"></script>
+</body>
+
+</html>

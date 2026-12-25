@@ -326,6 +326,19 @@ const teachersList = [
         icon: 'fa-solid fa-crown text-[#F97316]',
         name: 'Thầy Võ Đình Minh',
         degree: 'Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC • Hơn 22 năm cống hiến giáo dục',
+        quote: 'Giáo dục không đơn thuần là truyền đạt kiến thức, mà còn là hành trình khơi dậy niềm đam mê học tập, nuôi dưỡng nhân cách và giúp mỗi học sinh tự tin khám phá giá trị của bản thân.',
+        highlights: [
+            '22+ năm cống hiến cho sự nghiệp giáo dục',
+            'Giám đốc điều hành Trung tâm ABC',
+            'Dạy học bằng cái tâm & trách nhiệm',
+            'Xây dựng môi trường phát triển toàn diện'
+        ],
+        galleryImages: [
+            { url: 'images/dontiepdaitruyenhinh.jpg', caption: 'Đón tiếp phóng viên nhà đài & báo chí tại Trung Tâm ABC' },
+            { url: 'images/ban-tu-van.jpg', caption: 'Đội ngũ giáo viên & ban tư vấn học thuật Trung Tâm ABC' },
+            { url: 'images/hoi-cho.jpg', caption: 'Hoạt động trải nghiệm Hội chợ Tài chính cùng học sinh' },
+            { url: 'images/anh-bia.jpg', caption: 'Không khí lớp học vui tươi tại Trung Tâm ABC' }
+        ],
         summary: 'Hơn 22 năm gắn bó và cống hiến cho sự nghiệp giáo dục. Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC – Dạy thành tâm, học thành tài.',
         bio: `THẦY VÕ ĐÌNH MINH – NGƯỜI DẪN ĐƯỜNG TẬN TÂM TRÊN HÀNH TRÌNH GIÁO DỤC
 
@@ -355,6 +368,17 @@ const teachersList = [
         icon: 'fa-solid fa-award text-[#1A73E8]',
         name: 'Cô Mai Nguyễn Kim Uyên',
         degree: 'Cử nhân Sư phạm Tiểu học – ĐH Sư phạm TP.HCM',
+        quote: 'Mỗi nét chữ đều là một bước rèn tính cẩn thận và tự tin cho học sinh ngay từ những năm đầu Tiểu học.',
+        highlights: [
+            'Cử nhân Sư phạm Tiểu học – ĐH Sư phạm TP.HCM',
+            'Giáo viên nòng cốt Tổ khối Chữ đẹp',
+            'Chuyên rèn chữ cơ bản & Tiền Tiểu học',
+            'Hướng dẫn trực quan, bám sát từng học viên'
+        ],
+        galleryImages: [
+            { url: 'images/ren-chu.jpg', caption: 'Giờ luyện chữ đẹp chuẩn ô ly cùng học sinh Tiểu học' },
+            { url: 'images/lop-hoc.jpg', caption: 'Lớp học Tiểu học sôi nổi tại Trung Tâm ABC' }
+        ],
         summary: 'Giáo viên nòng cốt Tổ khối Chữ đẹp & Tiền Tiểu học. Phương pháp hướng dẫn trực quan, nhẹ nhàng giúp học sinh tiến bộ rõ rệt từng nét chữ.',
         bio: `Cô Mai Nguyễn Kim Uyên tốt nghiệp Cử nhân Sư phạm Tiểu học tại Trường Đại học Sư phạm TP.HCM, hiện là giáo viên phụ trách chuyên môn Tổ khối Chữ đẹp tại Trung Tâm ABC.
 
@@ -375,6 +399,17 @@ const teachersList = [
         icon: 'fa-solid fa-atom text-[#F97316]',
         name: 'Thầy Nguyễn Vũ Quốc Toàn',
         degree: 'Cử nhân Sư phạm Vật lý & Thạc sĩ Khoa học Vật chất – ĐH Sư phạm TP.HCM',
+        quote: 'Hiểu sâu bản chất kiến thức là chìa khóa giúp học sinh phát triển tư duy logic và tự tin giải quyết mọi dạng bài Vật lý.',
+        highlights: [
+            'Thạc sĩ Khoa học Vật chất – ĐH Sư phạm TP.HCM',
+            'Cử nhân Sư phạm Vật lý',
+            'Kinh nghiệm tại THCS & THPT Đinh Tiên Hoàng (2019–2024)',
+            'Chuyên sâu Vật lý phổ thông & nâng cao'
+        ],
+        galleryImages: [
+            { url: 'images/lop-hoc.jpg', caption: 'Không gian học tập tại Trung Tâm ABC' },
+            { url: 'images/ban-tu-van.jpg', caption: 'Đội ngũ giáo viên chuyên môn Trung Tâm ABC' }
+        ],
         summary: 'Thạc sĩ Khoa học Vật chất, kinh nghiệm giảng dạy tại Trường THCS & THPT Đinh Tiên Hoàng (2019–2024). Chuyên sâu Vật lý phổ thông & luyện thi.',
         bio: `Thầy Nguyễn Vũ Quốc Toàn tốt nghiệp Cử nhân Sư phạm Vật lý và Thạc sĩ Khoa học Vật chất, chuyên ngành Vật lý nguyên tử tại Trường Đại học Sư phạm TP. Hồ Chí Minh.
 
@@ -399,6 +434,17 @@ const teachersList = [
         icon: 'fa-solid fa-graduation-cap text-[#F97316]',
         name: 'Thầy Đống Đức Thắng',
         degree: 'Cử nhân Đại học Sư phạm TP.HCM – Chuyên ngành Giáo dục Tiểu học',
+        quote: 'Mỗi học sinh có tốc độ tiếp thu khác nhau; sự kiên nhẫn, nghiêm túc và khích lệ đúng lúc sẽ giúp các em tự tin tỏa sáng.',
+        highlights: [
+            'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
+            'Chuyên nền tảng đọc, viết & tư duy Toán học',
+            'Rèn sự tự giác, kỷ luật & thói quen học tập tốt',
+            'Điều chỉnh phương pháp sát từng học sinh'
+        ],
+        galleryImages: [
+            { url: 'images/ren-chu.jpg', caption: 'Học sinh thực hành viết bài cẩn thận trên lớp' },
+            { url: 'images/lop-hoc.jpg', caption: 'Hoạt động phát biểu xây dựng bài của học sinh Tiểu học' }
+        ],
         summary: 'Chú trọng xây dựng nền tảng kiến thức Tiểu học vững chắc, phát triển kỹ năng đọc, viết, trình bày và tư duy Toán học; rèn sự tự giác, tính kỷ luật và niềm yêu thích học tập.',
         bio: `Thầy Đống Đức Thắng tốt nghiệp Cử nhân Đại học Sư phạm TP.HCM – Chuyên ngành Giáo dục Tiểu học, đảm nhiệm vai trò Giảng viên chuyên môn tại Trung Tâm ABC.
 
@@ -421,6 +467,17 @@ Không chỉ dạy kiến thức, thầy còn mong muốn giúp mỗi học sinh
         icon: 'fa-solid fa-graduation-cap text-[#F97316]',
         name: 'Cô Hoàng Thị Mỹ Tiên',
         degree: 'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
+        quote: 'Người giáo viên không chỉ truyền đạt kiến thức mà còn cần kiên nhẫn lắng nghe, khích lệ và đồng hành để mỗi em tự tin mỗi ngày.',
+        highlights: [
+            '7 năm đồng hành cùng Trung Tâm ABC',
+            'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
+            'Thấu hiểu tâm lý học sinh Tiểu học',
+            'Phương pháp học tự nhiên, tạo hứng thú'
+        ],
+        galleryImages: [
+            { url: 'images/lop-hoc.jpg', caption: 'Không khí lớp học Tiểu học tràn đầy năng lượng' },
+            { url: 'images/hoi-cho.jpg', caption: 'Cô trò cùng tham gia hoạt động ngoại khóa tại ABC' }
+        ],
         summary: 'Với 7 năm đồng hành cùng Trung tâm ABC, cô Mỹ Tiên luôn tận tâm, kiên nhẫn lắng nghe và áp dụng phương pháp giảng dạy phù hợp với tâm lý học sinh tiểu học.',
         bio: `Với nền tảng chuyên môn được đào tạo bài bản và tinh thần yêu nghề, cô Hoàng Thị Mỹ Tiên là một trong những thành viên luôn tận tâm, trách nhiệm và giàu nhiệt huyết tại Trung tâm Giáo dục Kỹ năng ABC.\n\nCô hiện sở hữu bằng Cử nhân Giáo dục Tiểu học – Trường Đại học Sư phạm Thành phố Hồ Chí Minh, qua đó xây dựng nền tảng kiến thức chuyên môn vững vàng và phương pháp giảng dạy phù hợp với tâm lý, đặc điểm phát triển của học sinh tiểu học.\n\nVới 7 năm đồng hành cùng Trung tâm ABC, cô Mỹ Tiên đã tích lũy nhiều kinh nghiệm trong quá trình giảng dạy, thấu hiểu những khó khăn của học sinh và luôn nỗ lực tìm ra phương pháp giúp các em tiếp thu kiến thức một cách hiệu quả, tự nhiên và đầy hứng thú.\n\nĐối với cô, mỗi học sinh đều có khả năng phát triển riêng. Người giáo viên không chỉ có nhiệm vụ truyền đạt kiến thức mà còn phải biết kiên nhẫn lắng nghe, khích lệ, đồng hành và giúp các em từng bước xây dựng sự tự tin trong học tập cũng như cuộc sống.`,
         image: 'images/hoangthimytien.jpg',
