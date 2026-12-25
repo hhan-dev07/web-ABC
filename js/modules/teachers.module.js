@@ -155,28 +155,28 @@ window.renderTeachersGrid = function () {
 
         return `
         <article data-teacher-id="${safeTeacherId}"
-            class="snap-center shrink-0 w-[72vw] max-w-[285px] sm:w-[250px] md:w-[270px] lg:w-[285px] group cursor-pointer flex flex-col">
-            <div class="relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-amber-50/70 shadow-sm border border-slate-200/70 group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300">
+            class="teacher-card snap-center shrink-0 w-[72vw] max-w-[285px] sm:w-[250px] md:w-[270px] lg:w-[285px] cursor-pointer flex flex-col">
+            <div class="teacher-card-frame relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-amber-50/70 shadow-sm border border-slate-200/70 transition-all duration-300">
                 <img
                     src="${safeImg || safeFallback}"
                     onerror="this.onerror=null;this.src='${safeFallback}';"
                     alt="${safeName}"
                     draggable="false"
-                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                    class="teacher-card-img w-full h-full object-cover object-top transition-transform duration-500 pointer-events-none"
                 />
 
-                <!-- Mặc định: Badge gọn góc dưới ảnh (tự mờ đi khi rê chuột vào) -->
-                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none transition-opacity duration-300 group-hover:opacity-0"></div>
-                <div class="absolute bottom-3.5 left-3.5 right-3.5 transition-all duration-300 group-hover:opacity-0 group-hover:translate-y-2 pointer-events-none">
+                <!-- Mặc định: Badge gọn góc dưới ảnh (tự mờ đi khi rê chuột hoặc lướt tới trên Mobile/iPad) -->
+                <div class="teacher-card-badge absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none transition-all duration-300"></div>
+                <div class="teacher-card-badge absolute bottom-3.5 left-3.5 right-3.5 transition-all duration-300 pointer-events-none">
                     <span class="inline-flex items-center gap-1.5 max-w-full truncate bg-slate-900/75 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow">
                         <i class="fa-solid fa-award text-[10px] text-[#FDE68A] shrink-0"></i>
                         <span class="truncate">${escapeHtml(teacher.badge)}</span>
                     </span>
                 </div>
 
-                <!-- Khi rê chuột vào: Lớp nền tối mờ + hiện các thông tin nổi bật kiểu DOL -->
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/70 to-slate-900/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5 pointer-events-none">
-                    <ul class="space-y-2.5 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                <!-- Khi rê chuột (PC) hoặc lướt ngón tay tới vị trí (Mobile/iPad): Hiện thông tin nổi bật -->
+                <div class="teacher-card-overlay absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/70 to-slate-900/15 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-5 pointer-events-none">
+                    <ul class="teacher-card-highlights space-y-2.5 translate-y-2 transition-transform duration-300">
                         ${highlightsHtml}
                     </ul>
                     <div class="mt-3.5 pt-2.5 border-t border-white/20 flex items-center justify-between text-[11px] font-bold text-[#FDE68A]">
@@ -187,7 +187,7 @@ window.renderTeachersGrid = function () {
             </div>
 
             <div class="pt-4 px-1 min-w-0">
-                <h3 class="font-display font-extrabold text-lg text-[#451A03] group-hover:text-[#DC2626] transition-colors truncate">
+                <h3 class="teacher-card-name font-display font-extrabold text-lg text-[#451A03] transition-colors truncate">
                     ${safeName}
                 </h3>
                 <p class="text-xs font-semibold ${teacher.themeColor} mt-0.5 truncate">${escapeHtml(teacher.subjectLabel)}</p>
@@ -200,7 +200,100 @@ window.renderTeachersGrid = function () {
     }).join('');
 
     grid.scrollLeft = 0;
+    if (typeof window.syncActiveTeacherCard === 'function') {
+        requestAnimationFrame(window.syncActiveTeacherCard);
+    }
 };
+
+function isTouchOrCompactViewport() {
+    return window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth < 1024;
+}
+
+window.syncActiveTeacherCard = function () {
+    const grid = document.getElementById('teachers-grid');
+    if (!grid) return;
+    const cards = Array.from(grid.querySelectorAll('.teacher-card'));
+    if (cards.length === 0) return;
+
+    if (!isTouchOrCompactViewport()) {
+        cards.forEach(c => c.classList.remove('is-active'));
+        return;
+    }
+
+    const gridRect = grid.getBoundingClientRect();
+    const centerX = gridRect.left + gridRect.width / 2;
+    let closestCard = null;
+    let minDist = Infinity;
+
+    cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const cardCenterX = rect.left + rect.width / 2;
+        const dist = Math.abs(cardCenterX - centerX);
+        if (dist < minDist) {
+            minDist = dist;
+            closestCard = card;
+        }
+    });
+
+    cards.forEach(card => {
+        card.classList.toggle('is-active', card === closestCard);
+    });
+};
+
+function setupTeachersTouchHighlight() {
+    const grid = document.getElementById('teachers-grid');
+    if (!grid || grid.dataset.touchBound === '1') return;
+    grid.dataset.touchBound = '1';
+
+    let scrollRaf = null;
+    grid.addEventListener('scroll', () => {
+        if (!isTouchOrCompactViewport()) return;
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = null;
+            window.syncActiveTeacherCard();
+        });
+    }, { passive: true });
+
+    const setCardFromPoint = (clientX, clientY) => {
+        if (!isTouchOrCompactViewport()) return;
+        const target = document.elementFromPoint(clientX, clientY);
+        const card = target ? target.closest('#teachers-grid .teacher-card') : null;
+        if (!card) return;
+        grid.querySelectorAll('.teacher-card').forEach(c => {
+            c.classList.toggle('is-active', c === card);
+        });
+    };
+
+    grid.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+            setCardFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+        }
+    }, { passive: true });
+
+    grid.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+            setCardFromPoint(e.touches[0].clientX, e.touches[0].clientY);
+        }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+        window.syncActiveTeacherCard();
+    }, { passive: true });
+
+    // Thẻ Giám đốc: chạm vào trên Mobile/iPad cũng hiện nổi bật giống các giáo viên khác
+    const leaderCard = document.querySelector('[data-teacher-leader="1"]');
+    if (leaderCard) {
+        leaderCard.addEventListener('touchstart', () => {
+            if (isTouchOrCompactViewport()) leaderCard.classList.add('is-active');
+        }, { passive: true });
+        document.addEventListener('touchstart', (e) => {
+            if (isTouchOrCompactViewport() && !leaderCard.contains(e.target)) {
+                leaderCard.classList.remove('is-active');
+            }
+        }, { passive: true });
+    }
+}
 
 function setupTeachersDragScroll() {
     const grid = document.getElementById('teachers-grid');
@@ -263,11 +356,11 @@ window.scrollTeachersCarousel = function (direction) {
 window.filterTeachers = function (category) {
     currentTeacherFilter = category;
     document.querySelectorAll('.teacher-filter-btn').forEach(btn => {
-        btn.className = 'teacher-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFFBEB] text-[#78350F] border border-amber-200 hover:bg-amber-100 transition-all cursor-pointer';
+        btn.className = 'teacher-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
     });
     const activeBtn = document.getElementById(`teacher-filter-${category}`);
     if (activeBtn) {
-        activeBtn.className = 'teacher-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#DC2626] text-white shadow-sm transition-all cursor-pointer';
+        activeBtn.className = 'teacher-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
     }
     window.renderTeachersGrid();
 };
@@ -288,6 +381,7 @@ window.closeTeacherDetail = function () {
 function initTeachersSection() {
     window.renderTeachersGrid();
     setupTeachersDragScroll();
+    setupTeachersTouchHighlight();
     fetchTeachersFromSupabase();
 }
 

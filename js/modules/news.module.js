@@ -137,11 +137,11 @@ function renderNewsCards(filterKey = 'all') {
 function filterNews(filterKey) {
     currentNewsFilter = filterKey;
     document.querySelectorAll('.news-filter-btn').forEach(btn => {
-        btn.className = 'news-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#FFFBEB] text-[#78350F] hover:bg-amber-100 border border-amber-200 transition-all cursor-pointer';
+        btn.className = 'news-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
     });
     const activeBtn = document.getElementById(`news-filter-${filterKey}`);
     if (activeBtn) {
-        activeBtn.className = 'news-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#F97316] text-white shadow-sm transition-all cursor-pointer';
+        activeBtn.className = 'news-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
     }
     renderNewsCards(filterKey);
 }

@@ -203,16 +203,16 @@ function switchTalentSubTab(subKey) {
     };
 
     const subTabsHtml = `
-        <div class="pb-3 border-b border-amber-100">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Chọn bộ môn năng khiếu:</p>
-          <div class="flex flex-wrap gap-2">
+        <div class="pb-3 border-b border-slate-100">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Chọn bộ môn năng khiếu:</p>
+          <div class="max-w-full overflow-x-auto no-scrollbar inline-flex flex-nowrap items-center gap-0.5 p-1 rounded-full bg-slate-50 border border-slate-200/90 shadow-sm" role="tablist" aria-label="Chọn bộ môn năng khiếu">
             ${Object.entries(parentData.subPrograms).map(([key, item]) => `
               <button 
                 type="button" 
                 onclick="switchTalentSubTab('${key}')" 
-                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${key === subKey
-            ? 'bg-[#F97316] text-white shadow-sm'
-            : 'bg-[#FFFBEB] text-[#78350F] border border-amber-200 hover:bg-amber-100'
+                class="shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] transition-all cursor-pointer ${key === subKey
+            ? 'font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80'
+            : 'font-bold text-slate-500 hover:text-[#451A03] border border-transparent'
         }"
               >
                 ${item.tabLabel}
@@ -227,11 +227,11 @@ function switchTalentSubTab(subKey) {
 
 function switchProgramTab(tabKey) {
     document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = 'tab-btn shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer';
+        btn.className = 'tab-btn shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer';
     });
     const activeBtn = document.getElementById(`tab-btn-${tabKey}`);
     if (activeBtn) {
-        activeBtn.className = 'tab-btn tab-btn-active shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-[#DC2626] text-white shadow-lg shadow-red-500/20 flex items-center justify-center gap-2 text-center cursor-pointer';
+        activeBtn.className = 'tab-btn tab-btn-active shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-extrabold text-xs sm:text-sm bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all flex items-center justify-center gap-1.5 cursor-pointer';
     }
 
     const data = programData[tabKey];
