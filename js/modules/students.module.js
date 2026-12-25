@@ -1,6 +1,9 @@
-// Top Students (Hall of Fame) rendering, level tabs, Supabase sync and detail modal
+// Top Students (Hall of Fame) rendering, level tabs, expand/collapse, Supabase sync and detail modal
 let topStudentsList = typeof defaultTopStudents !== 'undefined' ? [...defaultTopStudents] : [];
 let currentStudentLevel = 'tieu-hoc';
+let isTopStudentsExpanded = false;
+const TOP_STUDENTS_LIMIT_MOBILE = 3;
+const TOP_STUDENTS_LIMIT_PC = 8;
 
 async function fetchTopStudentsFromSupabase() {
   if (typeof StudentsAPI === 'undefined') return;
@@ -33,6 +36,33 @@ async function fetchTopStudentsFromSupabase() {
   }
 }
 
+function updateTopStudentsMoreButton(totalCount) {
+  const wrap = document.getElementById('top-students-more-wrap');
+  const label = document.getElementById('top-students-more-label');
+  const icon = document.getElementById('top-students-more-icon');
+  if (!wrap || !label || !icon) return;
+
+  if (totalCount <= TOP_STUDENTS_LIMIT_MOBILE) {
+    wrap.className = 'mt-9 text-center hidden';
+    return;
+  }
+
+  // Trên PC (>1024px) chỉ hiện nút khi có nhiều hơn 8 học sinh; trên Mobile hiện khi > 3 học sinh
+  if (totalCount <= TOP_STUDENTS_LIMIT_PC) {
+    wrap.className = 'mt-9 text-center block lg:hidden';
+  } else {
+    wrap.className = 'mt-9 text-center block';
+  }
+
+  if (isTopStudentsExpanded) {
+    label.textContent = 'Thu gọn bảng vàng';
+    icon.className = 'fa-solid fa-chevron-up text-xs transition-transform';
+  } else {
+    label.textContent = 'Hiển thị thêm bảng vàng';
+    icon.className = 'fa-solid fa-chevron-down text-xs transition-transform';
+  }
+}
+
 function renderTopStudentsGrid(level = 'tieu-hoc') {
   const grid = document.getElementById('top-students-grid');
   if (!grid) return;
@@ -44,15 +74,15 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
 
   if (filtered.length === 0) {
     grid.innerHTML = `
-      <div class="w-full lg:col-span-4 text-center py-10 bg-[#FFFBEB]/60 rounded-3xl border border-amber-200/70">
+      <div class="col-span-full text-center py-12 bg-slate-50 rounded-3xl border border-slate-200/80">
         <p class="text-sm font-medium text-[#78350F]">Chưa có dữ liệu học sinh khối ${escapeHtml(meta.label)}. Bạn có thể thêm nhanh trong trang Quản trị (Admin).</p>
       </div>
     `;
-    grid.scrollLeft = 0;
+    updateTopStudentsMoreButton(0);
     return;
   }
 
-  grid.innerHTML = filtered.map(student => {
+  grid.innerHTML = filtered.map((student, index) => {
     const safeId = escapeHtml(student.id);
     const safeName = escapeHtml(student.name);
     const safeSchool = escapeHtml(student.school);
@@ -61,10 +91,19 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
     const safeImg = escapeAttrUrl(student.image);
     const safeFallback = escapeAttrUrl(student.fallbackImg || 'https://placehold.co/600x450/FFFBEB/78350F?text=Hoc+Sinh+ABC');
 
+    let visibilityClass = 'flex';
+    if (!isTopStudentsExpanded) {
+      if (index >= TOP_STUDENTS_LIMIT_PC) {
+        visibilityClass = 'hidden';
+      } else if (index >= TOP_STUDENTS_LIMIT_MOBILE) {
+        visibilityClass = 'hidden lg:flex';
+      }
+    }
+
     return `
       <article
         data-student-id="${safeId}"
-        class="shrink-0 snap-start w-[78%] sm:w-[46%] lg:w-auto bg-white rounded-3xl p-3.5 pb-5 border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 cursor-pointer group flex flex-col"
+        class="${visibilityClass} flex-col bg-white rounded-3xl p-3.5 pb-5 border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 cursor-pointer group min-w-0"
       >
         <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-amber-50">
           <img
@@ -82,25 +121,34 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
           </div>
         </div>
 
-        <div class="pt-4 px-1.5 min-w-0">
-          <h4 class="font-display font-extrabold text-lg text-[#451A03] group-hover:text-[#EA580C] transition-colors truncate">${safeName}</h4>
+        <div class="pt-3.5 px-1.5 min-w-0">
+          <h4 class="font-display font-extrabold text-base xl:text-lg text-[#451A03] group-hover:text-[#DC2626] transition-colors truncate">${safeName}</h4>
           <p class="text-[11px] font-semibold uppercase tracking-wide text-[#57534E] mt-1 truncate">${safeSchool}</p>
         </div>
       </article>
     `;
   }).join('');
 
-  grid.scrollLeft = 0;
+  updateTopStudentsMoreButton(filtered.length);
+}
+
+function toggleMoreTopStudents() {
+  isTopStudentsExpanded = !isTopStudentsExpanded;
+  renderTopStudentsGrid(currentStudentLevel);
+  if (!isTopStudentsExpanded) {
+    document.getElementById('minh-chung')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 }
 
 function filterTopStudents(level) {
   currentStudentLevel = level;
+  isTopStudentsExpanded = false;
   document.querySelectorAll('.student-level-tab').forEach(btn => {
-    btn.className = 'student-level-tab px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-bold text-[#57534E] hover:text-[#78350F] transition-all cursor-pointer whitespace-nowrap';
+    btn.className = 'student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer whitespace-nowrap';
   });
   const activeBtn = document.getElementById(`student-tab-${level}`);
   if (activeBtn) {
-    activeBtn.className = 'student-level-tab px-5 sm:px-7 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-red-100 transition-all cursor-pointer whitespace-nowrap';
+    activeBtn.className = 'student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer whitespace-nowrap';
   }
   renderTopStudentsGrid(level);
 }

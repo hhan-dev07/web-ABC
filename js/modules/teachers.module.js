@@ -86,63 +86,95 @@ window.renderTeachersGrid = function () {
         const safeName = escapeHtml(teacher.name);
 
         return `
-        <div class="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] bg-white rounded-3xl overflow-hidden shadow-lg shadow-amber-900/5 border border-amber-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col justify-between">
-            <div>
-                <div data-teacher-id="${safeTeacherId}" class="relative h-64 overflow-hidden bg-[#FFFBEB] cursor-pointer">
-                    <img
-                        src="${safeImg || safeFallback}"
-                        onerror="this.onerror=null;this.src='${safeFallback}';"
-                        alt="${safeName}"
-                        class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/85 text-[#78350F] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm" title="Phóng to hồ sơ">
-                        <i class="fa-solid fa-expand text-xs"></i>
-                    </div>
-                    <div class="absolute bottom-3 left-3 right-3">
-                        <span class="inline-block max-w-full truncate ${teacher.badgeClass} text-[11px] font-bold px-3 py-1 rounded-full shadow">
-                            ${escapeHtml(teacher.badge)}
-                        </span>
-                    </div>
-                </div>
-
-                <div class="p-5 pb-3">
-                    <p class="text-[11px] font-bold uppercase tracking-wider ${teacher.themeColor} mb-1">${escapeHtml(teacher.subjectLabel)}</p>
-                    <h3 data-teacher-id="${safeTeacherId}" class="font-display font-extrabold text-lg text-[#78350F] group-hover:text-[#EA580C] transition-colors mb-2 cursor-pointer">
-                        ${safeName}
-                    </h3>
-                    <div class="flex items-start gap-2 text-xs font-medium mb-3 p-2.5 rounded-xl border ${teacher.boxBg}">
-                        <i class="${teacher.icon} mt-0.5 shrink-0"></i>
-                        <span class="line-clamp-2">${escapeHtml(teacher.degree)}</span>
-                    </div>
-                    <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">
-                        ${escapeHtml(teacher.summary)}
-                    </p>
+        <article data-teacher-id="${safeTeacherId}"
+            class="snap-center shrink-0 w-[72vw] max-w-[285px] sm:w-[250px] md:w-[270px] lg:w-[285px] group cursor-pointer flex flex-col">
+            <div class="relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-amber-50/70 shadow-sm border border-slate-200/70 group-hover:shadow-soft group-hover:-translate-y-1 transition-all duration-300">
+                <img
+                    src="${safeImg || safeFallback}"
+                    onerror="this.onerror=null;this.src='${safeFallback}';"
+                    alt="${safeName}"
+                    draggable="false"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                />
+                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/45 via-black/10 to-transparent pointer-events-none"></div>
+                <div class="absolute bottom-3.5 left-3.5 right-3.5">
+                    <span class="inline-flex items-center gap-1.5 max-w-full truncate bg-slate-900/70 backdrop-blur-sm text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow">
+                        <i class="fa-solid fa-award text-[10px] text-[#FDE68A] shrink-0"></i>
+                        <span class="truncate">${escapeHtml(teacher.badge)}</span>
+                    </span>
                 </div>
             </div>
 
-            <div class="px-5 pb-5 pt-3 mt-2 border-t border-slate-100 flex items-center justify-between">
-                <button type="button" data-teacher-id="${safeTeacherId}" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#EA580C] hover:text-[#78350F] transition-colors cursor-pointer">
-                    <span>Xem chi tiết</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </button>
-                <a href="#dang-ky-form" class="text-xs font-semibold text-slate-500 hover:text-[#F97316] transition-colors">
-                    Đăng ký học
-                </a>
+            <div class="pt-4 px-1 min-w-0">
+                <h3 class="font-display font-extrabold text-lg text-[#451A03] group-hover:text-[#DC2626] transition-colors truncate">
+                    ${safeName}
+                </h3>
+                <p class="text-xs font-semibold ${teacher.themeColor} mt-0.5 truncate">${escapeHtml(teacher.subjectLabel)}</p>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-snug">
+                    ${escapeHtml(teacher.degree)}
+                </p>
             </div>
-        </div>
+        </article>
         `;
     }).join('');
 
     grid.scrollLeft = 0;
 };
 
+function setupTeachersDragScroll() {
+    const grid = document.getElementById('teachers-grid');
+    if (!grid || grid.dataset.dragBound === '1') return;
+    grid.dataset.dragBound = '1';
+
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let didDrag = false;
+
+    grid.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isDown = true;
+        didDrag = false;
+        startX = e.pageX - grid.offsetLeft;
+        startScrollLeft = grid.scrollLeft;
+        grid.classList.remove('scroll-smooth', 'snap-x', 'snap-mandatory');
+    });
+
+    const stopDragging = () => {
+        if (!isDown) return;
+        isDown = false;
+        grid.classList.add('scroll-smooth', 'snap-x', 'snap-mandatory');
+    };
+
+    window.addEventListener('mouseup', stopDragging);
+    grid.addEventListener('mouseleave', stopDragging);
+
+    grid.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        const x = e.pageX - grid.offsetLeft;
+        const walk = x - startX;
+        if (Math.abs(walk) > 6) {
+            didDrag = true;
+            e.preventDefault();
+            grid.scrollLeft = startScrollLeft - walk * 1.25;
+        }
+    });
+
+    // Chặn mở modal nếu người dùng vừa kéo ngang chứ không phải click
+    grid.addEventListener('click', (e) => {
+        if (didDrag) {
+            e.stopPropagation();
+            e.preventDefault();
+            didDrag = false;
+        }
+    }, true);
+}
+
 window.scrollTeachersCarousel = function (direction) {
     const grid = document.getElementById('teachers-grid');
     if (!grid) return;
-
-    const scrollAmount = grid.clientWidth * 0.85;
     grid.scrollBy({
-        left: direction * scrollAmount,
+        left: direction * Math.max(260, grid.clientWidth * 0.7),
         behavior: 'smooth'
     });
 };
@@ -154,7 +186,7 @@ window.filterTeachers = function (category) {
     });
     const activeBtn = document.getElementById(`teacher-filter-${category}`);
     if (activeBtn) {
-        activeBtn.className = 'teacher-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#F97316] text-white shadow-sm transition-all cursor-pointer';
+        activeBtn.className = 'teacher-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#DC2626] text-white shadow-sm transition-all cursor-pointer';
     }
     window.renderTeachersGrid();
 };
@@ -238,6 +270,7 @@ window.closeTeacherDetail = function () {
 
 function initTeachersSection() {
     window.renderTeachersGrid();
+    setupTeachersDragScroll();
     fetchTeachersFromSupabase();
 }
 
