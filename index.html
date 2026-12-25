@@ -826,34 +826,34 @@
         </p>
       </div>
 
-      <!-- 5 Interactive Tab Buttons -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-10" role="tablist">
+      <!-- 5 Interactive Tab Buttons (vuốt ngang gọn trên Mobile, 5 cột trên Desktop) -->
+      <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-2.5 pb-2 mb-6 no-scrollbar lg:grid lg:grid-cols-5 lg:gap-3 lg:overflow-visible lg:pb-0 lg:mb-10" role="tablist">
         <button type="button" onclick="switchProgramTab('luyen-chu')" id="tab-btn-luyen-chu"
-          class="tab-btn tab-btn-active px-3.5 py-3.5 min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-[#DC2626] text-white shadow-lg shadow-red-500/20 flex items-center justify-center gap-2 text-center cursor-pointer xl:whitespace-nowrap">
+          class="tab-btn tab-btn-active shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-[#DC2626] text-white shadow-lg shadow-red-500/20 flex items-center justify-center gap-2 text-center cursor-pointer">
           <i class="fa-solid fa-pen-nib text-[#EA580C] shrink-0"></i>
           <span>Luyện chữ &amp; Tiền Tiểu học</span>
         </button>
 
         <button type="button" onclick="switchProgramTab('tieu-hoc')" id="tab-btn-tieu-hoc"
-          class="tab-btn px-3.5 py-3.5 min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer xl:whitespace-nowrap">
+          class="tab-btn shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer">
           <i class="fa-solid fa-shapes text-[#EA580C] shrink-0"></i>
           <span>Tiểu học</span>
         </button>
 
         <button type="button" onclick="switchProgramTab('van-hoa-6-9')" id="tab-btn-van-hoa-6-9"
-          class="tab-btn px-3.5 py-3.5 min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer xl:whitespace-nowrap">
+          class="tab-btn shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer">
           <i class="fa-solid fa-book-open text-[#1A73E8] shrink-0"></i>
           <span>Văn hóa Lớp 6 – 9</span>
         </button>
 
         <button type="button" onclick="switchProgramTab('luyen-thi-thpt')" id="tab-btn-luyen-thi-thpt"
-          class="tab-btn px-3.5 py-3.5 min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer xl:whitespace-nowrap">
+          class="tab-btn shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer">
           <i class="fa-solid fa-graduation-cap text-[#F97316] shrink-0"></i>
           <span>Luyện thi THPT 10 – 12</span>
         </button>
 
         <button type="button" onclick="switchProgramTab('nang-khieu-ic3')" id="tab-btn-nang-khieu-ic3"
-          class="tab-btn px-3.5 py-3.5 min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer xl:whitespace-nowrap">
+          class="tab-btn shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer">
           <i class="fa-solid fa-trophy text-[#43A047] shrink-0"></i>
           <span>Năng khiếu &amp; Tin học IC3</span>
         </button>
@@ -2019,18 +2019,18 @@
     </div>
   </div>
 
-  <script src="js/config/env.js"></script>
-  <script src="js/utils/dom.util.js"></script>
-  <script src="js/api/news.api.js"></script>
-  <script src="js/api/teachers.api.js"></script>
-  <script src="js/api/students.api.js"></script>
-  <script src="js/data/home.data.js"></script>
-  <script src="js/modules/lead.module.js"></script>
-  <script src="js/modules/news.module.js"></script>
-  <script src="js/modules/teachers.module.js"></script>
-  <script src="js/modules/students.module.js"></script>
-  <script src="js/modules/chatbox.module.js"></script>
-  <script src="js/pages/home.page.js"></script>
+  <script src="js/config/env.js?v=20261225"></script>
+  <script src="js/utils/dom.util.js?v=20261225"></script>
+  <script src="js/api/news.api.js?v=20261225"></script>
+  <script src="js/api/teachers.api.js?v=20261225"></script>
+  <script src="js/api/students.api.js?v=20261225"></script>
+  <script src="js/data/home.data.js?v=20261225"></script>
+  <script src="js/modules/lead.module.js?v=20261225"></script>
+  <script src="js/modules/news.module.js?v=20261225"></script>
+  <script src="js/modules/teachers.module.js?v=20261225"></script>
+  <script src="js/modules/students.module.js?v=20261225"></script>
+  <script src="js/modules/chatbox.module.js?v=20261225"></script>
+  <script src="js/pages/home.page.js?v=20261225b"></script>
   <script>
     function openFacilityLightbox(src, title, desc) {
       const modal = document.getElementById("facility-lightbox");

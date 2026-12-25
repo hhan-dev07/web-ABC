@@ -71,7 +71,7 @@ function renderProgramOutcomesHTML(outcomes) {
     const isOdd = outcomes.length % 2 === 1;
 
     return `
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 -mx-1 px-1 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:overflow-visible">
         ${outcomes.map((item, idx) => {
             const raw = String(item || '').trim();
             const colonIdx = raw.indexOf(':');
@@ -81,7 +81,7 @@ function renderProgramOutcomesHTML(outcomes) {
                 const heading = escapeHtml(raw.slice(0, colonIdx).trim());
                 const detail = escapeHtml(raw.slice(colonIdx + 1).trim());
                 return `
-                  <div class="${spanClass} bg-slate-50/90 hover:bg-amber-50/50 border border-slate-200/80 hover:border-[#FDE68A] rounded-2xl p-3.5 transition-colors flex items-start gap-2.5">
+                  <div class="shrink-0 snap-start w-[78%] sm:w-auto ${spanClass} bg-slate-50/90 hover:bg-amber-50/50 border border-slate-200/80 hover:border-[#FDE68A] rounded-2xl p-3 sm:p-3.5 transition-colors flex items-start gap-2.5">
                     <span class="w-5 h-5 rounded-full bg-emerald-100 text-[#43A047] flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
                       <i class="fa-solid fa-check"></i>
                     </span>
@@ -94,7 +94,7 @@ function renderProgramOutcomesHTML(outcomes) {
             }
 
             return `
-              <div class="${spanClass} bg-slate-50/90 hover:bg-amber-50/50 border border-slate-200/80 hover:border-[#FDE68A] rounded-2xl p-3.5 transition-colors flex items-start gap-2.5">
+              <div class="shrink-0 snap-start w-[78%] sm:w-auto ${spanClass} bg-slate-50/90 hover:bg-amber-50/50 border border-slate-200/80 hover:border-[#FDE68A] rounded-2xl p-3 sm:p-3.5 transition-colors flex items-start gap-2.5">
                 <span class="w-5 h-5 rounded-full bg-emerald-100 text-[#43A047] flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
                   <i class="fa-solid fa-check"></i>
                 </span>
@@ -107,59 +107,74 @@ function renderProgramOutcomesHTML(outcomes) {
 }
 
 function renderProgramCardHTML(data, subTabsHtml = '') {
+    const safeImg = escapeAttrUrl(data.image);
+    const safeFallback = escapeAttrUrl(data.fallbackImg);
+    const safeTitle = escapeHtml(data.title);
+
     return `
         <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-7 min-w-0 p-5 sm:p-8 lg:p-9 space-y-5">
+          <div class="lg:col-span-7 min-w-0 p-4 sm:p-7 lg:p-9 space-y-4 sm:space-y-5">
             ${subTabsHtml}
-            <div class="space-y-2.5">
-              <span class="inline-block px-3 py-1 rounded-full border text-xs font-bold ${data.badgeClass || 'bg-emerald-50 text-[#43A047] border-emerald-200'}">
-                ${escapeHtml(data.badge || 'Chương trình Năng khiếu Trung Tâm ABC')}
-              </span>
-              <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-[#451A03] leading-tight">${escapeHtml(data.title)}</h3>
-              <p class="text-slate-700 text-sm sm:text-[15px] leading-relaxed bg-red-50/45 border-l-4 border-[#DC2626] rounded-r-xl px-4 py-2.5">${escapeHtml(data.description)}</p>
+            <!-- Mobile/Tablet: Ảnh bên trái + thông tin bên phải gọn gàng -->
+            <div class="flex items-start gap-3.5 sm:gap-4 lg:block space-y-0 lg:space-y-2.5">
+              <div class="lg:hidden relative w-28 h-28 sm:w-36 sm:h-28 shrink-0 rounded-2xl overflow-hidden bg-amber-50 border border-amber-200/80 shadow-sm">
+                <img src="${safeImg}" onerror="this.onerror=null;this.src='${safeFallback}';" alt="${safeTitle}" class="w-full h-full object-cover object-top" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-1.5 sm:space-y-2">
+                <span class="inline-block px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border text-[11px] sm:text-xs font-bold leading-snug ${data.badgeClass || 'bg-emerald-50 text-[#43A047] border-emerald-200'}">
+                  ${escapeHtml(data.badge || 'Chương trình Năng khiếu Trung Tâm ABC')}
+                </span>
+                <h3 class="font-display font-extrabold text-lg sm:text-2xl lg:text-3xl text-[#451A03] leading-snug">${safeTitle}</h3>
+              </div>
             </div>
 
-            <div class="space-y-2.5">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#43A047]"></span>
-                <h4 class="font-display font-extrabold text-xs uppercase tracking-wider text-[#451A03]">Mục tiêu đầu ra cam kết</h4>
+            <p class="text-slate-700 text-xs sm:text-[15px] leading-relaxed bg-red-50/45 border-l-4 border-[#DC2626] rounded-r-xl px-3.5 py-2 sm:px-4 sm:py-2.5">${escapeHtml(data.description)}</p>
+
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#43A047]"></span>
+                  <h4 class="font-display font-extrabold text-xs uppercase tracking-wider text-[#451A03]">Mục tiêu đầu ra cam kết</h4>
+                </div>
+                <span class="sm:hidden text-[11px] text-slate-400 font-medium">Vuốt ngang <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
               </div>
               ${renderProgramOutcomesHTML(data.outcomes)}
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div class="bg-[#FFFBEB]/90 p-4 rounded-2xl border border-[#FDE68A]">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-0.5">
+              <div class="bg-[#FFFBEB]/90 p-3 sm:p-4 rounded-2xl border border-[#FDE68A]">
                 <p class="text-[11px] font-extrabold text-[#78350F] uppercase tracking-wider flex items-center gap-1.5">
                   <i class="fa-regular fa-clock text-[#F97316]"></i>
                   <span>Lịch học</span>
                 </p>
                 ${formatProgramDurationHTML(data.duration)}
               </div>
-              <div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-200/75 flex flex-col">
+              <div class="bg-blue-50/60 p-3 sm:p-4 rounded-2xl border border-blue-200/75 flex flex-col">
                 <p class="text-[11px] font-extrabold text-[#1E3A8A] uppercase tracking-wider flex items-center gap-1.5">
                   <i class="fa-solid fa-book text-[#1A73E8]"></i>
                   <span>Giáo trình &amp; Học liệu</span>
                 </p>
-                <p class="text-sm font-semibold text-slate-800 mt-1.5 leading-snug">${escapeHtml(data.curriculum)}</p>
+                <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-1.5 leading-snug">${escapeHtml(data.curriculum)}</p>
               </div>
             </div>
 
             <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100">
               <div class="min-w-0">
                 ${data.schedule
-                    ? `<p class="inline-flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 leading-snug"><i class="fa-regular fa-calendar-check text-[#F97316] mt-0.5 shrink-0"></i><span>${escapeHtml(data.schedule)}</span></p>`
+                    ? `<p class="inline-flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 leading-snug"><i class="fa-regular fa-calendar-check text-[#F97316] mt-0.5 shrink-0"></i><span>${escapeHtml(data.schedule)}</span></p>`
                     : ''
                 }
               </div>
-              <button type="button" onclick="consultProgramFromTab('${escapeHtml(data.chatTag)}')" class="shrink-0 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md shadow-orange-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+              <button type="button" onclick="consultProgramFromTab('${escapeHtml(data.chatTag)}')" class="shrink-0 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md shadow-orange-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-comments"></i>
                 <span>Đăng ký học lộ trình này</span>
               </button>
             </div>
           </div>
 
-          <div class="lg:col-span-5 min-w-0 bg-amber-50 relative min-h-[280px]">
-            <img src="${escapeAttrUrl(data.image)}" onerror="this.onerror=null;this.src='${escapeAttrUrl(data.fallbackImg)}';" alt="${escapeHtml(data.title)}" class="w-full h-full object-cover" />
+          <!-- Desktop: Ảnh lớn bên phải -->
+          <div class="hidden lg:block lg:col-span-5 min-w-0 bg-amber-50 relative min-h-[280px]">
+            <img src="${safeImg}" onerror="this.onerror=null;this.src='${safeFallback}';" alt="${safeTitle}" class="w-full h-full object-cover" />
             <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-amber-100">
               <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#F97316] flex items-center justify-center shrink-0">
@@ -212,11 +227,11 @@ function switchTalentSubTab(subKey) {
 
 function switchProgramTab(tabKey) {
     document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = 'tab-btn px-3.5 py-3.5 min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer xl:whitespace-nowrap';
+        btn.className = 'tab-btn shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-white text-slate-700 hover:bg-red-50/70 border border-slate-200 flex items-center justify-center gap-2 text-center cursor-pointer';
     });
     const activeBtn = document.getElementById(`tab-btn-${tabKey}`);
     if (activeBtn) {
-        activeBtn.className = 'tab-btn tab-btn-active px-3.5 py-3.5 min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-[#DC2626] text-white shadow-lg shadow-red-500/20 flex items-center justify-center gap-2 text-center cursor-pointer xl:whitespace-nowrap';
+        activeBtn.className = 'tab-btn tab-btn-active shrink-0 snap-start whitespace-nowrap lg:whitespace-normal xl:whitespace-nowrap px-4 lg:px-3.5 py-3 lg:py-3.5 min-h-[48px] lg:min-h-[52px] rounded-2xl font-display font-bold text-xs sm:text-[13px] leading-tight transition-all bg-[#DC2626] text-white shadow-lg shadow-red-500/20 flex items-center justify-center gap-2 text-center cursor-pointer';
     }
 
     const data = programData[tabKey];
