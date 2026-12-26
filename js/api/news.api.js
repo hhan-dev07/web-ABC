@@ -1,4 +1,4 @@
-﻿const NewsAPI = {
+const NewsAPI = {
   async getAll(category = 'all') {
     let query = supabaseClient
       .from('news_posts')
@@ -9,6 +9,14 @@
       query = query.eq('category', category);
     }
     return await query;
+  },
+
+  async getById(id) {
+    return await supabaseClient
+      .from('news_posts')
+      .select('*')
+      .eq('id', id)
+      .maybeSingle();
   },
 
   async create(payload) {

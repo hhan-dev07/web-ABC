@@ -1,15 +1,28 @@
 const TeachersAPI = {
   async getAll(category = 'all') {
-    let query = supabaseClient
-      .from('teachers')
-      .select('*')
-      .order('sort_order', { ascending: true })
-      .order('created_at', { ascending: false });
+    const buildQuery = (withPinnedOrder) => {
+      let query = supabaseClient
+        .from('teachers')
+        .select('*');
 
-    if (category !== 'all') {
-      query = query.eq('category', category);
+      if (withPinnedOrder) {
+        query = query.order('is_pinned', { ascending: false });
+      }
+      query = query
+        .order('sort_order', { ascending: true })
+        .order('created_at', { ascending: false });
+
+      if (category !== 'all') {
+        query = query.eq('category', category);
+      }
+      return query;
+    };
+
+    const res = await buildQuery(true);
+    if (res.error && String(res.error.message || '').toLowerCase().includes('is_pinned')) {
+      return await buildQuery(false);
     }
-    return await query;
+    return res;
   },
 
   async getById(id) {

@@ -190,55 +190,11 @@ const newsCategoryMeta = {
     }
 };
 
-const defaultStaticNewsPosts = [
-    {
-        id: 'news-1',
-        category: 'su-kien',
-        date: '10/12/2026',
-        author: 'Ban Học Thuật ABC',
-        title: 'HỘI CHỢ TÀI CHÍNH – TRUNG TÂM ABC',
-        summary: '✨ HỘI CHỢ TÀI CHÍNH ABC – TRẢI NGHIỆM KINH DOANH, THẤU HIỂU GIÁ TRỊ ĐỒNG TIỀN, VỮNG BƯỚC TƯƠNG LAI!',
-        content: 'Hội chợ tài chính tại Trung tâm ABC là một sân chơi trải nghiệm đầy thú vị, nơi các em học sinh được hóa thân thành những nhà kinh doanh nhí, tự tay buôn bán, quản lý tài chính và học cách tạo ra giá trị từ chính sức lao động của mình.',
-        image: 'images/hoi-cho.jpg',
-        fallbackImg: 'https://placehold.co/700x450/78350F/FFFFFF?text=Hoi+Thi+Net+Chu+Net+Nguoi+2026'
-    },
-    {
-        id: 'news-2',
-        category: 'khai-giang',
-        date: '06/12/2026',
-        author: 'Phòng Tuyển Sinh ABC',
-        title: 'Lịch khai giảng các lớp Ôn thi Học kỳ I (Toán – Văn – Anh – KHTN) & Tin học IC3',
-        summary: 'Mở thêm các lớp tăng cường buổi tối và cuối tuần với sĩ số giới hạn 8–12 học viên/lớp, giúp con hệ thống hóa kiến thức trọng tâm.',
-        content: 'Để chuẩn bị tốt nhất cho kỳ kiểm tra cuối Học kỳ I và kỳ thi chứng chỉ Tin học Quốc tế IC3 đầu năm 2027, Trung Tâm ABC thông báo lịch khai giảng các lớp mới:\n\n1. Nhóm lớp Bồi dưỡng Văn hóa (Lớp 1 – 12): Toán, Ngữ Văn, Tiếng Anh, Khoa học Tự nhiên – Lịch học Tối Thứ 2–4 hoặc Thứ 3–5 (18:00 – 19:30).\n2. Lớp Luyện thi chứng chỉ Tin học Quốc tế IC3 Spark & IC3 GS6: Thực hành trực tiếp 100% trên phòng máy cấu hình cao vào Sáng/Chiều Thứ 7 – Chủ Nhật.\n3. Ưu đãi đặc biệt: Giảm ngay 15% học phí khi Ba/Mẹ đăng ký combo từ 2 môn học trở lên.',
-        image: 'video/video-vuinhon.mp4',
-        fallbackImg: 'https://placehold.co/700x450/1A73E8/FFFFFF?text=Lich+Khai+Giang+Khoa+Moi'
-    },
-    {
-        id: 'news-3',
-        category: 'chia-se',
-        date: '01/12/2026',
-        author: 'Thầy Đống Đức Thắng',
-        title: 'Bí quyết chỉnh tư thế ngồi và cách cầm bút 3 ngón chuẩn cho bé chuẩn bị vào Lớp 1',
-        summary: 'Hướng dẫn Ba/Mẹ 4 nguyên tắc vàng giúp con cầm bút nhẹ nhàng, không bị mỏi tay và phòng tránh cận thị học đường ngay từ những nét đầu tiên.',
-        content: 'Giai đoạn Tiền Tiểu học (4 – 6 tuổi) là thời điểm vàng để hình thành thói quen cầm bút và tư thế ngồi học chuẩn xác cho trẻ. Thầy Đống Đức Thắng chia sẻ 4 lưu ý quan trọng dành cho Ba/Mẹ khi đồng hành cùng con tại nhà:\n\n1. Quy tắc cầm bút 3 ngón: Dùng ngón cái và ngón trỏ giữ hai bên thân bút, ngón giữa đỡ phía dưới; khoảng cách từ đầu ngón tay đến ngòi bút khoảng 2,5 cm.\n2. Tư thế ngồi chuẩn: Lưng thẳng tự nhiên, không tì ngực vào cạnh bàn, hai chân đặt song song chạm sàn.\n3. Khoảng cách mắt tới vở: Duy trì từ 25 – 30 cm, ánh sáng chiếu từ phía trên bên trái xuống.\n4. Luyện từng nhóm nét cơ bản trước khi ghép chữ để cổ tay bé linh hoạt và không bị gồng cứng.',
-        image: 'video/ao-thuat.mp4',
-        fallbackImg: 'https://placehold.co/700x450/43A047/FFFFFF?text=Bi+Quyet+Cam+But+Chuan'
-    },
-    {
-        id: 'news-4',
-        category: 'su-kien',
-        date: '15/12/2026',
-        author: 'Ban Học Thuật ABC',
-        title: 'Trung tâm ABC vinh dự đón tiếp phóng viên nhà đài và báo chí đến thăm',
-        summary: 'Trung tâm ABC vinh dự đón tiếp các phóng viên nhà đài và báo chí đến thăm, tìm hiểu môi trường học tập, hoạt động giáo dục và những giá trị lan tỏa đến học sinh.',
-        content: 'Trung tâm ABC vô cùng vinh dự khi có dịp được đón tiếp các phóng viên nhà đài và báo chí đến thăm, tìm hiểu về môi trường học tập, các hoạt động giáo dục cũng như những giá trị mà trung tâm đang xây dựng và lan tỏa.\n\nĐây không chỉ là niềm vui và sự tự hào của Trung tâm ABC mà còn là một dấu mốc đáng nhớ đối với toàn thể đội ngũ thầy cô giáo, các em học sinh. Sự quan tâm của các cơ quan truyền thông là nguồn động viên to lớn, tiếp thêm động lực để ABC không ngừng đổi mới, nâng cao chất lượng giảng dạy và mang đến những trải nghiệm học tập tích cực, ý nghĩa cho các em.\n\nTrung tâm ABC luôn tự hào về hành trình gieo mầm tri thức, nuôi dưỡng ước mơ và đồng hành cùng các em học sinh trên con đường trưởng thành.\n\nXin chân thành cảm ơn sự quan tâm, ghé thăm và những tình cảm quý báu mà các phóng viên nhà đài, báo chí đã dành cho Trung tâm ABC.\n\nABC – DẠY THÀNH TÂM, HỌC THÀNH TÀI.',
-        image: 'images/dontiepdaitruyenhinh.jpg',
-        fallbackImg: 'https://placehold.co/700x450/F97316/FFFFFF?text=Doan+Tiep+Dai+Truyen+Hinh'
-    }
-];
+// Dữ liệu Tin tức & Sự kiện được quản lý hoàn toàn trên Supabase (Admin CMS)
+const defaultStaticNewsPosts = [];
 
 
-// Bộ dữ liệu 10 câu hỏi - đáp chuẩn cho Chatbox Tư Vấn Phụ Huynh
+// Bộ dữ liệu câu hỏi - đáp chuẩn cho Chatbox Tư Vấn Phụ Huynh
 const faqKnowledgeBase = [
     {
         id: 'faq_1',
@@ -248,64 +204,57 @@ const faqKnowledgeBase = [
         keywords: ['môn học', 'đào tạo', 'chương trình', 'có dạy', 'những môn']
     },
     {
-        id: 'faq_2',
-        shortLabel: '2. Mức học phí tham khảo?',
-        question: 'Mức học phí tại trung tâm được tính như thế nào?',
-        answer: 'Dạ học phí tại ABC dao động từ <strong>550.000đ – 1.450.000đ/tháng</strong> tùy theo cấp học (Tiểu học, THCS, THPT) .',
-        keywords: ['học phí', 'bao nhiêu tiền', 'giá', 'chi phí', 'ưu đãi', 'giảm giá']
-    },
-    {
         id: 'faq_3',
-        shortLabel: '3. Kiểm tra năng lực đầu vào?',
+        shortLabel: '2. Kiểm tra năng lực đầu vào?',
         question: 'Bé có được kiểm tra năng lực trước khi xếp lớp không?',
         answer: 'Dạ có ạ! Trung tâm <strong>miễn phí 100%</strong> buổi kiểm tra năng lực đầu vào (đánh giá nét chữ/tư thế ngồi hoặc kiến thức Toán – Văn – Anh – Tin học) để thầy cô xếp đúng lớp phù hợp với trình độ hiện tại của bé trước khi Ba/Mẹ đăng ký học ạ.',
         keywords: ['kiểm tra', 'test', 'đầu vào', 'miễn phí', 'xếp lớp', 'năng lực']
     },
     {
         id: 'faq_4',
-        shortLabel: '4. Lịch học & Lớp cuối tuần?',
+        shortLabel: '3. Lịch học & Lớp cuối tuần?',
         question: 'Lịch học các lớp như thế nào, có lớp cuối tuần không?',
         answer: 'Dạ trung tâm có lịch học rất linh hoạt ạ: các ca tối từ <strong>Thứ 2 – Thứ 6 (17h30 – 19h00 hoặc 19h00 – 20h30)</strong> và các lớp <strong>Sáng / Chiều Thứ 7 &amp; Chủ Nhật</strong>, đặc biệt thuận tiện cho các lớp Luyện chữ đẹp, Tin học IC3, Cờ vua và Võ thuật.',
         keywords: ['lịch học', 'cuối tuần', 'thứ 7', 'chủ nhật', 'giờ học', 'ca học', 'khai giảng']
     },
     {
         id: 'faq_5',
-        shortLabel: '5. Sĩ số lớp & Kèm học sinh yếu?',
+        shortLabel: '4. Sĩ số lớp & Kèm học sinh yếu?',
         question: 'Sĩ số mỗi lớp bao nhiêu học viên? Con học yếu có theo kịp không?',
         answer: 'Dạ các lớp Luyện chữ đẹp và Bồi dưỡng văn hóa tại ABC giới hạn sĩ số từ <strong>8 – 12 học viên/lớp</strong>. Thầy cô chia nhóm theo năng lực thực tế để kèm sát từng em, giúp học sinh mất gốc lấy lại kiến thức nền tảng và học sinh khá giỏi nâng cao tư duy.',
         keywords: ['sĩ số', 'bao nhiêu bé', 'học yếu', 'mất gốc', 'kèm', 'theo kịp']
     },
     {
         id: 'faq_6',
-        shortLabel: '6. Luyện chữ đẹp bao lâu hiệu quả?',
+        shortLabel: '5. Luyện chữ đẹp bao lâu hiệu quả?',
         question: 'Khóa Luyện chữ đẹp bao lâu thì thấy hiệu quả?',
         answer: 'Dạ thông thường sau <strong>1 lộ trình 3 tháng (24 buổi)</strong>, bé sẽ chỉnh được cách cầm bút đúng 3 ngón, ngồi thẳng lưng, viết đúng độ cao ô ly, nét chữ đều đẹp và trình bày vở sạch sẽ hơn rõ rệt ạ.',
         keywords: ['luyện chữ', 'chữ đẹp', 'bao lâu', 'tiền tiểu học', 'cầm bút', 'thanh đậm']
     },
     {
         id: 'faq_7',
-        shortLabel: '7. Chứng chỉ Tin học Quốc tế IC3?',
+        shortLabel: '6. Chứng chỉ Tin học Quốc tế IC3?',
         question: 'Chứng chỉ Tin học quốc tế IC3 dành cho lứa tuổi nào?',
         answer: 'Dạ chương trình Tin học quốc tế <strong>IC3 Spark</strong> dành cho học sinh Tiểu học (Lớp 3–5) và <strong>IC3 GS6</strong> dành cho học sinh THCS – THPT (Lớp 6–12). Chứng chỉ do tổ chức Certiport (Hoa Kỳ) cấp, có giá trị vô thời hạn và được nhiều trường ưu tiên cộng điểm/xét tuyển.',
         keywords: ['ic3', 'tin học', 'máy tính', 'quốc tế', 'chứng chỉ', 'certiport']
     },
     {
         id: 'faq_8',
-        shortLabel: '8. Lớp Võ thuật & Cờ vua nhập môn?',
+        shortLabel: '7. Lớp Võ thuật & Cờ vua nhập môn?',
         question: 'Lớp Võ thuật và Cờ vua có yêu cầu bé phải biết trước không?',
         answer: 'Dạ không cần ạ! Các lớp Võ thuật và Cờ vua đều chia thành lớp <strong>Cơ bản (Nhập môn)</strong> và <strong>Nâng cao</strong>. Các bé mới bắt đầu sẽ được huấn luyện viên hướng dẫn từ những kỹ thuật nền tảng nhất trong môi trường an toàn, vui tươi.',
         keywords: ['võ', 'cờ vua', 'năng khiếu', 'biết trước', 'nhập môn']
     },
     {
         id: 'faq_9',
-        shortLabel: '9. Địa chỉ cơ sở Trung tâm ABC?',
+        shortLabel: '8. Địa chỉ cơ sở Trung tâm ABC?',
         question: 'Địa chỉ các cơ sở của Trung tâm ABC ở đâu?',
         answer: 'Dạ cơ sở chính của Trung tâm ABC tọa lạc tại <strong>54 Đ. Liên Khu 5-6, Bình Hưng Hòa B, Quận Bình Tân, TP.HCM</strong>. Cơ sở có khu vực gửi xe rộng rãi và sảnh chờ thoáng mát cho Ba/Mẹ trong lúc đợi bé tan học ạ.',
         keywords: ['địa chỉ', 'ở đâu', 'cơ sở', 'bình tân', 'liên khu', 'chỗ nào']
     },
     {
         id: 'faq_10',
-        shortLabel: '10. Theo dõi con qua App ABC?',
+        shortLabel: '9. Theo dõi con qua App ABC?',
         question: 'Phụ huynh theo dõi tình hình học tập của con bằng cách nào?',
         answer: 'Dạ sau mỗi buổi học, giáo viên sẽ cập nhật điểm danh, nhận xét bài làm và hình ảnh bài viết/kết quả luyện tập của bé trực tiếp lên ứng dụng <strong>ABC Learning Hub</strong> (có sẵn trên Google Play và App Store) để Ba/Mẹ theo dõi mọi lúc mọi nơi ạ.',
         keywords: ['theo dõi', 'app', 'ứng dụng', 'điện thoại', 'điểm danh', 'nhận xét']
@@ -313,180 +262,9 @@ const faqKnowledgeBase = [
 ];
 
 
-// Danh sách dữ liệu Đội ngũ Giáo viên Trung Tâm ABC
-const teachersList = [
-    {
-        id: 'gv-leader',
-        category: 'chu-dep',
-        subjectLabel: 'Giám Đốc Điều Hành Trung Tâm ABC',
-        badge: '22+ Năm Kinh Nghiệm',
-        badgeClass: 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white',
-        themeColor: 'text-[#F97316]',
-        boxBg: 'bg-[#FFFBEB] border-amber-100 text-amber-950',
-        icon: 'fa-solid fa-crown text-[#F97316]',
-        name: 'Thầy Võ Đình Minh',
-        degree: 'Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC • Hơn 22 năm cống hiến giáo dục',
-        quote: 'Giáo dục không đơn thuần là truyền đạt kiến thức, mà còn là hành trình khơi dậy niềm đam mê học tập, nuôi dưỡng nhân cách và giúp mỗi học sinh tự tin khám phá giá trị của bản thân.',
-        highlights: [
-            '22+ năm cống hiến cho sự nghiệp giáo dục',
-            'Giám đốc điều hành Trung tâm ABC',
-            'Dạy học bằng cái tâm & trách nhiệm',
-            'Xây dựng môi trường phát triển toàn diện'
-        ],
-        galleryImages: [
-            { url: 'images/dontiepdaitruyenhinh.jpg', caption: 'Đón tiếp phóng viên nhà đài & báo chí tại Trung Tâm ABC' },
-            { url: 'images/ban-tu-van.jpg', caption: 'Đội ngũ giáo viên & ban tư vấn học thuật Trung Tâm ABC' },
-            { url: 'images/hoi-cho.jpg', caption: 'Hoạt động trải nghiệm Hội chợ Tài chính cùng học sinh' },
-            { url: 'images/anh-bia.jpg', caption: 'Không khí lớp học vui tươi tại Trung Tâm ABC' }
-        ],
-        summary: 'Hơn 22 năm gắn bó và cống hiến cho sự nghiệp giáo dục. Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC – Dạy thành tâm, học thành tài.',
-        bio: `THẦY VÕ ĐÌNH MINH – NGƯỜI DẪN ĐƯỜNG TẬN TÂM TRÊN HÀNH TRÌNH GIÁO DỤC
-
-        Với hơn 22 năm gắn bó và cống hiến cho sự nghiệp giáo dục, thầy Võ Đình Minh – Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC không chỉ là người quản lý, điều hành mà còn là người luôn dành trọn tâm huyết cho sự nghiệp trồng người.
-
-        Trải qua hơn hai thập kỷ làm giáo dục, thầy thấu hiểu rằng mỗi đứa trẻ là một thế giới riêng, mang trong mình những tiềm năng, cá tính và khả năng phát triển khác nhau. Giáo dục không đơn thuần là truyền đạt kiến thức, mà còn là hành trình khơi dậy niềm đam mê học tập, nuôi dưỡng nhân cách, rèn luyện kỹ năng và giúp mỗi học sinh tự tin khám phá giá trị của bản thân.
-
-        Với quan điểm dạy học bằng cái tâm, giáo dục bằng trách nhiệm và phát triển bằng chất lượng, thầy luôn chú trọng xây dựng một môi trường học tập tích cực, nơi học sinh được quan tâm, lắng nghe, tôn trọng và tạo điều kiện phát triển toàn diện.
-
-        Thầy tin rằng thành công của một trung tâm giáo dục không chỉ được đo bằng thành tích học tập, mà còn được thể hiện qua sự trưởng thành, tiến bộ và niềm tin của phụ huynh dành cho trung tâm.
-
-        Hơn 22 năm là một hành trình của sự kiên trì, đổi mới và cống hiến. Với thầy Võ Đình Minh, giáo dục không chỉ là một nghề nghiệp, mà còn là sứ mệnh gieo những hạt giống tri thức, vun đắp những giá trị tốt đẹp và chắp cánh cho tương lai của thế hệ trẻ.
-
-        TRUNG TÂM GIÁO DỤC KỸ NĂNG ABC – DẠY THÀNH TÂM – HỌC THÀNH TÀI.`,
-        image: 'images/vodinhminh.jpg',
-        fallbackImg: 'https://placehold.co/600x750/78350F/FFFFFF?text=Thay+Vo+Dinh+Minh'
-    },
-
-    {
-        id: 'gv-2',
-        category: 'chu-dep',
-        subjectLabel: 'Tổ Khối Chữ Đẹp & Tiểu Học',
-        badge: 'ĐH Sư Phạm TP.HCM',
-        badgeClass: 'bg-[#1A73E8] text-white',
-        themeColor: 'text-[#1A73E8]',
-        boxBg: 'bg-blue-50/70 border-blue-100 text-slate-800',
-        icon: 'fa-solid fa-award text-[#1A73E8]',
-        name: 'Cô Mai Nguyễn Kim Uyên',
-        degree: 'Cử nhân Sư phạm Tiểu học – ĐH Sư phạm TP.HCM',
-        quote: 'Mỗi nét chữ đều là một bước rèn tính cẩn thận và tự tin cho học sinh ngay từ những năm đầu Tiểu học.',
-        highlights: [
-            'Cử nhân Sư phạm Tiểu học – ĐH Sư phạm TP.HCM',
-            'Giáo viên nòng cốt Tổ khối Chữ đẹp',
-            'Chuyên rèn chữ cơ bản & Tiền Tiểu học',
-            'Hướng dẫn trực quan, bám sát từng học viên'
-        ],
-        galleryImages: [
-            { url: 'images/ren-chu.jpg', caption: 'Giờ luyện chữ đẹp chuẩn ô ly cùng học sinh Tiểu học' },
-            { url: 'images/lop-hoc.jpg', caption: 'Lớp học Tiểu học sôi nổi tại Trung Tâm ABC' }
-        ],
-        summary: 'Giáo viên nòng cốt Tổ khối Chữ đẹp & Tiền Tiểu học. Phương pháp hướng dẫn trực quan, nhẹ nhàng giúp học sinh tiến bộ rõ rệt từng nét chữ.',
-        bio: `Cô Mai Nguyễn Kim Uyên tốt nghiệp Cử nhân Sư phạm Tiểu học tại Trường Đại học Sư phạm TP.HCM, hiện là giáo viên phụ trách chuyên môn Tổ khối Chữ đẹp tại Trung Tâm ABC.
-
-        Cô có kinh nghiệm dày dặn trong việc kèm cặp học sinh rèn chữ cơ bản, chữ sáng tạo và chuẩn bị hành trang vào Lớp 1 cho các bé Tiền Tiểu học.
-
-        Với phong cách giảng dạy nhẹ nhàng, tận tâm và bám sát từng học viên, cô giúp các em khắc phục nhanh các lỗi sai nét, viết đúng ly, đúng cỡ chữ và tự tin trình bày bài vở sạch đẹp trên lớp.`,
-        image: 'images/mai-nguyen-kim-uyen.jpg',
-        fallbackImg: 'https://placehold.co/600x450/1A73E8/FFFFFF?text=Mai+Nguyen+Kim+Uyen'
-    },
-    {
-        id: 'gv-3',
-        category: 'van-hoa',
-        subjectLabel: 'Bộ Môn Vật Lý & Khoa Học',
-        badge: 'Thạc sĩ Khoa học Vật chất',
-        badgeClass: 'bg-[#78350F] text-white',
-        themeColor: 'text-[#F97316]',
-        boxBg: 'bg-[#FFFBEB] border-amber-100 text-amber-950',
-        icon: 'fa-solid fa-atom text-[#F97316]',
-        name: 'Thầy Nguyễn Vũ Quốc Toàn',
-        degree: 'Cử nhân Sư phạm Vật lý & Thạc sĩ Khoa học Vật chất – ĐH Sư phạm TP.HCM',
-        quote: 'Hiểu sâu bản chất kiến thức là chìa khóa giúp học sinh phát triển tư duy logic và tự tin giải quyết mọi dạng bài Vật lý.',
-        highlights: [
-            'Thạc sĩ Khoa học Vật chất – ĐH Sư phạm TP.HCM',
-            'Cử nhân Sư phạm Vật lý',
-            'Kinh nghiệm tại THCS & THPT Đinh Tiên Hoàng (2019–2024)',
-            'Chuyên sâu Vật lý phổ thông & nâng cao'
-        ],
-        galleryImages: [
-            { url: 'images/lop-hoc.jpg', caption: 'Không gian học tập tại Trung Tâm ABC' },
-            { url: 'images/ban-tu-van.jpg', caption: 'Đội ngũ giáo viên chuyên môn Trung Tâm ABC' }
-        ],
-        summary: 'Thạc sĩ Khoa học Vật chất, kinh nghiệm giảng dạy tại Trường THCS & THPT Đinh Tiên Hoàng (2019–2024). Chuyên sâu Vật lý phổ thông & luyện thi.',
-        bio: `Thầy Nguyễn Vũ Quốc Toàn tốt nghiệp Cử nhân Sư phạm Vật lý và Thạc sĩ Khoa học Vật chất, chuyên ngành Vật lý nguyên tử tại Trường Đại học Sư phạm TP. Hồ Chí Minh.
-
-        Với nền tảng chuyên môn được đào tạo bài bản cùng kinh nghiệm giảng dạy tại Trường THCS và THPT Đinh Tiên Hoàng (2019–2024), thầy có kiến thức chuyên sâu về bộ môn Vật lý và phương pháp giảng dạy ở trường phổ thông.
-
-        Trong giảng dạy, thầy chú trọng giúp học sinh hiểu sâu bản chất kiến thức, phát triển tư duy logic, khả năng phân tích và kỹ năng giải quyết vấn đề.
-
-        Chuyên môn: Vật lý phổ thông, củng cố kiến thức nền tảng, bồi dưỡng và nâng cao kiến thức Vật lý.
-
-        Với tinh thần trách nhiệm và sự tận tâm trong công việc, thầy hướng đến việc đồng hành cùng học sinh trên hành trình chinh phục tri thức và phát triển năng lực học tập.`,
-        image: 'images/nguyenvuquoctoan.jpg',
-        fallbackImg: 'https://placehold.co/600x450/EA580C/FFFFFF?text=Thay+Nguyen+Vu+Quoc+Toan'
-    },
-      {
-        id: 'gv-4',
-        category: 'chu-dep',
-        subjectLabel: 'Giáo Dục Tiểu Học',
-        badge: 'Giảng Viên Chuyên Môn',
-        badgeClass: 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white',
-        themeColor: 'text-[#F97316]',
-        boxBg: 'bg-[#FFFBEB] border-amber-100 text-amber-950',
-        icon: 'fa-solid fa-graduation-cap text-[#F97316]',
-        name: 'Thầy Đống Đức Thắng',
-        degree: 'Cử nhân Đại học Sư phạm TP.HCM – Chuyên ngành Giáo dục Tiểu học',
-        quote: 'Mỗi học sinh có tốc độ tiếp thu khác nhau; sự kiên nhẫn, nghiêm túc và khích lệ đúng lúc sẽ giúp các em tự tin tỏa sáng.',
-        highlights: [
-            'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
-            'Chuyên nền tảng đọc, viết & tư duy Toán học',
-            'Rèn sự tự giác, kỷ luật & thói quen học tập tốt',
-            'Điều chỉnh phương pháp sát từng học sinh'
-        ],
-        galleryImages: [
-            { url: 'images/ren-chu.jpg', caption: 'Học sinh thực hành viết bài cẩn thận trên lớp' },
-            { url: 'images/lop-hoc.jpg', caption: 'Hoạt động phát biểu xây dựng bài của học sinh Tiểu học' }
-        ],
-        summary: 'Chú trọng xây dựng nền tảng kiến thức Tiểu học vững chắc, phát triển kỹ năng đọc, viết, trình bày và tư duy Toán học; rèn sự tự giác, tính kỷ luật và niềm yêu thích học tập.',
-        bio: `Thầy Đống Đức Thắng tốt nghiệp Cử nhân Đại học Sư phạm TP.HCM – Chuyên ngành Giáo dục Tiểu học, đảm nhiệm vai trò Giảng viên chuyên môn tại Trung Tâm ABC.
-
-Với kinh nghiệm giảng dạy và đồng hành cùng học sinh tiểu học, thầy luôn chú trọng xây dựng nền tảng kiến thức vững chắc, rèn luyện tính cẩn thận và hình thành những thói quen học tập tích cực cho từng em.
-
-Trong quá trình giảng dạy, thầy đặc biệt quan tâm đến việc phát triển kỹ năng đọc, viết, trình bày và tư duy Toán học. Thầy luôn quan niệm rằng mỗi học sinh có khả năng tiếp thu và tốc độ phát triển khác nhau; vì vậy, phương pháp giảng dạy được điều chỉnh phù hợp với từng em, kết hợp giữa sự nghiêm túc, kiên nhẫn và khích lệ để các em tự tin hơn.
-
-Không chỉ dạy kiến thức, thầy còn mong muốn giúp mỗi học sinh hình thành sự tự giác, tính kỷ luật và niềm yêu thích học tập.`,
-        image: 'images/dong-duc-thang.jpg',
-        fallbackImg: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80'
-    },
-    {
-        id: 'gv-5',
-        category: 'van-hoa',
-        subjectLabel: 'Giáo Dục Tiểu Học',
-        badge: '7 Năm Kinh Nghiệm',
-        badgeClass: 'bg-[#F97316] text-white',
-        themeColor: 'text-[#F97316]',
-        boxBg: 'bg-orange-50/70 border-orange-100 text-slate-800',
-        icon: 'fa-solid fa-graduation-cap text-[#F97316]',
-        name: 'Cô Hoàng Thị Mỹ Tiên',
-        degree: 'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
-        quote: 'Người giáo viên không chỉ truyền đạt kiến thức mà còn cần kiên nhẫn lắng nghe, khích lệ và đồng hành để mỗi em tự tin mỗi ngày.',
-        highlights: [
-            '7 năm đồng hành cùng Trung Tâm ABC',
-            'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
-            'Thấu hiểu tâm lý học sinh Tiểu học',
-            'Phương pháp học tự nhiên, tạo hứng thú'
-        ],
-        galleryImages: [
-            { url: 'images/lop-hoc.jpg', caption: 'Không khí lớp học Tiểu học tràn đầy năng lượng' },
-            { url: 'images/hoi-cho.jpg', caption: 'Cô trò cùng tham gia hoạt động ngoại khóa tại ABC' }
-        ],
-        summary: 'Với 7 năm đồng hành cùng Trung tâm ABC, cô Mỹ Tiên luôn tận tâm, kiên nhẫn lắng nghe và áp dụng phương pháp giảng dạy phù hợp với tâm lý học sinh tiểu học.',
-        bio: `Với nền tảng chuyên môn được đào tạo bài bản và tinh thần yêu nghề, cô Hoàng Thị Mỹ Tiên là một trong những thành viên luôn tận tâm, trách nhiệm và giàu nhiệt huyết tại Trung tâm Giáo dục Kỹ năng ABC.\n\nCô hiện sở hữu bằng Cử nhân Giáo dục Tiểu học – Trường Đại học Sư phạm Thành phố Hồ Chí Minh, qua đó xây dựng nền tảng kiến thức chuyên môn vững vàng và phương pháp giảng dạy phù hợp với tâm lý, đặc điểm phát triển của học sinh tiểu học.\n\nVới 7 năm đồng hành cùng Trung tâm ABC, cô Mỹ Tiên đã tích lũy nhiều kinh nghiệm trong quá trình giảng dạy, thấu hiểu những khó khăn của học sinh và luôn nỗ lực tìm ra phương pháp giúp các em tiếp thu kiến thức một cách hiệu quả, tự nhiên và đầy hứng thú.\n\nĐối với cô, mỗi học sinh đều có khả năng phát triển riêng. Người giáo viên không chỉ có nhiệm vụ truyền đạt kiến thức mà còn phải biết kiên nhẫn lắng nghe, khích lệ, đồng hành và giúp các em từng bước xây dựng sự tự tin trong học tập cũng như cuộc sống.`,
-        image: 'images/hoangthimytien.jpg',
-        fallbackImg: 'https://placehold.co/600x450/F97316/FFFFFF?text=Co+Hoang+Thi+My+Tien'
-    },
-
-];
-
-const defaultStaticTeachers = [...teachersList];
+// Danh sách Đội ngũ Giáo viên được quản lý hoàn toàn trên Supabase (Admin CMS)
+const teachersList = [];
+const defaultStaticTeachers = [];
 
 // Dữ liệu mẫu Học sinh thành tích cao (hiển thị dự phòng khi bảng top_students chưa có dữ liệu)
 const topStudentLevelMeta = {

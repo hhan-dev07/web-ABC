@@ -366,14 +366,14 @@ document.addEventListener('DOMContentLoaded', function () {
                         `${foundFaq.answer}`,
                         [
                             { action: 'open_lead_form', label: 'Đăng ký học ngay' },
-                            { action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' }
+                            { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
                         ]
                     );
                 } else {
                     appendBotMessage(
-                        'Dạ Thầy đã nhận được câu hỏi của Ba/Mẹ! Để tư vấn chính xác nhất cho bé, Ba/Mẹ có thể chọn nhanh trong danh sách <strong>10 câu hỏi thường gặp</strong> bên dưới hoặc để lại <strong>Số điện thoại/Zalo</strong> để Thầy Minh hỗ trợ trực tiếp nhé:',
+                        'Dạ Thầy đã nhận được câu hỏi của Ba/Mẹ! Để tư vấn chính xác nhất cho bé, Ba/Mẹ có thể chọn nhanh trong danh sách <strong>các câu hỏi thường gặp</strong> bên dưới hoặc để lại <strong>Số điện thoại/Zalo</strong> để Thầy Minh hỗ trợ trực tiếp nhé:',
                         [
-                            { action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' },
+                            { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' },
                             { action: 'open_lead_form', label: 'Đăng ký học ngay' }
                         ]
                     );

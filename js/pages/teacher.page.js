@@ -35,6 +35,7 @@ function mapProfileTeacherFromDb(row) {
     summary: row.summary || '',
     bio: row.bio || '',
     quote: row.quote || '',
+    isPinned: Boolean(row.is_pinned),
     highlights,
     galleryImages,
     image: row.image_url || themeFallback,
@@ -249,23 +250,27 @@ async function initTeacherProfilePage() {
     if (e.key === 'Escape') closeGalleryLightbox();
   });
 
-  // Merge static & Supabase teachers
-  let allTeachers = typeof teachersList !== 'undefined' ? [...teachersList] : [];
+  // Tải danh sách giáo viên hoàn toàn từ Supabase
+  let allTeachers = [];
   if (typeof TeachersAPI !== 'undefined') {
     try {
       const { data, error } = await TeachersAPI.getAll();
-      if (!error && Array.isArray(data) && data.length > 0) {
-        const dbTeachers = data.map(mapProfileTeacherFromDb);
-        allTeachers = [...dbTeachers, ...allTeachers];
+      if (!error && Array.isArray(data)) {
+        allTeachers = data.map(mapProfileTeacherFromDb);
       }
     } catch (err) {
       console.warn('Không tải được giáo viên từ Supabase:', err);
     }
   }
 
-  const found = requestedId
-    ? allTeachers.find(t => String(t.id) === requestedId)
-    : allTeachers[0];
+  let found = null;
+  if (requestedId === 'gv-leader') {
+    found = allTeachers.find(t => t.isPinned) || allTeachers[0];
+  } else if (requestedId) {
+    found = allTeachers.find(t => String(t.id) === requestedId);
+  } else {
+    found = allTeachers[0];
+  }
 
   if (!found) {
     document.getElementById('profile-loading').classList.add('hidden');

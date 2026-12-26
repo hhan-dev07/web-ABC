@@ -34,7 +34,8 @@ CREATE TABLE IF NOT EXISTS public.teachers (
   gallery_images jsonb DEFAULT '[]'::jsonb,
   image_url text,
   file_path text,
-  sort_order integer DEFAULT 10
+  sort_order integer DEFAULT 10,
+  is_pinned boolean NOT NULL DEFAULT false
 );
 
 -- ----------------------------------------------------------------------------
@@ -255,5 +256,229 @@ ALTER TABLE public.teachers
   ADD COLUMN IF NOT EXISTS quote text DEFAULT ''::text,
   ADD COLUMN IF NOT EXISTS highlights text[] DEFAULT '{}'::text[],
   ADD COLUMN IF NOT EXISTS gallery_images jsonb DEFAULT '[]'::jsonb;
+
+-- ----------------------------------------------------------------------------
+-- 7. THÊM CỘT GHIM GIÁO VIÊN ĐẦU TRANG & CHUYỂN DỮ LIỆU GỐC LÊN SUPABASE
+--    (CHẠY 1 LẦN TRÊN SUPABASE SQL EDITOR — AN TOÀN, KHÔNG TẠO TRÙNG LẶP)
+-- ----------------------------------------------------------------------------
+ALTER TABLE public.teachers
+  ADD COLUMN IF NOT EXISTS is_pinned boolean NOT NULL DEFAULT false;
+
+-- 7A. Đưa 5 giáo viên gốc (đầy đủ ảnh chân dung + ảnh lớp học) lên bảng public.teachers
+INSERT INTO public.teachers (
+  category, subject_label, badge, name, degree, summary, bio,
+  quote, highlights, gallery_images, image_url, file_path, sort_order, is_pinned
+)
+SELECT
+  'chu-dep',
+  'Giám Đốc Điều Hành Trung Tâm ABC',
+  '22+ Năm Kinh Nghiệm',
+  'Thầy Võ Đình Minh',
+  'Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC • Hơn 22 năm cống hiến giáo dục',
+  'Hơn 22 năm gắn bó và cống hiến cho sự nghiệp giáo dục. Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC – Dạy thành tâm, học thành tài.',
+  E'THẦY VÕ ĐÌNH MINH – NGƯỜI DẪN ĐƯỜNG TẬN TÂM TRÊN HÀNH TRÌNH GIÁO DỤC\n\nVới hơn 22 năm gắn bó và cống hiến cho sự nghiệp giáo dục, thầy Võ Đình Minh – Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC không chỉ là người quản lý, điều hành mà còn là người luôn dành trọn tâm huyết cho sự nghiệp trồng người.\n\nTrải qua hơn hai thập kỷ làm giáo dục, thầy thấu hiểu rằng mỗi đứa trẻ là một thế giới riêng, mang trong mình những tiềm năng, cá tính và khả năng phát triển khác nhau. Giáo dục không đơn thuần là truyền đạt kiến thức, mà còn là hành trình khơi dậy niềm đam mê học tập, nuôi dưỡng nhân cách, rèn luyện kỹ năng và giúp mỗi học sinh tự tin khám phá giá trị của bản thân.\n\nVới quan điểm dạy học bằng cái tâm, giáo dục bằng trách nhiệm và phát triển bằng chất lượng, thầy luôn chú trọng xây dựng một môi trường học tập tích cực, nơi học sinh được quan tâm, lắng nghe, tôn trọng và tạo điều kiện phát triển toàn diện.\n\nThầy tin rằng thành công của một trung tâm giáo dục không chỉ được đo bằng thành tích học tập, mà còn được thể hiện qua sự trưởng thành, tiến bộ và niềm tin của phụ huynh dành cho trung tâm.\n\nHơn 22 năm là một hành trình của sự kiên trì, đổi mới và cống hiến. Với thầy Võ Đình Minh, giáo dục không chỉ là một nghề nghiệp, mà còn là sứ mệnh gieo những hạt giống tri thức, vun đắp những giá trị tốt đẹp và chắp cánh cho tương lai của thế hệ trẻ.\n\nTRUNG TÂM GIÁO DỤC KỸ NĂNG ABC – DẠY THÀNH TÂM – HỌC THÀNH TÀI.',
+  'Giáo dục không đơn thuần là truyền đạt kiến thức, mà còn là hành trình khơi dậy niềm đam mê học tập, nuôi dưỡng nhân cách và giúp mỗi học sinh tự tin khám phá giá trị của bản thân.',
+  ARRAY[
+    '22+ năm cống hiến cho sự nghiệp giáo dục',
+    'Giám đốc điều hành Trung tâm ABC',
+    'Dạy học bằng cái tâm & trách nhiệm',
+    'Xây dựng môi trường phát triển toàn diện'
+  ],
+  '[
+    {"url":"images/dontiepdaitruyenhinh.jpg","path":"","caption":"Đón tiếp phóng viên nhà đài & báo chí tại Trung Tâm ABC"},
+    {"url":"images/ban-tu-van.jpg","path":"","caption":"Đội ngũ giáo viên & ban tư vấn học thuật Trung Tâm ABC"},
+    {"url":"images/hoi-cho.jpg","path":"","caption":"Hoạt động trải nghiệm Hội chợ Tài chính cùng học sinh"},
+    {"url":"images/anh-bia.jpg","path":"","caption":"Không khí lớp học vui tươi tại Trung Tâm ABC"}
+  ]'::jsonb,
+  'images/vodinhminh.jpg',
+  NULL,
+  1,
+  true
+WHERE NOT EXISTS (SELECT 1 FROM public.teachers WHERE name = 'Thầy Võ Đình Minh');
+
+INSERT INTO public.teachers (
+  category, subject_label, badge, name, degree, summary, bio,
+  quote, highlights, gallery_images, image_url, file_path, sort_order, is_pinned
+)
+SELECT
+  'chu-dep',
+  'Tổ Khối Chữ Đẹp & Tiểu Học',
+  'ĐH Sư Phạm TP.HCM',
+  'Cô Mai Nguyễn Kim Uyên',
+  'Cử nhân Sư phạm Tiểu học – ĐH Sư phạm TP.HCM',
+  'Giáo viên nòng cốt Tổ khối Chữ đẹp & Tiền Tiểu học. Phương pháp hướng dẫn trực quan, nhẹ nhàng giúp học sinh tiến bộ rõ rệt từng nét chữ.',
+  E'Cô Mai Nguyễn Kim Uyên tốt nghiệp Cử nhân Sư phạm Tiểu học tại Trường Đại học Sư phạm TP.HCM, hiện là giáo viên phụ trách chuyên môn Tổ khối Chữ đẹp tại Trung Tâm ABC.\n\nCô có kinh nghiệm dày dặn trong việc kèm cặp học sinh rèn chữ cơ bản, chữ sáng tạo và chuẩn bị hành trang vào Lớp 1 cho các bé Tiền Tiểu học.\n\nVới phong cách giảng dạy nhẹ nhàng, tận tâm và bám sát từng học viên, cô giúp các em khắc phục nhanh các lỗi sai nét, viết đúng ly, đúng cỡ chữ và tự tin trình bày bài vở sạch đẹp trên lớp.',
+  'Mỗi nét chữ đều là một bước rèn tính cẩn thận và tự tin cho học sinh ngay từ những năm đầu Tiểu học.',
+  ARRAY[
+    'Cử nhân Sư phạm Tiểu học – ĐH Sư phạm TP.HCM',
+    'Giáo viên nòng cốt Tổ khối Chữ đẹp',
+    'Chuyên rèn chữ cơ bản & Tiền Tiểu học',
+    'Hướng dẫn trực quan, bám sát từng học viên'
+  ],
+  '[
+    {"url":"images/ren-chu.jpg","path":"","caption":"Giờ luyện chữ đẹp chuẩn ô ly cùng học sinh Tiểu học"},
+    {"url":"images/lop-hoc.jpg","path":"","caption":"Lớp học Tiểu học sôi nổi tại Trung Tâm ABC"}
+  ]'::jsonb,
+  'images/mai-nguyen-kim-uyen.jpg',
+  NULL,
+  2,
+  false
+WHERE NOT EXISTS (SELECT 1 FROM public.teachers WHERE name = 'Cô Mai Nguyễn Kim Uyên');
+
+INSERT INTO public.teachers (
+  category, subject_label, badge, name, degree, summary, bio,
+  quote, highlights, gallery_images, image_url, file_path, sort_order, is_pinned
+)
+SELECT
+  'van-hoa',
+  'Bộ Môn Vật Lý & Khoa Học',
+  'Thạc sĩ Khoa học Vật chất',
+  'Thầy Nguyễn Vũ Quốc Toàn',
+  'Cử nhân Sư phạm Vật lý & Thạc sĩ Khoa học Vật chất – ĐH Sư phạm TP.HCM',
+  'Thạc sĩ Khoa học Vật chất, kinh nghiệm giảng dạy tại Trường THCS & THPT Đinh Tiên Hoàng (2019–2024). Chuyên sâu Vật lý phổ thông & luyện thi.',
+  E'Thầy Nguyễn Vũ Quốc Toàn tốt nghiệp Cử nhân Sư phạm Vật lý và Thạc sĩ Khoa học Vật chất, chuyên ngành Vật lý nguyên tử tại Trường Đại học Sư phạm TP. Hồ Chí Minh.\n\nVới nền tảng chuyên môn được đào tạo bài bản cùng kinh nghiệm giảng dạy tại Trường THCS và THPT Đinh Tiên Hoàng (2019–2024), thầy có kiến thức chuyên sâu về bộ môn Vật lý và phương pháp giảng dạy ở trường phổ thông.\n\nTrong giảng dạy, thầy chú trọng giúp học sinh hiểu sâu bản chất kiến thức, phát triển tư duy logic, khả năng phân tích và kỹ năng giải quyết vấn đề.\n\nChuyên môn: Vật lý phổ thông, củng cố kiến thức nền tảng, bồi dưỡng và nâng cao kiến thức Vật lý.\n\nVới tinh thần trách nhiệm và sự tận tâm trong công việc, thầy hướng đến việc đồng hành cùng học sinh trên hành trình chinh phục tri thức và phát triển năng lực học tập.',
+  'Hiểu sâu bản chất kiến thức là chìa khóa giúp học sinh phát triển tư duy logic và tự tin giải quyết mọi dạng bài Vật lý.',
+  ARRAY[
+    'Thạc sĩ Khoa học Vật chất – ĐH Sư phạm TP.HCM',
+    'Cử nhân Sư phạm Vật lý',
+    'Kinh nghiệm tại THCS & THPT Đinh Tiên Hoàng (2019–2024)',
+    'Chuyên sâu Vật lý phổ thông & nâng cao'
+  ],
+  '[
+    {"url":"images/lop-hoc.jpg","path":"","caption":"Không gian học tập tại Trung Tâm ABC"},
+    {"url":"images/ban-tu-van.jpg","path":"","caption":"Đội ngũ giáo viên chuyên môn Trung Tâm ABC"}
+  ]'::jsonb,
+  'images/nguyenvuquoctoan.jpg',
+  NULL,
+  3,
+  false
+WHERE NOT EXISTS (SELECT 1 FROM public.teachers WHERE name = 'Thầy Nguyễn Vũ Quốc Toàn');
+
+INSERT INTO public.teachers (
+  category, subject_label, badge, name, degree, summary, bio,
+  quote, highlights, gallery_images, image_url, file_path, sort_order, is_pinned
+)
+SELECT
+  'chu-dep',
+  'Giáo Dục Tiểu Học',
+  'Giảng Viên Chuyên Môn',
+  'Thầy Đống Đức Thắng',
+  'Cử nhân Đại học Sư phạm TP.HCM – Chuyên ngành Giáo dục Tiểu học',
+  'Chú trọng xây dựng nền tảng kiến thức Tiểu học vững chắc, phát triển kỹ năng đọc, viết, trình bày và tư duy Toán học; rèn sự tự giác, tính kỷ luật và niềm yêu thích học tập.',
+  E'Thầy Đống Đức Thắng tốt nghiệp Cử nhân Đại học Sư phạm TP.HCM – Chuyên ngành Giáo dục Tiểu học, đảm nhiệm vai trò Giảng viên chuyên môn tại Trung Tâm ABC.\n\nVới kinh nghiệm giảng dạy và đồng hành cùng học sinh tiểu học, thầy luôn chú trọng xây dựng nền tảng kiến thức vững chắc, rèn luyện tính cẩn thận và hình thành những thói quen học tập tích cực cho từng em.\n\nTrong quá trình giảng dạy, thầy đặc biệt quan tâm đến việc phát triển kỹ năng đọc, viết, trình bày và tư duy Toán học. Thầy luôn quan niệm rằng mỗi học sinh có khả năng tiếp thu và tốc độ phát triển khác nhau; vì vậy, phương pháp giảng dạy được điều chỉnh phù hợp với từng em, kết hợp giữa sự nghiêm túc, kiên nhẫn và khích lệ để các em tự tin hơn.\n\nKhông chỉ dạy kiến thức, thầy còn mong muốn giúp mỗi học sinh hình thành sự tự giác, tính kỷ luật và niềm yêu thích học tập.',
+  'Mỗi học sinh có tốc độ tiếp thu khác nhau; sự kiên nhẫn, nghiêm túc và khích lệ đúng lúc sẽ giúp các em tự tin tỏa sáng.',
+  ARRAY[
+    'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
+    'Chuyên nền tảng đọc, viết & tư duy Toán học',
+    'Rèn sự tự giác, kỷ luật & thói quen học tập tốt',
+    'Điều chỉnh phương pháp sát từng học sinh'
+  ],
+  '[
+    {"url":"images/ren-chu.jpg","path":"","caption":"Học sinh thực hành viết bài cẩn thận trên lớp"},
+    {"url":"images/lop-hoc.jpg","path":"","caption":"Hoạt động phát biểu xây dựng bài của học sinh Tiểu học"}
+  ]'::jsonb,
+  'images/dong-duc-thang.jpg',
+  NULL,
+  4,
+  false
+WHERE NOT EXISTS (SELECT 1 FROM public.teachers WHERE name = 'Thầy Đống Đức Thắng');
+
+INSERT INTO public.teachers (
+  category, subject_label, badge, name, degree, summary, bio,
+  quote, highlights, gallery_images, image_url, file_path, sort_order, is_pinned
+)
+SELECT
+  'van-hoa',
+  'Giáo Dục Tiểu Học',
+  '7 Năm Kinh Nghiệm',
+  'Cô Hoàng Thị Mỹ Tiên',
+  'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
+  'Với 7 năm đồng hành cùng Trung tâm ABC, cô Mỹ Tiên luôn tận tâm, kiên nhẫn lắng nghe và áp dụng phương pháp giảng dạy phù hợp với tâm lý học sinh tiểu học.',
+  E'Với nền tảng chuyên môn được đào tạo bài bản và tinh thần yêu nghề, cô Hoàng Thị Mỹ Tiên là một trong những thành viên luôn tận tâm, trách nhiệm và giàu nhiệt huyết tại Trung tâm Giáo dục Kỹ năng ABC.\n\nCô hiện sở hữu bằng Cử nhân Giáo dục Tiểu học – Trường Đại học Sư phạm Thành phố Hồ Chí Minh, qua đó xây dựng nền tảng kiến thức chuyên môn vững vàng và phương pháp giảng dạy phù hợp với tâm lý, đặc điểm phát triển của học sinh tiểu học.\n\nVới 7 năm đồng hành cùng Trung tâm ABC, cô Mỹ Tiên đã tích lũy nhiều kinh nghiệm trong quá trình giảng dạy, thấu hiểu những khó khăn của học sinh và luôn nỗ lực tìm ra phương pháp giúp các em tiếp thu kiến thức một cách hiệu quả, tự nhiên và đầy hứng thú.\n\nĐối với cô, mỗi học sinh đều có khả năng phát triển riêng. Người giáo viên không chỉ có nhiệm vụ truyền đạt kiến thức mà còn phải biết kiên nhẫn lắng nghe, khích lệ, đồng hành và giúp các em từng bước xây dựng sự tự tin trong học tập cũng như cuộc sống.',
+  'Người giáo viên không chỉ truyền đạt kiến thức mà còn cần kiên nhẫn lắng nghe, khích lệ và đồng hành để mỗi em tự tin mỗi ngày.',
+  ARRAY[
+    '7 năm đồng hành cùng Trung Tâm ABC',
+    'Cử nhân Giáo dục Tiểu học – ĐH Sư phạm TP.HCM',
+    'Thấu hiểu tâm lý học sinh Tiểu học',
+    'Phương pháp học tự nhiên, tạo hứng thú'
+  ],
+  '[
+    {"url":"images/lop-hoc.jpg","path":"","caption":"Không khí lớp học Tiểu học tràn đầy năng lượng"},
+    {"url":"images/hoi-cho.jpg","path":"","caption":"Cô trò cùng tham gia hoạt động ngoại khóa tại ABC"}
+  ]'::jsonb,
+  'images/hoangthimytien.jpg',
+  NULL,
+  5,
+  false
+WHERE NOT EXISTS (SELECT 1 FROM public.teachers WHERE name = 'Cô Hoàng Thị Mỹ Tiên');
+
+-- 7B. Đưa 4 bài Tin tức & Sự kiện gốc (đúng ảnh/video) lên bảng public.news_posts
+INSERT INTO public.news_posts (
+  created_at, category, title, summary, content, author, media_url, file_path
+)
+SELECT
+  '2026-12-15T08:00:00Z'::timestamptz,
+  'su-kien',
+  'Trung tâm ABC vinh dự đón tiếp phóng viên nhà đài và báo chí đến thăm',
+  'Trung tâm ABC vinh dự đón tiếp các phóng viên nhà đài và báo chí đến thăm, tìm hiểu môi trường học tập, hoạt động giáo dục và những giá trị lan tỏa đến học sinh.',
+  E'Trung tâm ABC vô cùng vinh dự khi có dịp được đón tiếp các phóng viên nhà đài và báo chí đến thăm, tìm hiểu về môi trường học tập, các hoạt động giáo dục cũng như những giá trị mà trung tâm đang xây dựng và lan tỏa.\n\nĐây không chỉ là niềm vui và sự tự hào của Trung tâm ABC mà còn là một dấu mốc đáng nhớ đối với toàn thể đội ngũ thầy cô giáo, các em học sinh. Sự quan tâm của các cơ quan truyền thông là nguồn động viên to lớn, tiếp thêm động lực để ABC không ngừng đổi mới, nâng cao chất lượng giảng dạy và mang đến những trải nghiệm học tập tích cực, ý nghĩa cho các em.\n\nTrung tâm ABC luôn tự hào về hành trình gieo mầm tri thức, nuôi dưỡng ước mơ và đồng hành cùng các em học sinh trên con đường trưởng thành.\n\nXin chân thành cảm ơn sự quan tâm, ghé thăm và những tình cảm quý báu mà các phóng viên nhà đài, báo chí đã dành cho Trung tâm ABC.\n\nABC – DẠY THÀNH TÂM, HỌC THÀNH TÀI.',
+  'Ban Học Thuật ABC',
+  'images/dontiepdaitruyenhinh.jpg',
+  NULL
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.news_posts
+  WHERE title = 'Trung tâm ABC vinh dự đón tiếp phóng viên nhà đài và báo chí đến thăm'
+);
+
+INSERT INTO public.news_posts (
+  created_at, category, title, summary, content, author, media_url, file_path
+)
+SELECT
+  '2026-12-10T08:00:00Z'::timestamptz,
+  'su-kien',
+  'HỘI CHỢ TÀI CHÍNH – TRUNG TÂM ABC',
+  '✨ HỘI CHỢ TÀI CHÍNH ABC – TRẢI NGHIỆM KINH DOANH, THẤU HIỂU GIÁ TRỊ ĐỒNG TIỀN, VỮNG BƯỚC TƯƠNG LAI!',
+  'Hội chợ tài chính tại Trung tâm ABC là một sân chơi trải nghiệm đầy thú vị, nơi các em học sinh được hóa thân thành những nhà kinh doanh nhí, tự tay buôn bán, quản lý tài chính và học cách tạo ra giá trị từ chính sức lao động của mình.',
+  'Ban Học Thuật ABC',
+  'images/hoi-cho.jpg',
+  NULL
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.news_posts
+  WHERE title = 'HỘI CHỢ TÀI CHÍNH – TRUNG TÂM ABC'
+);
+
+INSERT INTO public.news_posts (
+  created_at, category, title, summary, content, author, media_url, file_path
+)
+SELECT
+  '2026-12-06T08:00:00Z'::timestamptz,
+  'khai-giang',
+  'Lịch khai giảng các lớp Ôn thi Học kỳ I (Toán – Văn – Anh – KHTN) & Tin học IC3',
+  'Mở thêm các lớp tăng cường buổi tối và cuối tuần với sĩ số giới hạn 8–12 học viên/lớp, giúp con hệ thống hóa kiến thức trọng tâm.',
+  E'Để chuẩn bị tốt nhất cho kỳ kiểm tra cuối Học kỳ I và kỳ thi chứng chỉ Tin học Quốc tế IC3 đầu năm 2027, Trung Tâm ABC thông báo lịch khai giảng các lớp mới:\n\n1. Nhóm lớp Bồi dưỡng Văn hóa (Lớp 1 – 12): Toán, Ngữ Văn, Tiếng Anh, Khoa học Tự nhiên – Lịch học Tối Thứ 2–4 hoặc Thứ 3–5 (18:00 – 19:30).\n2. Lớp Luyện thi chứng chỉ Tin học Quốc tế IC3 Spark & IC3 GS6: Thực hành trực tiếp 100% trên phòng máy cấu hình cao vào Sáng/Chiều Thứ 7 – Chủ Nhật.\n3. Ưu đãi đặc biệt: Giảm ngay 15% học phí khi Ba/Mẹ đăng ký combo từ 2 môn học trở lên.',
+  'Phòng Tuyển Sinh ABC',
+  'video/video-vuinhon.mp4',
+  NULL
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.news_posts
+  WHERE title = 'Lịch khai giảng các lớp Ôn thi Học kỳ I (Toán – Văn – Anh – KHTN) & Tin học IC3'
+);
+
+INSERT INTO public.news_posts (
+  created_at, category, title, summary, content, author, media_url, file_path
+)
+SELECT
+  '2026-12-01T08:00:00Z'::timestamptz,
+  'chia-se',
+  'Bí quyết chỉnh tư thế ngồi và cách cầm bút 3 ngón chuẩn cho bé chuẩn bị vào Lớp 1',
+  'Hướng dẫn Ba/Mẹ 4 nguyên tắc vàng giúp con cầm bút nhẹ nhàng, không bị mỏi tay và phòng tránh cận thị học đường ngay từ những nét đầu tiên.',
+  E'Giai đoạn Tiền Tiểu học (4 – 6 tuổi) là thời điểm vàng để hình thành thói quen cầm bút và tư thế ngồi học chuẩn xác cho trẻ. Thầy Đống Đức Thắng chia sẻ 4 lưu ý quan trọng dành cho Ba/Mẹ khi đồng hành cùng con tại nhà:\n\n1. Quy tắc cầm bút 3 ngón: Dùng ngón cái và ngón trỏ giữ hai bên thân bút, ngón giữa đỡ phía dưới; khoảng cách từ đầu ngón tay đến ngòi bút khoảng 2,5 cm.\n2. Tư thế ngồi chuẩn: Lưng thẳng tự nhiên, không tì ngực vào cạnh bàn, hai chân đặt song song chạm sàn.\n3. Khoảng cách mắt tới vở: Duy trì từ 25 – 30 cm, ánh sáng chiếu từ phía trên bên trái xuống.\n4. Luyện từng nhóm nét cơ bản trước khi ghép chữ để cổ tay bé linh hoạt và không bị gồng cứng.',
+  'Thầy Đống Đức Thắng',
+  'video/ao-thuat.mp4',
+  NULL
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.news_posts
+  WHERE title = 'Bí quyết chỉnh tư thế ngồi và cách cầm bút 3 ngón chuẩn cho bé chuẩn bị vào Lớp 1'
+);
 
 NOTIFY pgrst, 'reload schema';

@@ -1,5 +1,6 @@
 // News & Events rendering, Supabase sync and detail modal
-let newsPosts = [...defaultStaticNewsPosts];
+let newsPosts = [];
+let newsLoaded = false;
 let currentNewsFilter = 'all';
 
 function formatNewsDate(isoString) {
@@ -32,7 +33,17 @@ function buildNewsMediaHTML(mediaUrl, fallbackImg, title, isModal = false) {
 
     // 3. Hỗ trợ video từ Cloudinary hoặc file MP4/WebM/MOV
     if (safeUrl && (/\/video\/upload\//i.test(url) || /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url))) {
-        return `<video src="${safeUrl}" controls ${isModal ? 'autoplay' : ''} playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>`;
+        if (isModal) {
+            return `<video src="${safeUrl}" controls autoplay playsinline preload="metadata" class="w-full h-full object-cover bg-black"></video>`;
+        }
+        return `
+            <video src="${safeUrl}" muted playsinline preload="metadata" class="w-full h-full object-cover bg-black pointer-events-none"></video>
+            <span class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <span class="w-12 h-12 rounded-full bg-black/55 backdrop-blur-sm text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                    <i class="fa-solid fa-play text-sm ml-0.5"></i>
+                </span>
+            </span>
+        `;
     }
 
     // 4. Mặc định hiển thị hình ảnh (WebP từ Supabase hoặc ảnh nội bộ)
@@ -49,33 +60,44 @@ async function fetchNewsFromSupabase() {
 
         if (error) {
             console.error('Lỗi tải tin tức từ Supabase:', error.message);
+            newsLoaded = true;
+            renderNewsCards(currentNewsFilter);
             return;
         }
 
-        if (Array.isArray(data) && data.length > 0) {
-            const dbPosts = data.map(row => ({
-                id: 'db-' + row.id,
-                category: row.category || 'su-kien',
-                date: formatNewsDate(row.created_at),
-                author: row.author || 'Ban Học Thuật ABC',
-                title: row.title,
-                summary: row.summary,
-                content: row.content,
-                image: row.media_url || '',
-                fallbackImg: 'https://placehold.co/700x450/F97316/FFFFFF?text=Tin+Tuc+Trung+Tam+ABC'
-            }));
+        const rows = Array.isArray(data) ? data : [];
+        newsPosts = rows.map(row => ({
+            id: 'db-' + row.id,
+            category: row.category || 'su-kien',
+            date: formatNewsDate(row.created_at),
+            author: row.author || 'Ban Học Thuật ABC',
+            title: row.title,
+            summary: row.summary,
+            content: row.content,
+            image: row.media_url || '',
+            fallbackImg: 'https://placehold.co/700x450/F97316/FFFFFF?text=Tin+Tuc+Trung+Tam+ABC'
+        }));
 
-            // Đưa bài viết mới đăng trên Supabase lên đầu danh sách
-            newsPosts = [...dbPosts, ...defaultStaticNewsPosts];
-            renderNewsCards(currentNewsFilter);
-        }
+        newsLoaded = true;
+        renderNewsCards(currentNewsFilter);
     } catch (err) {
         console.error('Không thể kết nối Supabase:', err);
+        newsLoaded = true;
+        renderNewsCards(currentNewsFilter);
     }
 }
 function renderNewsCards(filterKey = 'all') {
     const grid = document.getElementById('news-grid');
     if (!grid) return;
+
+    if (!newsLoaded) {
+        grid.innerHTML = `
+          <div class="w-full md:col-span-2 lg:col-span-3 shrink-0 text-center py-12 text-slate-400 text-sm">
+            <i class="fa-solid fa-spinner fa-spin mr-2 text-[#F97316]"></i>Đang tải tin tức &amp; sự kiện...
+          </div>
+        `;
+        return;
+    }
 
     const filtered = filterKey === 'all'
         ? newsPosts
@@ -83,7 +105,7 @@ function renderNewsCards(filterKey = 'all') {
 
     if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="w-full shrink-0 text-center py-12 bg-[#FFFBEB] rounded-3xl border border-amber-200">
+          <div class="w-full md:col-span-2 lg:col-span-3 shrink-0 text-center py-12 bg-[#FFFBEB] rounded-3xl border border-amber-200">
             <p class="text-slate-600 font-medium">Hiện chưa có bài viết nào trong danh mục này.</p>
           </div>
         `;
@@ -94,42 +116,23 @@ function renderNewsCards(filterKey = 'all') {
     grid.innerHTML = filtered.map(post => {
         const meta = newsCategoryMeta[post.category] || newsCategoryMeta['su-kien'];
         const mediaHtml = buildNewsMediaHTML(post.image, post.fallbackImg, post.title, false);
-        const safePostId = escapeHtml(post.id);
+        const articleHref = `news.html?id=${encodeURIComponent(post.id)}`;
 
         return `
-<article class="flex-none min-w-0 snap-start w-[85vw] max-w-[360px] sm:w-[340px] lg:w-[360px] bg-white rounded-3xl overflow-hidden border border-amber-200/80 shadow-sm flex flex-col justify-between group">
-            <div>
-              <div class="relative aspect-[16/10] overflow-hidden bg-amber-50">
-                ${mediaHtml}
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold shadow-sm pointer-events-none ${meta.badgeClass}">
-                  ${escapeHtml(meta.label)}
-                </span>
-              </div>
-              <div class="p-6 pb-3">
-                <div class="flex items-center gap-3 text-xs text-slate-500 font-medium mb-2.5">
-                  <span><i class="fa-regular fa-calendar text-[#F97316] mr-1"></i> ${escapeHtml(post.date)}</span>
-                  <span>•</span>
-                  <span><i class="fa-regular fa-user text-[#78350F] mr-1"></i> ${escapeHtml(post.author)}</span>
-                </div>
-                <h3 class="font-display font-extrabold text-lg text-[#451A03] group-hover:text-[#EA580C] transition-colors line-clamp-2 leading-snug">
-                  ${escapeHtml(post.title)}
-                </h3>
-                <p class="text-sm text-slate-600 mt-2.5 line-clamp-3 leading-relaxed">
-                  ${escapeHtml(post.summary)}
-                </p>
-              </div>
+          <a href="${articleHref}"
+            class="flex-none min-w-0 snap-start w-[82vw] max-w-[340px] sm:w-[320px] lg:w-auto flex flex-col group cursor-pointer">
+            <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-sm group-hover:shadow-md transition-shadow duration-300">
+              ${mediaHtml}
             </div>
-
-            <div class="px-6 pb-6 pt-3 mt-2 border-t border-slate-100 flex items-center justify-between">
-              <button type="button" data-news-id="${safePostId}" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#EA580C] hover:text-[#78350F] transition-colors cursor-pointer">
-                <span>Xem chi tiết</span>
-                <i class="fa-solid fa-arrow-right text-xs"></i>
-              </button>
-              <a href="#dang-ky-form" class="text-xs font-semibold text-slate-500 hover:text-[#F97316] transition-colors">
-                Đăng ký tham gia
-              </a>
+            <div class="pt-3.5 space-y-2.5">
+              <span class="inline-block px-3 py-1 rounded-lg border border-slate-200/90 bg-white text-[11px] font-medium uppercase tracking-wider text-slate-600">
+                ${escapeHtml(meta.label)}
+              </span>
+              <h3 class="font-sans font-medium text-[15px] sm:text-base text-slate-800 group-hover:text-[#DC2626] transition-colors line-clamp-2 leading-relaxed">
+                ${escapeHtml(post.title)}
+              </h3>
             </div>
-          </article>
+          </a>
         `;
     }).join('');
 }
@@ -147,47 +150,8 @@ function filterNews(filterKey) {
 }
 
 function openNewsDetail(postId) {
-    const post = newsPosts.find(item => item.id === postId);
-    if (!post) return;
-
-    const meta = newsCategoryMeta[post.category] || newsCategoryMeta['su-kien'];
-    const modal = document.getElementById('news-detail-modal');
-    const body = document.getElementById('news-detail-body');
-    if (!modal || !body) return;
-
-    const paragraphs = (post.content || '').split('\n').filter(p => p.trim() !== '').map(p =>
-        `<p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(p)}</p>`
-    ).join('');
-
-    body.innerHTML = `
-        <div class="aspect-[16/9] w-full overflow-hidden bg-amber-50">
-          ${buildNewsMediaHTML(post.image, post.fallbackImg, post.title, true)}
-        </div>
-        <div class="p-6 sm:p-8 space-y-4">
-          <div class="flex flex-wrap items-center gap-2.5">
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold ${meta.badgeClass}">${escapeHtml(meta.label)}</span>
-            <span class="text-xs text-slate-500 font-medium"><i class="fa-regular fa-calendar text-[#F97316] mr-1"></i> ${escapeHtml(post.date)}</span>
-            <span class="text-xs text-slate-500 font-medium">• ${escapeHtml(post.author)}</span>
-          </div>
-          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-[#451A03] leading-snug">${escapeHtml(post.title)}</h3>
-          <div class="space-y-3 pt-2 border-t border-slate-100">
-            ${paragraphs}
-          </div>
-          <div class="pt-4 mt-4 border-t border-amber-100 flex flex-wrap items-center justify-between gap-3">
-            <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0054CC] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
-              <span class="w-4 h-4 rounded-full bg-white text-[#0068FF] text-[9px] font-extrabold flex items-center justify-center">Z</span>
-              <span>Hỏi thêm qua Zalo Trung Tâm</span>
-            </a>
-            <a href="#dang-ky-form" onclick="closeNewsDetailModal()" class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow transition">
-              <span>Đăng ký học ngay</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </a>
-          </div>
-        </div>
-      `;
-
-    modal.classList.remove("hidden");
-    modal.classList.add("flex");
+    if (!postId) return;
+    window.location.href = `news.html?id=${encodeURIComponent(postId)}`;
 }
 
 function closeNewsDetailModal() {

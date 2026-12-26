@@ -174,7 +174,7 @@ function appendInlineLeadForm(contextNote) {
               <div class="text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 text-xs space-y-1">
                 <p class="font-bold"><i class="fa-solid fa-circle-check text-[#43A047] mr-1"></i> Đã xác nhận đăng ký học!</p>
                 <p>Phụ huynh: <strong>${escapeHtml(name)}</strong> – SĐT: <strong>${escapeHtml(cleanedPhone)}</strong></p>
-                <p class="text-[11px] text-emerald-700">Thầy Minh đã nhận được thông tin và sẽ nhắn Zalo gửi chi tiết lịch học &amp; ưu đãi cho Ba/Mẹ trong 5 phút ạ!</p>
+                <p class="text-[11px] text-emerald-700">Thầy Minh đã nhận được thông tin và sẽ nhắn Zalo gửi chi tiết lịch học cho Ba/Mẹ trong 5 phút ạ!</p>
               </div>
             `;
             }
@@ -192,9 +192,9 @@ function initChat() {
         'Chào Ba/Mẹ! Thầy là <strong>Thầy Minh</strong> phụ trách tư vấn tuyển sinh tại <strong>Trung Tâm Luyện Chữ Đẹp &amp; Bồi Dưỡng Văn Hóa ABC</strong>. Ba/Mẹ đang quan tâm chương trình nào cho bé hôm nay ạ?',
         [
             { action: 'faq_1', label: 'Các môn đào tạo tại ABC' },
-            { action: 'faq_2', label: 'Hỏi học phí & Ưu đãi 15%' },
             { action: 'faq_3', label: 'Kiểm tra năng lực đầu vào' },
-            { action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' }
+            { action: 'faq_4', label: 'Lịch học & Lớp cuối tuần' },
+            { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
         ]
     );
 }
@@ -206,7 +206,7 @@ function resetChat() {
 function showAllFaqMenu() {
     openChatbox();
     appendBotMessage(
-        'Dưới đây là <strong>10 câu hỏi Ba/Mẹ quan tâm nhất</strong> tại Trung Tâm ABC, Ba/Mẹ bấm chọn để xem giải đáp ngay nhé:',
+        'Dưới đây là <strong>các câu hỏi Ba/Mẹ quan tâm nhất</strong> tại Trung Tâm ABC, Ba/Mẹ bấm chọn để xem giải đáp ngay nhé:',
         faqKnowledgeBase.map(item => ({
             action: item.id,
             label: item.shortLabel
@@ -224,7 +224,7 @@ function handleChatAction(action, label) {
         }
 
         if (action === 'open_lead_form') {
-            appendBotMessage('Ba/Mẹ để lại Tên và Số điện thoại/Zalo bên dưới để Thầy Minh gửi bảng học phí ưu đãi và xếp lịch học phù hợp cho bé nhé!');
+            appendBotMessage('Ba/Mẹ để lại Tên và Số điện thoại/Zalo bên dưới để Thầy Minh gửi lịch học và tư vấn lộ trình phù hợp cho bé nhé!');
             appendInlineLeadForm('Đăng ký học');
             return;
         }
@@ -235,10 +235,10 @@ function handleChatAction(action, label) {
                 `${matchedFaq.answer}<br><br><span class="text-xs text-slate-500">Ba/Mẹ có thể để lại SĐT/Zalo bên dưới hoặc nhắn trực tiếp Zalo trung tâm để được tư vấn nhanh ạ!</span>`,
                 [
                     { action: 'open_lead_form', label: 'Đăng ký học ngay' },
-                    { action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' }
+                    { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
                 ]
             );
-            if (action === 'faq_2' || action === 'faq_3') {
+            if (action === 'faq_3') {
                 appendInlineLeadForm(matchedFaq.shortLabel);
             }
         }
@@ -250,7 +250,7 @@ function consultProgramFromTab(programLabel) {
     appendUserMessage(`Tôi muốn đăng ký học lộ trình ${programLabel}`);
     setTimeout(() => {
         appendBotMessage(
-            `Dạ vâng ạ! Chương trình <strong>${programLabel}</strong> tại <strong>Trung Tâm ABC</strong> đang tuyển sinh khóa mới với sĩ số nhỏ 8–12 học viên/lớp. Ba/Mẹ để lại thông tin bên dưới để Thầy Minh gửi lịch học chi tiết và ưu đãi học phí nhé!`
+            `Dạ vâng ạ! Chương trình <strong>${programLabel}</strong> tại <strong>Trung Tâm ABC</strong> đang tuyển sinh khóa mới với sĩ số nhỏ 8–12 học viên/lớp. Ba/Mẹ để lại thông tin bên dưới để Thầy Minh gửi lịch học chi tiết và tư vấn lộ trình phù hợp cho bé nhé!`
         );
         appendInlineLeadForm(programLabel);
     }, 300);
@@ -272,7 +272,7 @@ function showChatboxWarning(chatInput, rawNumber) {
         <div class="w-7 h-7 rounded-full bg-red-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">!</div>
         <div class="bg-red-50 border border-red-300 text-red-800 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs sm:text-sm shadow-sm max-w-[85%]">
           <p class="font-bold text-red-700 mb-1">⚠️ Số điện thoại "${escapeHtml(rawNumber)}" chưa hợp lệ!</p>
-          <p>Ba/Mẹ vui lòng nhập đúng <strong>10 chữ số</strong> (bắt đầu bằng 03, 05, 07, 08 hoặc 09, ví dụ: <strong>0901234567</strong>) để Thầy Minh gửi ưu đãi qua Zalo nhé!</p>
+          <p>Ba/Mẹ vui lòng nhập đúng <strong>10 chữ số</strong> (bắt đầu bằng 03, 05, 07, 08 hoặc 09, ví dụ: <strong>0901234567</strong>) để Thầy Minh tư vấn chi tiết qua Zalo nhé!</p>
         </div>
       `;
         messageList.appendChild(warnBubble);

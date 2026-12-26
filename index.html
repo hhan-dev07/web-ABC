@@ -127,19 +127,24 @@
       .teacher-card:hover .teacher-card-overlay {
         opacity: 1;
       }
+
       .teacher-card:hover .teacher-card-highlights {
         transform: translateY(0);
       }
+
       .teacher-card:hover .teacher-card-badge {
         opacity: 0;
         transform: translateY(0.5rem);
       }
+
       .teacher-card:hover .teacher-card-img {
         transform: scale(1.05);
       }
+
       .teacher-card:hover .teacher-card-name {
         color: #DC2626;
       }
+
       .teacher-card:hover .teacher-card-frame {
         box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
         transform: translateY(-0.25rem);
@@ -149,19 +154,24 @@
     .teacher-card.is-active .teacher-card-overlay {
       opacity: 1;
     }
+
     .teacher-card.is-active .teacher-card-highlights {
       transform: translateY(0);
     }
+
     .teacher-card.is-active .teacher-card-badge {
       opacity: 0;
       transform: translateY(0.5rem);
     }
+
     .teacher-card.is-active .teacher-card-img {
       transform: scale(1.05);
     }
+
     .teacher-card.is-active .teacher-card-name {
       color: #DC2626;
     }
+
     .teacher-card.is-active .teacher-card-frame {
       box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
       transform: translateY(-0.25rem);
@@ -261,11 +271,32 @@
       animation-play-state: paused;
     }
 
+    /* Hiệu ứng ruy-băng thành tích cuộn thả xuống đồng bộ khi lướt tới Bảng vàng */
+    .student-ribbon {
+      transform-origin: top center;
+      transform: translateY(-115%);
+      opacity: 0;
+      will-change: transform, opacity;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease-out;
+    }
+
+    .ribbons-revealed .student-ribbon,
+    .student-ribbon.is-revealed {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       .hero-orbit-wheel,
       .hero-marquee-track {
         animation: none;
+      }
+
+      .student-ribbon {
+        transform: none;
+        opacity: 1;
+        transition: none;
       }
     }
   </style>
@@ -912,80 +943,8 @@
         </p>
       </div>
 
-      <!-- Thẻ Tiêu Điểm: Người Sáng Lập / Giám Đốc Điều Hành Trung Tâm ABC (bấm vào mở trang Profile riêng) -->
-      <div class="max-w-3xl mx-auto mb-12">
-        <a href="teacher.html?id=gv-leader" data-teacher-leader="1"
-          class="teacher-card block relative bg-gradient-to-br from-[#FFFBEB] via-white to-[#FFF7ED]/80 rounded-3xl p-5 sm:p-7 border border-[#FED7AA]/90 shadow-soft hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden cursor-pointer">
-          <!-- Họa tiết trang trí nền nhẹ -->
-          <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-amber-200/30 blur-2xl pointer-events-none">
-          </div>
-          <div
-            class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-orange-200/25 blur-2xl pointer-events-none">
-          </div>
-
-          <div class="relative flex flex-col sm:flex-row gap-5 sm:gap-7 items-center">
-            <!-- Ảnh chân dung kèm lớp mờ nổi bật khi rê chuột (PC) hoặc chạm/lướt (Mobile & iPad) -->
-            <div class="w-44 sm:w-48 shrink-0">
-              <div
-                class="teacher-card-frame relative aspect-[3/4] rounded-3xl overflow-hidden border-4 border-white shadow-soft bg-amber-100 transition-all duration-300">
-                <img src="images/vodinhminh.jpg"
-                  onerror="this.onerror=null;this.src='https://placehold.co/600x750/78350F/FFFFFF?text=Thay+Vo+Dinh+Minh';"
-                  alt="Thầy Võ Đình Minh - Giám đốc điều hành Trung tâm Giáo dục Kỹ năng ABC"
-                  class="teacher-card-img w-full h-full object-cover object-top transition-transform duration-500" />
-
-                <!-- Mặc định: Badge gọn góc dưới ảnh -->
-                <div
-                  class="teacher-card-badge absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#451A03]/90 via-[#451A03]/45 to-transparent p-3 text-center transition-all duration-300">
-                  <span
-                    class="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white text-[10px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full shadow">
-                    <i class="fa-solid fa-crown text-[9px]"></i>
-                    Người Sáng Lập
-                  </span>
-                </div>
-
-                <!-- Khi rê chuột / lướt ngón tay: Hiện thông tin nổi bật -->
-                <div
-                  class="teacher-card-overlay absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/70 to-slate-900/15 opacity-0 transition-opacity duration-300 flex flex-col justify-end p-3.5 text-left pointer-events-none">
-                  <ul class="teacher-card-highlights space-y-2 text-[11px] leading-snug text-white translate-y-2 transition-transform duration-300">
-                    <li class="flex items-start gap-2">
-                      <i class="fa-solid fa-award text-[#FDE68A] mt-0.5 shrink-0"></i>
-                      <span><strong>22+ năm</strong> cống hiến giáo dục</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <i class="fa-solid fa-crown text-[#FDE68A] mt-0.5 shrink-0"></i>
-                      <span><strong>Giám đốc</strong> Trung Tâm ABC</span>
-                    </li>
-                    <li class="flex items-start gap-2">
-                      <i class="fa-solid fa-star text-[#FDE68A] mt-0.5 shrink-0"></i>
-                      <span>Dạy bằng cái tâm &amp; trách nhiệm</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <!-- Thông tin gọn: bấm vào toàn bộ thẻ để mở trang Profile riêng -->
-            <div class="flex-1 min-w-0 space-y-2.5 text-center sm:text-left">
-              <div
-                class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100/80 border border-[#FDE68A] text-[#78350F] text-[11px] font-extrabold uppercase tracking-wider">
-                <i class="fa-solid fa-star text-[#F97316]"></i>
-                <span>Giám Đốc Điều Hành Trung Tâm ABC</span>
-              </div>
-
-              <h3 class="teacher-card-name font-display font-extrabold text-2xl sm:text-3xl text-[#451A03] transition-colors tracking-tight">
-                Thầy Võ Đình Minh
-              </h3>
-              <p class="text-sm font-bold text-[#EA580C]">
-                Người Dẫn Đường Tận Tâm Trên Hành Trình Giáo Dục • 22+ Năm Kinh Nghiệm
-              </p>
-              <p class="inline-flex items-center gap-1.5 text-xs font-bold text-[#DC2626] pt-1">
-                <span>Bấm vào để xem trang Profile chi tiết</span>
-                <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
-              </p>
-            </div>
-          </div>
-        </a>
-      </div>
+      <!-- Khung hiển thị đầu: Các giáo viên được ghim (tick Ghim trong trang Admin) -->
+      <div id="pinned-teachers-wrap" class="max-w-3xl mx-auto mb-12 space-y-6 hidden"></div>
 
       <!-- Thanh lọc Bộ môn Giáo viên (đồng bộ kiểu Tiểu học | THCS | THPT) -->
       <div class="w-full max-w-full mb-8 flex justify-center">
@@ -1499,9 +1458,7 @@
             </div>
           </div>
 
-          <div class="pt-5 mt-5 border-t border-[#FDE68A]/70 flex items-center justify-between gap-3">
-            <span class="text-xs font-semibold text-[#57534E]"><i
-                class="fa-solid fa-percent text-[#43A047] mr-1.5"></i>Giảm 15% khi học 2+ môn</span>
+          <div class="pt-5 mt-5 border-t border-[#FDE68A]/70 flex items-center justify-end gap-3">
             <a href="#chuong-trinh" onclick="switchProgramTab('nang-khieu-ic3')"
               class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#43A047] hover:text-[#78350F] transition-colors">
               <span>Xem 5 bộ môn Năng khiếu</span>
@@ -2075,16 +2032,16 @@
 
   <script src="js/config/env.js?v=20261225"></script>
   <script src="js/utils/dom.util.js?v=20261225"></script>
-  <script src="js/api/news.api.js?v=20261225"></script>
-  <script src="js/api/teachers.api.js?v=20261225c"></script>
+  <script src="js/api/news.api.js?v=20261226d"></script>
+  <script src="js/api/teachers.api.js?v=20261226a"></script>
   <script src="js/api/students.api.js?v=20261225c"></script>
-  <script src="js/data/home.data.js?v=20261225c"></script>
+  <script src="js/data/home.data.js?v=20261226g"></script>
   <script src="js/modules/lead.module.js?v=20261225c"></script>
-  <script src="js/modules/news.module.js?v=20261225d"></script>
-  <script src="js/modules/teachers.module.js?v=20261225e"></script>
-  <script src="js/modules/students.module.js?v=20261225c"></script>
-  <script src="js/modules/chatbox.module.js?v=20261225c"></script>
-  <script src="js/pages/home.page.js?v=20261225e"></script>
+  <script src="js/modules/news.module.js?v=20261226e"></script>
+  <script src="js/modules/teachers.module.js?v=20261226a"></script>
+  <script src="js/modules/students.module.js?v=20261226c"></script>
+  <script src="js/modules/chatbox.module.js?v=20261226g"></script>
+  <script src="js/pages/home.page.js?v=20261226g"></script>
   <script>
     function openFacilityLightbox(src, title, desc) {
       const modal = document.getElementById("facility-lightbox");

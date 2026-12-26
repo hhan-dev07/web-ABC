@@ -410,6 +410,13 @@ async function loadPosts() {
           </div>
           <h3 class="font-bold text-slate-800 text-sm line-clamp-1">${escapeHtml(post.title)}</h3>
           <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${escapeHtml(post.summary)}</p>
+          <div class="mt-2">
+            <a href="news.html?id=db-${encodeURIComponent(post.id)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#DC2626] bg-red-50 hover:bg-red-100 border border-red-200/70 px-2.5 py-1 rounded-lg transition">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              <span>Xem trang bài viết</span>
+            </a>
+          </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
           <button type="button" data-action="edit-post" data-id="${safeId}" title="Sửa bài viết"
@@ -529,7 +536,7 @@ document.getElementById('teacher-gallery-preview')?.addEventListener('click', (e
 function isMissingProfileColumnError(err) {
   const msg = String(err?.message || '').toLowerCase();
   return (
-    (msg.includes('quote') || msg.includes('highlights') || msg.includes('gallery_images')) &&
+    (msg.includes('quote') || msg.includes('highlights') || msg.includes('gallery_images') || msg.includes('is_pinned')) &&
     (msg.includes('column') || msg.includes('schema cache') || msg.includes('does not exist'))
   );
 }
@@ -544,6 +551,8 @@ function startEditTeacher(id) {
 
   document.getElementById('teacher-category').value = t.category || 'chu-dep';
   document.getElementById('teacher-sort').value = t.sort_order ?? 10;
+  const pinnedChk = document.getElementById('teacher-is-pinned');
+  if (pinnedChk) pinnedChk.checked = Boolean(t.is_pinned);
   document.getElementById('teacher-name').value = t.name;
   document.getElementById('teacher-subject-label').value = t.subject_label;
   document.getElementById('teacher-badge').value = t.badge;
@@ -581,6 +590,8 @@ function resetTeacherForm() {
   document.getElementById('edit-teacher-old-url').value = '';
   document.getElementById('edit-teacher-old-path').value = '';
   document.getElementById('teacher-sort').value = '1';
+  const pinnedChk = document.getElementById('teacher-is-pinned');
+  if (pinnedChk) pinnedChk.checked = false;
   document.getElementById('teacher-edit-image-hint').classList.add('hidden');
   document.getElementById('teacher-compress-status').classList.add('hidden');
   document.getElementById('teacher-gallery-status')?.classList.add('hidden');
@@ -605,6 +616,7 @@ document.getElementById('teacher-form').addEventListener('submit', async (e) => 
 
   const category = document.getElementById('teacher-category').value;
   const sort_order = parseInt(document.getElementById('teacher-sort').value, 10) || 10;
+  const is_pinned = Boolean(document.getElementById('teacher-is-pinned')?.checked);
   const name = document.getElementById('teacher-name').value.trim();
   const subject_label = document.getElementById('teacher-subject-label').value.trim();
   const badge = document.getElementById('teacher-badge').value.trim();
@@ -656,7 +668,7 @@ document.getElementById('teacher-form').addEventListener('submit', async (e) => 
 
     const finalGallery = [...currentTeacherGallery, ...uploadedGalleryItems];
     const basePayload = { category, sort_order, name, subject_label, badge, degree, summary, bio, image_url, file_path };
-    const fullPayload = { ...basePayload, quote, highlights, gallery_images: finalGallery };
+    const fullPayload = { ...basePayload, is_pinned, quote, highlights, gallery_images: finalGallery };
 
     let res = editId ? await TeachersAPI.update(editId, fullPayload) : await TeachersAPI.create(fullPayload);
     let savedWithoutProfileCols = false;
@@ -693,8 +705,8 @@ document.getElementById('teacher-form').addEventListener('submit', async (e) => 
     if (savedWithoutProfileCols) {
       alert(
         'Đã lưu thông tin cơ bản giáo viên!\n\n' +
-        'Lưu ý: Bảng teachers trên Supabase chưa có 3 cột mới (quote, highlights, gallery_images). ' +
-        'Hãy chạy mục 6 trong file backend/schema.sql trên Supabase SQL Editor để bật lưu trích dẫn, điểm nổi bật và ảnh lớp học.'
+        'Lưu ý: Bảng teachers trên Supabase chưa có cột mới (is_pinned, quote, highlights, gallery_images). ' +
+        'Hãy chạy mục 6 & 7 trong file backend/schema.sql trên Supabase SQL Editor để bật tính năng ghim đầu trang, trích dẫn, điểm nổi bật và ảnh lớp học.'
       );
     } else {
       alert(
@@ -738,15 +750,17 @@ async function loadTeachersAdmin() {
     const safeId = escapeHtml(t.id);
     const profileHref = `teacher.html?id=gv-db-${encodeURIComponent(t.id)}`;
     const galleryCount = Array.isArray(t.gallery_images) ? t.gallery_images.length : 0;
+    const isPinned = Boolean(t.is_pinned);
 
     return `
-      <div class="p-4 rounded-xl border border-slate-200 hover:border-amber-300 transition flex gap-3.5 items-start">
+      <div class="p-4 rounded-xl border ${isPinned ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200'} hover:border-amber-300 transition flex gap-3.5 items-start">
         ${safeImageUrl
           ? `<img src="${safeImageUrl}" alt="${escapeHtml(t.name)}" class="w-16 h-20 object-cover object-top rounded-lg flex-shrink-0 bg-amber-50 border border-amber-100" onerror="this.style.display='none'" />`
           : `<div class="w-16 h-20 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-user-tie text-2xl"></i></div>`
         }
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap mb-1">
+            ${isPinned ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-red-100 text-[#DC2626]"><i class="fa-solid fa-thumbtack mr-1"></i>Ghim khung đầu</span>` : ''}
             <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${escapeHtml(cat.text)}</span>
             <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">${escapeHtml(t.badge)}</span>
             <span class="text-xs text-slate-400">Thứ tự: #${escapeHtml(t.sort_order)}</span>
@@ -756,6 +770,11 @@ async function loadTeachersAdmin() {
           <p class="text-xs font-medium text-amber-700 mt-0.5">${escapeHtml(t.subject_label)} • ${escapeHtml(t.degree)}</p>
           <p class="text-xs text-slate-500 line-clamp-2 mt-1">${escapeHtml(t.summary)}</p>
           <div class="mt-2 flex flex-wrap items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold ${isPinned ? 'text-[#DC2626] bg-amber-100 border-amber-300' : 'text-slate-600 bg-slate-50 border-slate-200 hover:bg-amber-50'} border px-2.5 py-1 rounded-lg transition cursor-pointer select-none">
+              <input type="checkbox" data-action="toggle-pin-teacher" data-id="${safeId}" ${isPinned ? 'checked' : ''}
+                class="w-3.5 h-3.5 rounded border-amber-400 text-[#DC2626] focus:ring-amber-500 cursor-pointer" />
+              <span>Ghim đầu trang</span>
+            </label>
             <a href="${profileHref}" target="_blank" rel="noopener noreferrer"
               class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#DC2626] bg-red-50 hover:bg-red-100 border border-red-200/70 px-2.5 py-1 rounded-lg transition">
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -1015,6 +1034,38 @@ document.getElementById('posts-list')?.addEventListener('click', (e) => {
   if (btn.dataset.action === 'delete-post') deletePost(id);
 });
 
+async function toggleTeacherPin(id, isPinned, checkboxEl) {
+  if (checkboxEl) checkboxEl.disabled = true;
+  const { error } = await TeachersAPI.update(id, { is_pinned: isPinned });
+  if (checkboxEl) checkboxEl.disabled = false;
+
+  if (error) {
+    if (checkboxEl) checkboxEl.checked = !isPinned;
+    if (isMissingProfileColumnError(error)) {
+      alert(
+        'Bảng teachers trên Supabase chưa có cột is_pinned.\n' +
+        'Hãy chạy mục 7 trong file backend/schema.sql trên Supabase SQL Editor rồi thử lại.'
+      );
+    } else {
+      alert('Lỗi khi cập nhật trạng thái ghim: ' + error.message);
+    }
+    return;
+  }
+
+  if (String(document.getElementById('edit-teacher-id').value) === String(id)) {
+    const formPinnedChk = document.getElementById('teacher-is-pinned');
+    if (formPinnedChk) formPinnedChk.checked = isPinned;
+  }
+  loadTeachersAdmin();
+}
+
+document.getElementById('teachers-admin-list')?.addEventListener('change', (e) => {
+  const chk = e.target.closest('input[data-action="toggle-pin-teacher"]');
+  if (!chk) return;
+  const id = Number(chk.dataset.id) || chk.dataset.id;
+  toggleTeacherPin(id, chk.checked, chk);
+});
+
 document.getElementById('teachers-admin-list')?.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-action]');
   if (!btn) return;
@@ -1236,6 +1287,10 @@ function openTeacherPreview() {
 
   document.getElementById("preview-teacher-category").textContent = catText;
   document.getElementById("preview-teacher-sort").textContent = `Thứ tự: #${sortVal}`;
+  const previewPinnedEl = document.getElementById("preview-teacher-pinned");
+  if (previewPinnedEl) {
+    previewPinnedEl.classList.toggle("hidden", !document.getElementById("teacher-is-pinned")?.checked);
+  }
   document.getElementById("preview-teacher-badge").textContent = badgeVal || "Giáo viên";
   document.getElementById("preview-teacher-name").textContent = nameVal || "(Chưa nhập họ tên)";
   document.getElementById("preview-teacher-subject").textContent = subjectVal || "(Chưa nhập môn phụ trách)";

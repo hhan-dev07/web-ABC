@@ -63,6 +63,88 @@ function updateTopStudentsMoreButton(totalCount) {
   }
 }
 
+let topStudentsRibbonObserver = null;
+
+function isElementInViewport(el) {
+  if (!el) return false;
+  const rect = el.getBoundingClientRect();
+  return rect.top < window.innerHeight * 0.92 && rect.bottom > 40;
+}
+
+function replayTopStudentsRibbonReveal() {
+  const grid = document.getElementById('top-students-grid');
+  if (!grid) return;
+  grid.classList.remove('ribbons-revealed');
+  if (isElementInViewport(grid)) {
+    void grid.offsetWidth;
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        grid.classList.add('ribbons-revealed');
+      });
+    });
+  }
+}
+
+function setupTopStudentsRibbonScrollObserver() {
+  const grid = document.getElementById('top-students-grid');
+  if (!grid) return;
+
+  if (topStudentsRibbonObserver) {
+    topStudentsRibbonObserver.disconnect();
+  }
+
+  if (typeof IntersectionObserver === 'undefined') {
+    grid.classList.add('ribbons-revealed');
+    return;
+  }
+
+  topStudentsRibbonObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          grid.classList.add('ribbons-revealed');
+        } else if (entry.boundingClientRect.top > window.innerHeight) {
+          // Reset khi người dùng cuộn ngược lên trên để lần cuộn xuống tiếp theo cuộn ruy-băng lại đồng bộ
+          grid.classList.remove('ribbons-revealed');
+        }
+      });
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+
+  topStudentsRibbonObserver.observe(grid);
+}
+
+function getStudentRibbonSizing(scoreText, isModal = false) {
+  const len = String(scoreText || '').trim().length;
+  if (isModal) {
+    if (len > 5) {
+      return {
+        boxClass: 'w-[76px] pt-2.5 pb-4 px-1.5',
+        scoreClass: 'text-[10.5px] leading-[1.15] break-words',
+        labelClass: 'text-[8.5px]'
+      };
+    }
+    return {
+      boxClass: 'w-[68px] pt-2.5 pb-4 px-1.5',
+      scoreClass: 'text-lg leading-none',
+      labelClass: 'text-[9.5px]'
+    };
+  }
+  if (len > 5) {
+    return {
+      boxClass: 'w-[64px] pt-2 pb-3.5 px-1',
+      scoreClass: 'text-[9.5px] leading-[1.15] break-words',
+      labelClass: 'text-[7.5px]'
+    };
+  }
+  return {
+    boxClass: 'w-[56px] pt-2 pb-3.5 px-1',
+    scoreClass: 'text-[16px] leading-none',
+    labelClass: 'text-[8.5px]'
+  };
+}
+
 function renderTopStudentsGrid(level = 'tieu-hoc') {
   const grid = document.getElementById('top-students-grid');
   if (!grid) return;
@@ -90,6 +172,7 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
     const safeScoreLabel = escapeHtml(student.scoreLabel);
     const safeImg = escapeAttrUrl(student.image);
     const safeFallback = escapeAttrUrl(student.fallbackImg || 'https://placehold.co/600x450/FFFBEB/78350F?text=Hoc+Sinh+ABC');
+    const ribbonSizing = getStudentRibbonSizing(student.score, false);
 
     let visibilityClass = 'flex';
     if (!isTopStudentsExpanded) {
@@ -113,11 +196,11 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
             class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
           />
           <div
-            class="absolute top-0 right-3 w-[56px] pt-2.5 pb-4 px-1 bg-gradient-to-b from-[#DC2626] to-[#B91C1C] text-white text-center shadow-md select-none"
+            class="student-ribbon absolute top-0 right-3 ${ribbonSizing.boxClass} bg-gradient-to-b from-[#DC2626] to-[#B91C1C] text-white text-center shadow-md select-none"
             style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);"
           >
-            <span class="block font-display font-extrabold text-[17px] leading-none">${safeScore}</span>
-            <span class="block text-[9px] font-bold uppercase tracking-wide mt-1 leading-tight opacity-95">${safeScoreLabel}</span>
+            <span class="block font-display font-extrabold ${ribbonSizing.scoreClass}">${safeScore}</span>
+            <span class="block ${ribbonSizing.labelClass} font-bold uppercase tracking-wide mt-1 leading-tight opacity-95 break-words">${safeScoreLabel}</span>
           </div>
         </div>
 
@@ -130,6 +213,7 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
   }).join('');
 
   updateTopStudentsMoreButton(filtered.length);
+  replayTopStudentsRibbonReveal();
 }
 
 function toggleMoreTopStudents() {
@@ -166,6 +250,7 @@ function openStudentDetail(studentId) {
     : { label: student.level };
   const safeImg = escapeAttrUrl(student.image);
   const safeFallback = escapeAttrUrl(student.fallbackImg || 'https://placehold.co/600x450/FFFBEB/78350F?text=Hoc+Sinh+ABC');
+  const modalRibbonSizing = getStudentRibbonSizing(student.score, true);
 
   body.innerHTML = `
     <div class="relative aspect-[16/10] w-full overflow-hidden bg-amber-50">
@@ -176,11 +261,11 @@ function openStudentDetail(studentId) {
         class="w-full h-full object-cover object-top"
       />
       <div
-        class="absolute top-0 right-5 w-[68px] pt-3 pb-5 px-1 bg-gradient-to-b from-[#DC2626] to-[#B91C1C] text-white text-center shadow-lg"
+        class="student-ribbon absolute top-0 right-5 ${modalRibbonSizing.boxClass} bg-gradient-to-b from-[#DC2626] to-[#B91C1C] text-white text-center shadow-lg"
         style="clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);"
       >
-        <span class="block font-display font-extrabold text-xl leading-none">${escapeHtml(student.score)}</span>
-        <span class="block text-[10px] font-bold uppercase tracking-wide mt-1 leading-tight">${escapeHtml(student.scoreLabel)}</span>
+        <span class="block font-display font-extrabold ${modalRibbonSizing.scoreClass}">${escapeHtml(student.score)}</span>
+        <span class="block ${modalRibbonSizing.labelClass} font-bold uppercase tracking-wide mt-1 leading-tight break-words">${escapeHtml(student.scoreLabel)}</span>
       </div>
     </div>
     <div class="p-6 sm:p-8 space-y-3">
@@ -206,6 +291,15 @@ function openStudentDetail(studentId) {
   modal.classList.remove('hidden');
   modal.classList.add('flex');
   document.body.style.overflow = 'hidden';
+
+  const modalRibbon = body.querySelector('.student-ribbon');
+  if (modalRibbon) {
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        modalRibbon.classList.add('is-revealed');
+      });
+    });
+  }
 }
 
 function closeStudentDetail() {
@@ -227,6 +321,7 @@ function initTopStudentsSection() {
       if (e.target === modal) closeStudentDetail();
     });
   }
+  setupTopStudentsRibbonScrollObserver();
   renderTopStudentsGrid(currentStudentLevel);
   fetchTopStudentsFromSupabase();
 }
