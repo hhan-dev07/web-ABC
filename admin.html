@@ -8,7 +8,52 @@
   <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    /* Làm tròn & đồng bộ màu thương hiệu ABC cho lịch Flatpickr */
+    .flatpickr-calendar {
+      border-radius: 18px !important;
+      border: 1px solid #FDE68A !important;
+      box-shadow: 0 20px 42px -12px rgba(120, 53, 15, 0.18), 0 6px 16px -6px rgba(120, 53, 15, 0.08) !important;
+      padding: 8px !important;
+      font-family: inherit !important;
+      overflow: hidden !important;
+    }
+    .flatpickr-months {
+      padding: 4px 4px 8px !important;
+    }
+    .flatpickr-current-month {
+      font-weight: 700 !important;
+      color: #78350F !important;
+    }
+    .flatpickr-day {
+      border-radius: 10px !important;
+      font-weight: 500 !important;
+    }
+    .flatpickr-day.selected,
+    .flatpickr-day.selected:hover {
+      background: #F59E0B !important;
+      border-color: #F59E0B !important;
+      color: #FFFFFF !important;
+      font-weight: 700 !important;
+    }
+    .flatpickr-day.today {
+      border-color: #F97316 !important;
+      color: #EA580C !important;
+      font-weight: 700 !important;
+    }
+    .flatpickr-day:hover {
+      background: #FEF3C7 !important;
+      border-color: #FEF3C7 !important;
+    }
+    .flatpickr-weekday {
+      color: #92400E !important;
+      font-weight: 700 !important;
+    }
+  </style>
 </head>
 <body class="bg-amber-50/40 min-h-screen text-slate-800 font-sans overflow-x-clip">
 
@@ -177,6 +222,11 @@
           class="flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-trophy"></i>
           <span>Quản lý Học sinh thành tích</span>
+        </button>
+        <button type="button" id="admin-tab-announcements" onclick="switchAdminTab('announcements')"
+          class="flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-bell"></i>
+          <span>Thông báo sự kiện (Chuông)</span>
         </button>
       </div>
 
@@ -569,6 +619,161 @@
           </div>
         </section>
       </div>
+
+      <!-- ==================== TAB 4: QUẢN LÝ THÔNG BÁO SỰ KIỆN (CHUÔNG) ==================== -->
+      <div id="panel-announcements" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="announcement-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-bullhorn text-amber-500"></i> Thêm Thông Báo Sự Kiện
+            </h2>
+            <button type="button" id="cancel-edit-announcement-btn" onclick="resetAnnouncementForm()"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+              Hủy sửa
+            </button>
+          </div>
+
+          <form id="announcement-form" class="space-y-3.5">
+            <input type="hidden" id="edit-announcement-id" value="" />
+            <input type="hidden" id="edit-announcement-old-url" value="" />
+            <input type="hidden" id="edit-announcement-old-path" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Nhãn nổi bật</label>
+                <input type="text" id="announcement-badge" value="Sắp diễn ra" required placeholder="VD: Sắp diễn ra, Sự kiện hot"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
+                <input type="number" id="announcement-sort" value="1" min="1" max="100" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+            </div>
+
+            <label class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/90 cursor-pointer hover:bg-amber-100/60 transition">
+              <input type="checkbox" id="announcement-is-active" checked
+                class="mt-0.5 w-4 h-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer" />
+              <div class="min-w-0">
+                <span class="block text-sm font-bold text-amber-900">
+                  <i class="fa-solid fa-bell text-amber-600 mr-1"></i> Bật hiển thị trên chuông thông báo
+                </span>
+                <span class="block text-[11px] text-slate-600 mt-0.5">
+                  Tắt ô này nếu sự kiện đã kết thúc mà bạn vẫn muốn giữ lại bài trong Admin.
+                </span>
+              </div>
+            </label>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Tiêu đề sự kiện / thông báo</label>
+              <input type="text" id="announcement-title" required placeholder="VD: Ngày hội Trải nghiệm Cờ vua & Tin học IC3 Miễn Phí..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Ngày diễn ra (chọn lịch)</label>
+                <div class="relative">
+                  <input type="text" id="announcement-event-date" readonly placeholder="Chọn ngày..."
+                    class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none text-sm bg-white cursor-pointer" />
+                  <i class="fa-regular fa-calendar text-amber-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+              </div>
+              <div class="relative" id="time-picker-wrap">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Giờ diễn ra (tùy chọn)</label>
+                <div class="relative">
+                  <input type="text" id="announcement-event-hour" readonly placeholder="Chọn giờ..."
+                    class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none text-sm bg-white cursor-pointer" />
+                  <i class="fa-regular fa-clock text-amber-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                </div>
+
+                <!-- Khung chọn giờ bo tròn chuyên nghiệp -->
+                <div id="custom-time-popover"
+                  class="hidden absolute right-0 sm:left-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-amber-200 p-3.5 z-40">
+                  <div class="flex items-center justify-between mb-2.5 pb-2 border-b border-amber-100">
+                    <span class="text-xs font-bold text-amber-900"><i class="fa-regular fa-clock text-amber-500 mr-1"></i> Chọn giờ (24h)</span>
+                    <button type="button" id="clear-time-btn" class="text-[11px] font-semibold text-slate-400 hover:text-red-500 cursor-pointer">Xóa giờ</button>
+                  </div>
+
+                  <!-- Chọn nhanh giờ phổ biến -->
+                  <div class="grid grid-cols-3 gap-1.5 mb-3">
+                    <button type="button" data-quick-time="08:00" class="py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-900 transition cursor-pointer">08:00</button>
+                    <button type="button" data-quick-time="08:30" class="py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-900 transition cursor-pointer">08:30</button>
+                    <button type="button" data-quick-time="09:00" class="py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-900 transition cursor-pointer">09:00</button>
+                    <button type="button" data-quick-time="14:00" class="py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-900 transition cursor-pointer">14:00</button>
+                    <button type="button" data-quick-time="18:00" class="py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-900 transition cursor-pointer">18:00</button>
+                    <button type="button" data-quick-time="19:30" class="py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-500 hover:text-white text-amber-900 transition cursor-pointer">19:30</button>
+                  </div>
+
+                  <!-- Cột chọn Giờ & Phút chi tiết -->
+                  <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 text-center mb-1.5">Giờ</p>
+                      <div id="custom-time-hours" class="max-h-36 overflow-y-auto space-y-1 pr-1"></div>
+                    </div>
+                    <div>
+                      <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400 text-center mb-1.5">Phút</p>
+                      <div id="custom-time-minutes" class="max-h-36 overflow-y-auto space-y-1 pr-1"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Địa điểm diễn ra (tùy chọn)</label>
+              <input type="text" id="announcement-event-location" placeholder="VD: Cơ sở Bình Tân – 54 Đ. Liên Khu 5-6"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Lời mở đầu nổi bật (hiện trong khung nhấn mạnh)</label>
+              <textarea id="announcement-summary" rows="2" required placeholder="1-2 câu tóm tắt hấp dẫn giống bài viết quảng cáo..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-sm font-medium text-slate-700 mb-1">Nội dung chi tiết bài quảng cáo</label>
+              <textarea id="announcement-content" rows="5" required placeholder="Nhập đầy đủ nội dung sự kiện, hoạt động, thông tin chi tiết..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70">
+              <label class="block text-sm font-medium text-slate-700 mb-1">
+                <i class="fa-solid fa-image text-amber-600 mr-1"></i> Ảnh poster / banner quảng cáo (tự nén WebP)
+              </label>
+              <input type="file" id="announcement-image" accept="image/*"
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+              <p class="text-[11px] text-slate-500 mt-1">• Hiển thị nguyên tấm poster khi phụ huynh bấm vào chuông thông báo.</p>
+              <p id="announcement-edit-image-hint" class="text-xs text-amber-700 mt-1 hidden"></p>
+              <p id="announcement-compress-status" class="text-xs text-emerald-700 font-medium mt-1 hidden"></p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <button type="button" id="btn-preview-announcement" onclick="openAnnouncementPreview()"
+                class="sm:w-2/5 bg-amber-50 hover:bg-amber-100 text-[#78350F] border border-amber-300 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-eye"></i> Xem trước
+              </button>
+              <button type="submit" id="submit-announcement-btn"
+                class="sm:w-3/5 bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-floppy-disk"></i> Lưu thông báo
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-bell text-amber-500"></i> Danh Sách Thông Báo Trên Chuông
+            </h2>
+          </div>
+
+          <div id="announcements-admin-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải danh sách thông báo...</p>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
   <!-- ==================== MODAL XEM TRƯỚC BÀI VIẾT ==================== -->
@@ -702,6 +907,43 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL XEM TRƯỚC THÔNG BÁO QUẢNG CÁO ==================== -->
+  <div id="announcement-preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-amber-100 p-6 relative">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-[#78350F]">Bản xem trước (Chưa lưu)</span>
+          <span id="preview-announcement-status" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold"></span>
+        </div>
+        <button type="button" onclick="closeAnnouncementPreview()" aria-label="Đóng xem trước thông báo"
+          class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div id="preview-announcement-image" class="mb-4 rounded-2xl overflow-hidden bg-amber-50/70 border border-amber-100 flex items-center justify-center"></div>
+
+      <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span id="preview-announcement-badge" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-100 text-[#DC2626] text-xs font-extrabold uppercase"></span>
+        <span id="preview-announcement-time" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[#78350F] text-xs font-semibold"></span>
+      </div>
+      <h2 id="preview-announcement-title" class="font-display font-extrabold text-xl sm:text-2xl text-[#451A03] mb-3"></h2>
+      <p id="preview-announcement-summary" class="text-sm font-semibold text-[#78350F] bg-amber-50/80 border-l-4 border-[#F97316] rounded-r-2xl px-4 py-3 mb-4"></p>
+      <div id="preview-announcement-content" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-6"></div>
+
+      <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
+        <button type="button" onclick="closeAnnouncementPreview()"
+          class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm cursor-pointer">
+          Quay lại sửa
+        </button>
+        <button type="button" onclick="confirmSaveAnnouncementFromPreview()"
+          class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow cursor-pointer">
+          Xác nhận lưu thông báo
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script src="js/config/env.js"></script>
   <script src="js/utils/dom.util.js"></script>
   <script src="js/api/auth.api.js"></script>
@@ -709,6 +951,7 @@
   <script src="js/api/news.api.js?v=20261226d"></script>
   <script src="js/api/teachers.api.js?v=20261226a"></script>
   <script src="js/api/students.api.js?v=20261225c"></script>
-  <script src="js/pages/admin.page.js?v=20261226d"></script>
+  <script src="js/api/announcements.api.js?v=20261227b"></script>
+  <script src="js/pages/admin.page.js?v=20261227e"></script>
 </body>
 </html>

@@ -19,21 +19,24 @@ const STUDENT_LEVEL_LABELS = {
 let cachedPosts = [];
 let cachedTeachers = [];
 let cachedStudents = [];
+let cachedAnnouncements = [];
 let currentMfaFactorId = null;
 
 function switchAdminTab(tabName) {
   const btnNews = document.getElementById('admin-tab-news');
   const btnTeachers = document.getElementById('admin-tab-teachers');
   const btnStudents = document.getElementById('admin-tab-students');
+  const btnAnnouncements = document.getElementById('admin-tab-announcements');
   const panelNews = document.getElementById('panel-news');
   const panelTeachers = document.getElementById('panel-teachers');
   const panelStudents = document.getElementById('panel-students');
+  const panelAnnouncements = document.getElementById('panel-announcements');
 
   const activeClass = 'flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer';
   const inactiveClass = 'flex-1 min-w-[200px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer';
 
-  [btnNews, btnTeachers, btnStudents].forEach(b => { if (b) b.className = inactiveClass; });
-  [panelNews, panelTeachers, panelStudents].forEach(p => {
+  [btnNews, btnTeachers, btnStudents, btnAnnouncements].forEach(b => { if (b) b.className = inactiveClass; });
+  [panelNews, panelTeachers, panelStudents, panelAnnouncements].forEach(p => {
     if (!p) return;
     p.classList.add('hidden');
     p.classList.remove('grid');
@@ -47,6 +50,10 @@ function switchAdminTab(tabName) {
     if (btnStudents) btnStudents.className = activeClass;
     if (panelStudents) { panelStudents.classList.remove('hidden'); panelStudents.classList.add('grid'); }
     loadStudentsAdmin();
+  } else if (tabName === 'announcements') {
+    if (btnAnnouncements) btnAnnouncements.className = activeClass;
+    if (panelAnnouncements) { panelAnnouncements.classList.remove('hidden'); panelAnnouncements.classList.add('grid'); }
+    loadAnnouncementsAdmin();
   } else {
     if (btnNews) btnNews.className = activeClass;
     if (panelNews) { panelNews.classList.remove('hidden'); panelNews.classList.add('grid'); }
@@ -89,7 +96,7 @@ async function checkAuth() {
     document.getElementById('login-section').classList.add('hidden');
     document.getElementById('dashboard-section').classList.remove('hidden');
     document.getElementById('user-badge').textContent = `Đang đăng nhập (Bảo mật OTP): ${session.user.email}`;
-    await Promise.all([loadSystemStats(), loadPosts(), loadTeachersAdmin(), loadStudentsAdmin()]);
+    await Promise.all([loadSystemStats(), loadPosts(), loadTeachersAdmin(), loadStudentsAdmin(), loadAnnouncementsAdmin()]);
     return;
   }
 
@@ -193,12 +200,14 @@ async function handleLogout() {
 }
 
 async function loadSystemStats() {
-  const [{ data, error }, { count: teacherCount }, studentsCountRes] = await Promise.all([
+  const [{ data, error }, { count: teacherCount }, studentsCountRes, announcementsCountRes] = await Promise.all([
     NewsAPI.getSystemStats(),
     TeachersAPI.count(),
-    typeof StudentsAPI !== 'undefined' ? StudentsAPI.count() : Promise.resolve({ count: 0 })
+    typeof StudentsAPI !== 'undefined' ? StudentsAPI.count() : Promise.resolve({ count: 0 }),
+    typeof AnnouncementsAPI !== 'undefined' ? AnnouncementsAPI.count() : Promise.resolve({ count: 0 })
   ]);
   const studentCount = studentsCountRes?.count || 0;
+  const announcementCount = announcementsCountRes?.count || 0;
 
   if (error || !data) {
     document.getElementById('storage-text').textContent = 'Chưa có dữ liệu';
@@ -222,7 +231,7 @@ async function loadSystemStats() {
   document.getElementById('db-text').textContent = `${dbMB} MB / 500 MB`;
   document.getElementById('db-bar').style.width = `${Math.max(dbPercent, 2)}%`;
 
-  document.getElementById('total-posts-text').textContent = `${data.total_posts} bài • ${teacherCount || 0} GV • ${studentCount} HS`;
+  document.getElementById('total-posts-text').textContent = `${data.total_posts} bài • ${teacherCount || 0} GV • ${studentCount} HS • ${announcementCount} TB`;
   document.getElementById('category-breakdown').innerHTML = `
     <span class="px-2 py-1 bg-amber-50 text-amber-700 rounded-lg">Sự kiện: ${data.su_kien_count}</span>
     <span class="px-2 py-1 bg-orange-50 text-orange-700 rounded-lg">Khai giảng: ${data.khai_giang_count}</span>
@@ -1003,10 +1012,11 @@ async function deleteStudent(id) {
 }
 
 async function exportBackupJSON() {
-  const [newsRes, teachersRes, studentsRes] = await Promise.all([
+  const [newsRes, teachersRes, studentsRes, announcementsRes] = await Promise.all([
     NewsAPI.getAll(),
     TeachersAPI.getAll(),
-    typeof StudentsAPI !== 'undefined' ? StudentsAPI.getAll() : Promise.resolve({ data: [], error: null })
+    typeof StudentsAPI !== 'undefined' ? StudentsAPI.getAll() : Promise.resolve({ data: [], error: null }),
+    typeof AnnouncementsAPI !== 'undefined' ? AnnouncementsAPI.getAll() : Promise.resolve({ data: [], error: null })
   ]);
   if (newsRes.error || teachersRes.error) return alert('Không thể tải dữ liệu sao lưu.');
 
@@ -1014,7 +1024,8 @@ async function exportBackupJSON() {
     exported_at: new Date().toISOString(),
     news_posts: newsRes.data,
     teachers: teachersRes.data,
-    top_students: studentsRes?.error ? [] : (studentsRes?.data || [])
+    top_students: studentsRes?.error ? [] : (studentsRes?.data || []),
+    announcements: announcementsRes?.error ? [] : (announcementsRes?.data || [])
   };
 
   const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
@@ -1389,6 +1400,468 @@ function confirmSaveStudentFromPreview() {
   if (submitBtn) {
     submitBtn.click();
   }
+}
+
+// ==================== QUẢN LÝ THÔNG BÁO SỰ KIỆN (CHUÔNG) ====================
+let announcementDatePicker = null;
+let selectedTimeHour = '08';
+let selectedTimeMinute = '30';
+
+function initAnnouncementDateTimePickers() {
+  const dateEl = document.getElementById('announcement-event-date');
+  if (dateEl && typeof flatpickr !== 'undefined' && !announcementDatePicker) {
+    announcementDatePicker = flatpickr(dateEl, {
+      locale: 'vn',
+      dateFormat: 'Y-m-d',
+      altInput: true,
+      altFormat: 'd/m/Y',
+      altInputClass: 'w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none text-sm bg-white cursor-pointer',
+      disableMobile: true
+    });
+  }
+
+  const hourInput = document.getElementById('announcement-event-hour');
+  const popover = document.getElementById('custom-time-popover');
+  const hoursCol = document.getElementById('custom-time-hours');
+  const minsCol = document.getElementById('custom-time-minutes');
+  const clearBtn = document.getElementById('clear-time-btn');
+  const wrap = document.getElementById('time-picker-wrap');
+  if (!hourInput || !popover || !hoursCol || !minsCol || hourInput.dataset.pickerInit === '1') return;
+  hourInput.dataset.pickerInit = '1';
+
+  const renderTimeColumns = () => {
+    const hours = Array.from({ length: 17 }, (_, i) => String(i + 6).padStart(2, '0')); // 06 -> 22
+    const mins = ['00', '05', '10', '15', '20', '25', '30', '35', '40', '45', '50', '55'];
+
+    hoursCol.innerHTML = hours.map(h => `
+      <button type="button" data-pick-hour="${h}"
+        class="w-full py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${h === selectedTimeHour ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-700 hover:bg-amber-50'}">
+        ${h} giờ
+      </button>
+    `).join('');
+
+    minsCol.innerHTML = mins.map(m => `
+      <button type="button" data-pick-min="${m}"
+        class="w-full py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${m === selectedTimeMinute ? 'bg-amber-500 text-white shadow-sm' : 'text-slate-700 hover:bg-amber-50'}">
+        ${m} phút
+      </button>
+    `).join('');
+  };
+
+  const applyTimeValue = () => {
+    hourInput.value = `${selectedTimeHour}:${selectedTimeMinute}`;
+    renderTimeColumns();
+  };
+
+  hourInput.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const cur = (hourInput.value || '').trim();
+    if (/^\d{2}:\d{2}$/.test(cur)) {
+      const [h, m] = cur.split(':');
+      selectedTimeHour = h;
+      selectedTimeMinute = m;
+    }
+    renderTimeColumns();
+    popover.classList.toggle('hidden');
+  });
+
+  popover.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const quick = e.target.closest('button[data-quick-time]');
+    if (quick) {
+      const [h, m] = quick.dataset.quickTime.split(':');
+      selectedTimeHour = h;
+      selectedTimeMinute = m;
+      applyTimeValue();
+      popover.classList.add('hidden');
+      return;
+    }
+    const hBtn = e.target.closest('button[data-pick-hour]');
+    if (hBtn) {
+      selectedTimeHour = hBtn.dataset.pickHour;
+      applyTimeValue();
+      return;
+    }
+    const mBtn = e.target.closest('button[data-pick-min]');
+    if (mBtn) {
+      selectedTimeMinute = mBtn.dataset.pickMin;
+      applyTimeValue();
+      popover.classList.add('hidden');
+    }
+  });
+
+  clearBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    hourInput.value = '';
+    popover.classList.add('hidden');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (wrap && !wrap.contains(e.target)) {
+      popover.classList.add('hidden');
+    }
+  });
+}
+
+initAnnouncementDateTimePickers();
+
+function buildAnnouncementEventTimeString() {
+  const dateVal = (document.getElementById('announcement-event-date')?.value || '').trim();
+  const hourVal = (document.getElementById('announcement-event-hour')?.value || '').trim();
+  const locVal = (document.getElementById('announcement-event-location')?.value || '').trim();
+
+  let datePart = '';
+  if (dateVal) {
+    const [y, m, d] = dateVal.split('-').map(Number);
+    const dt = new Date(y, (m || 1) - 1, d || 1);
+    const weekdays = ['Chủ Nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+    const wd = !isNaN(dt.getTime()) ? weekdays[dt.getDay()] : '';
+    const dd = String(d).padStart(2, '0');
+    const mm = String(m).padStart(2, '0');
+    datePart = wd ? `${wd}, ${dd}/${mm}/${y}` : `${dd}/${mm}/${y}`;
+  }
+
+  const timeDate = [hourVal, datePart].filter(Boolean).join(' ');
+  return [timeDate, locVal].filter(Boolean).join(' • ');
+}
+
+function parseAnnouncementEventTimeToInputs(rawStr) {
+  const dateInput = document.getElementById('announcement-event-date');
+  const hourInput = document.getElementById('announcement-event-hour');
+  const locInput = document.getElementById('announcement-event-location');
+  if (dateInput) dateInput.value = '';
+  if (hourInput) hourInput.value = '';
+  if (locInput) locInput.value = '';
+
+  const text = String(rawStr || '').trim();
+  if (!text) return;
+
+  const parts = text.split('•').map(s => s.trim());
+  const timePart = parts[0] || '';
+  if (parts.length > 1 && locInput) {
+    locInput.value = parts.slice(1).join(' • ');
+  }
+
+  const hourMatch = timePart.match(/\b(\d{1,2}:\d{2})\b/);
+  if (hourMatch && hourInput) {
+    const [hh, mm] = hourMatch[1].split(':');
+    hourInput.value = `${String(hh).padStart(2, '0')}:${mm}`;
+  }
+
+  const dateMatch = timePart.match(/\b(\d{1,2})\/(\d{1,2})\/(\d{4})\b/);
+  if (dateMatch && dateInput) {
+    const dd = String(dateMatch[1]).padStart(2, '0');
+    const mm = String(dateMatch[2]).padStart(2, '0');
+    const yyyy = dateMatch[3];
+    const isoDate = `${yyyy}-${mm}-${dd}`;
+    if (announcementDatePicker) {
+      announcementDatePicker.setDate(isoDate, false);
+    } else {
+      dateInput.value = isoDate;
+    }
+  } else {
+    if (announcementDatePicker) announcementDatePicker.clear();
+    if (!hourMatch && locInput && !locInput.value) {
+      locInput.value = text;
+    }
+  }
+}
+
+function startEditAnnouncement(id) {
+  const a = cachedAnnouncements.find(item => String(item.id) === String(id));
+  if (!a) return;
+
+  document.getElementById('edit-announcement-id').value = a.id;
+  document.getElementById('edit-announcement-old-url').value = a.image_url || '';
+  document.getElementById('edit-announcement-old-path').value = a.file_path || '';
+
+  document.getElementById('announcement-badge').value = a.badge || 'Sắp diễn ra';
+  document.getElementById('announcement-sort').value = a.sort_order ?? 1;
+  document.getElementById('announcement-is-active').checked = Boolean(a.is_active);
+  document.getElementById('announcement-title').value = a.title || '';
+  parseAnnouncementEventTimeToInputs(a.event_time || '');
+  document.getElementById('announcement-summary').value = a.summary || '';
+  document.getElementById('announcement-content').value = a.content || '';
+
+  const hint = document.getElementById('announcement-edit-image-hint');
+  hint.textContent = a.image_url
+    ? 'Đang giữ ảnh poster hiện tại. Chỉ chọn tệp mới nếu muốn đổi ảnh.'
+    : 'Chưa có ảnh poster. Bạn có thể chọn ảnh để tải lên.';
+  hint.classList.remove('hidden');
+
+  document.getElementById('announcement-form-heading').innerHTML = '<i class="fa-solid fa-pen text-amber-500"></i> Sửa Thông Báo Sự Kiện';
+  document.getElementById('submit-announcement-btn').innerHTML = '<i class="fa-solid fa-check"></i> Cập nhật thông báo';
+  document.getElementById('cancel-edit-announcement-btn').classList.remove('hidden');
+  document.getElementById('panel-announcements').scrollIntoView({ behavior: 'smooth' });
+}
+
+function resetAnnouncementForm() {
+  document.getElementById('announcement-form')?.reset();
+  if (announcementDatePicker) announcementDatePicker.clear();
+  document.getElementById('custom-time-popover')?.classList.add('hidden');
+  document.getElementById('edit-announcement-id').value = '';
+  document.getElementById('edit-announcement-old-url').value = '';
+  document.getElementById('edit-announcement-old-path').value = '';
+  document.getElementById('announcement-badge').value = 'Sắp diễn ra';
+  document.getElementById('announcement-sort').value = '1';
+  document.getElementById('announcement-is-active').checked = true;
+  document.getElementById('announcement-edit-image-hint')?.classList.add('hidden');
+  document.getElementById('announcement-compress-status')?.classList.add('hidden');
+  document.getElementById('announcement-form-heading').innerHTML = '<i class="fa-solid fa-bullhorn text-amber-500"></i> Thêm Thông Báo Sự Kiện';
+  document.getElementById('submit-announcement-btn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Lưu thông báo';
+  document.getElementById('cancel-edit-announcement-btn')?.classList.add('hidden');
+}
+
+document.getElementById('announcement-form')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('submit-announcement-btn');
+  const statusEl = document.getElementById('announcement-compress-status');
+
+  const editId = document.getElementById('edit-announcement-id').value;
+  const oldUrl = document.getElementById('edit-announcement-old-url').value || null;
+  const oldPath = document.getElementById('edit-announcement-old-path').value || null;
+
+  const badge = document.getElementById('announcement-badge').value.trim() || 'Sắp diễn ra';
+  const sort_order = parseInt(document.getElementById('announcement-sort').value, 10) || 1;
+  const is_active = Boolean(document.getElementById('announcement-is-active')?.checked);
+  const title = document.getElementById('announcement-title').value.trim();
+  const event_time = buildAnnouncementEventTimeString();
+  const summary = document.getElementById('announcement-summary').value.trim();
+  const content = document.getElementById('announcement-content').value.trim();
+  const imageFile = document.getElementById('announcement-image').files[0];
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Đang lưu thông báo...';
+
+  let newlyUploadedPath = null;
+  try {
+    let image_url = oldUrl;
+    let file_path = oldPath;
+
+    if (imageFile) {
+      const uploaded = await MediaAPI.uploadImageToSupabase(imageFile, 'announcements', 1200, 0.85);
+      statusEl.textContent = `Đã nén ảnh poster: ${uploaded.originalKB} KB → ${uploaded.compressedKB} KB (WebP)`;
+      statusEl.classList.remove('hidden');
+
+      image_url = uploaded.publicUrl;
+      file_path = uploaded.filePath;
+      newlyUploadedPath = uploaded.filePath;
+    }
+
+    const payload = { badge, sort_order, is_active, title, event_time, summary, content, image_url, file_path };
+    const { error } = editId ? await AnnouncementsAPI.update(editId, payload) : await AnnouncementsAPI.create(payload);
+    if (error) {
+      if (newlyUploadedPath) await MediaAPI.removeFromSupabase(newlyUploadedPath);
+      throw error;
+    }
+
+    if (oldPath && newlyUploadedPath) {
+      await MediaAPI.removeFromSupabase(oldPath);
+    }
+
+    alert(editId ? 'Cập nhật thông báo thành công!' : 'Đã thêm thông báo lên chuông thành công!');
+    resetAnnouncementForm();
+    loadSystemStats();
+    loadAnnouncementsAdmin();
+  } catch (err) {
+    alert('Có lỗi xảy ra: ' + (err?.message || err));
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = editId
+      ? '<i class="fa-solid fa-check"></i> Cập nhật thông báo'
+      : '<i class="fa-solid fa-floppy-disk"></i> Lưu thông báo';
+  }
+});
+
+async function loadAnnouncementsAdmin() {
+  const listEl = document.getElementById('announcements-admin-list');
+  if (!listEl || typeof AnnouncementsAPI === 'undefined') return;
+
+  const { data, error } = await AnnouncementsAPI.getAll(false);
+  if (error) {
+    listEl.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+      <p class="font-bold mb-1">Chưa tải được bảng <code>announcements</code> trên Supabase</p>
+      <p>${escapeHtml(error.message)}</p>
+      <p class="mt-1">Hãy chạy mục <strong>8. BẢNG THÔNG BÁO SỰ KIỆN SẮP DIỄN RA</strong> trong file <code>backend/schema.sql</code> trên Supabase SQL Editor rồi tải lại trang.</p>
+    </div>`;
+    return;
+  }
+
+  cachedAnnouncements = data || [];
+  if (cachedAnnouncements.length === 0) {
+    listEl.innerHTML = `<p class="text-sm text-slate-400 text-center py-8">Chưa có thông báo nào. Hãy thêm sự kiện sắp diễn ra bên trái.</p>`;
+    return;
+  }
+
+  listEl.innerHTML = cachedAnnouncements.map((a) => {
+    const safeImageUrl = escapeAttrUrl(a.image_url);
+    const safeId = escapeHtml(a.id);
+    const isActive = Boolean(a.is_active);
+
+    return `
+      <div class="p-4 rounded-xl border ${isActive ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200 opacity-75'} hover:border-amber-400 transition flex gap-3.5 items-start">
+        <div class="w-20 h-20 rounded-lg overflow-hidden bg-amber-50 border border-amber-100 flex-shrink-0 flex items-center justify-center">
+          ${safeImageUrl
+            ? `<img src="${safeImageUrl}" alt="${escapeHtml(a.title)}" class="w-full h-full object-cover" onerror="this.style.display='none'" />`
+            : `<i class="fa-solid fa-bullhorn text-2xl text-amber-500"></i>`
+          }
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+              ${isActive ? 'Đang bật chuông' : 'Đang ẩn'}
+            </span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-red-50 text-[#DC2626]">${escapeHtml(a.badge || 'Sắp diễn ra')}</span>
+            <span class="text-xs text-slate-400">Thứ tự: #${escapeHtml(a.sort_order)}</span>
+          </div>
+          <h3 class="font-bold text-slate-800 text-sm line-clamp-1">${escapeHtml(a.title)}</h3>
+          ${a.event_time ? `<p class="text-xs font-medium text-amber-700 mt-0.5"><i class="fa-regular fa-calendar mr-1"></i>${escapeHtml(a.event_time)}</p>` : ''}
+          <p class="text-xs text-slate-500 line-clamp-2 mt-0.5">${escapeHtml(a.summary)}</p>
+          <div class="mt-2">
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold ${isActive ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : 'text-slate-600 bg-slate-50 border-slate-200'} border px-2.5 py-1 rounded-lg transition cursor-pointer select-none">
+              <input type="checkbox" data-action="toggle-active-announcement" data-id="${safeId}" ${isActive ? 'checked' : ''}
+                class="w-3.5 h-3.5 rounded border-amber-400 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+              <span>Hiện trên chuông</span>
+            </label>
+          </div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" data-action="edit-announcement" data-id="${safeId}" title="Sửa thông báo"
+            class="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition cursor-pointer">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+          <button type="button" data-action="delete-announcement" data-id="${safeId}" title="Xóa thông báo"
+            class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+async function toggleAnnouncementActive(id, isActive, checkboxEl) {
+  if (checkboxEl) checkboxEl.disabled = true;
+  const { error } = await AnnouncementsAPI.update(id, { is_active: isActive });
+  if (checkboxEl) checkboxEl.disabled = false;
+
+  if (error) {
+    if (checkboxEl) checkboxEl.checked = !isActive;
+    alert('Lỗi cập nhật trạng thái thông báo: ' + error.message);
+    return;
+  }
+
+  if (String(document.getElementById('edit-announcement-id').value) === String(id)) {
+    const chk = document.getElementById('announcement-is-active');
+    if (chk) chk.checked = isActive;
+  }
+  loadAnnouncementsAdmin();
+}
+
+async function deleteAnnouncement(id) {
+  const item = cachedAnnouncements.find(a => String(a.id) === String(id));
+  if (!confirm('Bạn có chắc chắn muốn xóa thông báo sự kiện này?')) return;
+  const { error } = await AnnouncementsAPI.delete(id);
+  if (error) {
+    alert('Lỗi khi xóa thông báo: ' + error.message);
+    return;
+  }
+  if (item?.file_path) {
+    await MediaAPI.removeFromSupabase(item.file_path);
+  }
+  if (document.getElementById('edit-announcement-id').value == id) resetAnnouncementForm();
+  loadSystemStats();
+  loadAnnouncementsAdmin();
+}
+
+document.getElementById('announcements-admin-list')?.addEventListener('change', (e) => {
+  const chk = e.target.closest('input[data-action="toggle-active-announcement"]');
+  if (!chk) return;
+  const id = Number(chk.dataset.id) || chk.dataset.id;
+  toggleAnnouncementActive(id, chk.checked, chk);
+});
+
+document.getElementById('announcements-admin-list')?.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const id = Number(btn.dataset.id) || btn.dataset.id;
+  if (btn.dataset.action === 'edit-announcement') startEditAnnouncement(id);
+  if (btn.dataset.action === 'delete-announcement') deleteAnnouncement(id);
+});
+
+let previewAnnouncementObjectUrl = null;
+
+function openAnnouncementPreview() {
+  const modal = document.getElementById('announcement-preview-modal');
+  if (!modal) return;
+
+  const badgeVal = (document.getElementById('announcement-badge')?.value || '').trim() || 'Sắp diễn ra';
+  const timeVal = buildAnnouncementEventTimeString();
+  const titleVal = (document.getElementById('announcement-title')?.value || '').trim();
+  const summaryVal = (document.getElementById('announcement-summary')?.value || '').trim();
+  const contentVal = (document.getElementById('announcement-content')?.value || '').trim();
+  const isActive = Boolean(document.getElementById('announcement-is-active')?.checked);
+  const fileInput = document.getElementById('announcement-image');
+
+  if (previewAnnouncementObjectUrl) {
+    URL.revokeObjectURL(previewAnnouncementObjectUrl);
+    previewAnnouncementObjectUrl = null;
+  }
+
+  const file = fileInput?.files?.[0] || null;
+  const oldUrl = (document.getElementById('edit-announcement-old-url')?.value || '').trim();
+  const imgWrap = document.getElementById('preview-announcement-image');
+  if (file) {
+    previewAnnouncementObjectUrl = URL.createObjectURL(file);
+    const safeBlobUrl = escapeAttrUrl(previewAnnouncementObjectUrl, true);
+    imgWrap.innerHTML = safeBlobUrl ? `<img src="${safeBlobUrl}" alt="Poster xem trước" class="w-full max-h-80 object-contain" />` : '';
+    imgWrap.classList.remove('hidden');
+  } else if (oldUrl) {
+    const safeOldUrl = escapeAttrUrl(oldUrl);
+    imgWrap.innerHTML = safeOldUrl ? `<img src="${safeOldUrl}" alt="Poster hiện tại" class="w-full max-h-80 object-contain" />` : '';
+    imgWrap.classList.remove('hidden');
+  } else {
+    imgWrap.innerHTML = '';
+    imgWrap.classList.add('hidden');
+  }
+
+  const statusBadge = document.getElementById('preview-announcement-status');
+  statusBadge.textContent = isActive ? 'Đang bật chuông' : 'Đang ẩn';
+  statusBadge.className = isActive
+    ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'
+    : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600';
+
+  document.getElementById('preview-announcement-badge').textContent = badgeVal;
+  const timeEl = document.getElementById('preview-announcement-time');
+  if (timeVal) {
+    timeEl.textContent = timeVal;
+    timeEl.classList.remove('hidden');
+  } else {
+    timeEl.classList.add('hidden');
+  }
+
+  document.getElementById('preview-announcement-title').textContent = titleVal || '(Chưa nhập tiêu đề)';
+  document.getElementById('preview-announcement-summary').textContent = summaryVal || '(Chưa nhập lời mở đầu)';
+  document.getElementById('preview-announcement-content').textContent = contentVal || '(Chưa nhập nội dung chi tiết)';
+
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeAnnouncementPreview() {
+  const modal = document.getElementById('announcement-preview-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+  if (previewAnnouncementObjectUrl) {
+    URL.revokeObjectURL(previewAnnouncementObjectUrl);
+    previewAnnouncementObjectUrl = null;
+  }
+}
+
+function confirmSaveAnnouncementFromPreview() {
+  closeAnnouncementPreview();
+  document.getElementById('submit-announcement-btn')?.click();
 }
 
 

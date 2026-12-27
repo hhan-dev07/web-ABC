@@ -253,12 +253,12 @@ function openStudentDetail(studentId) {
   const modalRibbonSizing = getStudentRibbonSizing(student.score, true);
 
   body.innerHTML = `
-    <div class="relative aspect-[16/10] w-full overflow-hidden bg-amber-50">
+    <div class="relative w-full overflow-hidden bg-amber-50/70 flex items-center justify-center">
       <img
         src="${safeImg || safeFallback}"
         onerror="this.onerror=null;this.src='${safeFallback}';"
         alt="${escapeHtml(student.name)}"
-        class="w-full h-full object-cover object-top"
+        class="w-full max-h-[65vh] object-contain mx-auto"
       />
       <div
         class="student-ribbon absolute top-0 right-5 ${modalRibbonSizing.boxClass} bg-gradient-to-b from-[#DC2626] to-[#B91C1C] text-white text-center shadow-lg"

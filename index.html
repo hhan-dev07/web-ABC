@@ -286,6 +286,33 @@
       opacity: 1;
     }
 
+    @keyframes bellRing {
+      0%, 76%, 100% {
+        transform: rotate(0deg);
+      }
+      80% {
+        transform: rotate(14deg);
+      }
+      84% {
+        transform: rotate(-12deg);
+      }
+      88% {
+        transform: rotate(9deg);
+      }
+      92% {
+        transform: rotate(-6deg);
+      }
+      96% {
+        transform: rotate(3deg);
+      }
+    }
+
+    .bell-ring-anim {
+      display: inline-block;
+      transform-origin: top center;
+      animation: bellRing 4.5s ease-in-out infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       .hero-orbit-wheel,
@@ -393,30 +420,61 @@
             hệ</a>
         </nav>
 
-        <!-- Action Buttons -->
-        <div class="hidden md:flex items-center gap-2 shrink-0 whitespace-nowrap">
-          <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
-            class="text-xs font-bold text-[#0068FF] bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/80 px-3 py-2.5 rounded-2xl inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
-            <span
-              class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">Z</span>
-            <span>Chat Zalo</span>
-          </a>
-          <button type="button" onclick="openSmartAppStore(event)"
-            class="text-xs font-bold text-[#78350F] bg-[#FFFBEB] hover:bg-amber-100/80 border border-[#FDE68A] px-3 py-2.5 rounded-2xl inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap">
-            <i id="smart-app-btn-icon" class="fa-solid fa-mobile-screen-button text-sm text-[#F97316]"></i>
-            <span id="smart-app-btn-text">Tải App</span>
-          </button>
-          <a href="#dang-ky-form"
-            class="text-xs lg:text-sm font-bold text-white bg-[#F97316] hover:bg-[#EA580C] px-4 lg:px-5 py-2.5 rounded-2xl shadow-md shadow-orange-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all whitespace-nowrap">
-            Đăng ký học
-          </a>
-        </div>
+        <!-- Action Buttons + Chuông Thông Báo + Mobile Menu -->
+        <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+          <!-- Chuông Thông Báo Sự Kiện Sắp Diễn Ra -->
+          <div class="relative" id="announcement-bell-wrap">
+            <button type="button" id="announcement-bell-btn" onclick="toggleAnnouncementBell()"
+              aria-label="Thông báo sự kiện sắp diễn ra" title="Thông báo sự kiện sắp diễn ra"
+              class="relative w-10 h-10 rounded-2xl bg-[#FFFBEB] hover:bg-amber-100 text-[#78350F] hover:text-[#DC2626] border border-[#FDE68A] flex items-center justify-center transition-all cursor-pointer shadow-xs">
+              <i id="announcement-bell-icon" class="fa-solid fa-bell text-base"></i>
+              <span id="announcement-bell-badge"
+                class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#DC2626] text-white text-[10px] font-extrabold items-center justify-center shadow-sm ring-2 ring-white">0</span>
+            </button>
 
-        <!-- Mobile / Tablet Menu Button -->
-        <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng"
-          class="xl:hidden p-2.5 rounded-2xl text-[#78350F] hover:bg-[#FFFBEB] border border-transparent hover:border-[#FDE68A] shrink-0 transition-colors cursor-pointer">
-          <i class="fa-solid fa-bars text-xl"></i>
-        </button>
+            <!-- Dropdown danh sách thông báo -->
+            <div id="announcement-dropdown"
+              class="hidden absolute right-0 mt-2.5 w-[310px] sm:w-[360px] bg-white rounded-3xl shadow-2xl border border-amber-200/90 overflow-hidden z-50 whitespace-normal">
+              <div class="px-4 py-3 bg-gradient-to-r from-[#FFFBEB] to-[#FFF7ED] border-b border-amber-100 flex items-center justify-between">
+                <span class="font-display font-extrabold text-xs uppercase tracking-wider text-[#78350F] flex items-center gap-1.5">
+                  <i class="fa-solid fa-bullhorn text-[#DC2626]"></i>
+                  <span>Thông báo &amp; Sự kiện sắp tới</span>
+                </span>
+                <button type="button" onclick="closeAnnouncementDropdown()" aria-label="Đóng thông báo"
+                  class="text-slate-400 hover:text-slate-700 text-sm cursor-pointer">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+              <div id="announcement-dropdown-list" class="max-h-80 overflow-y-auto">
+                <p class="p-5 text-center text-xs text-slate-400">Đang tải thông báo...</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="hidden md:flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
+              class="text-xs font-bold text-[#0068FF] bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/80 px-3 py-2.5 rounded-2xl inline-flex items-center gap-1.5 transition-all whitespace-nowrap">
+              <span
+                class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-extrabold flex items-center justify-center shrink-0">Z</span>
+              <span>Chat Zalo</span>
+            </a>
+            <button type="button" onclick="openSmartAppStore(event)"
+              class="text-xs font-bold text-[#78350F] bg-[#FFFBEB] hover:bg-amber-100/80 border border-[#FDE68A] px-3 py-2.5 rounded-2xl inline-flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap">
+              <i id="smart-app-btn-icon" class="fa-solid fa-mobile-screen-button text-sm text-[#F97316]"></i>
+              <span id="smart-app-btn-text">Tải App</span>
+            </button>
+            <a href="#dang-ky-form"
+              class="text-xs lg:text-sm font-bold text-white bg-[#F97316] hover:bg-[#EA580C] px-4 lg:px-5 py-2.5 rounded-2xl shadow-md shadow-orange-500/20 hover:shadow-lg hover:-translate-y-0.5 transition-all whitespace-nowrap">
+              Đăng ký học
+            </a>
+          </div>
+
+          <!-- Mobile / Tablet Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng"
+            class="xl:hidden p-2.5 rounded-2xl text-[#78350F] hover:bg-[#FFFBEB] border border-transparent hover:border-[#FDE68A] shrink-0 transition-colors cursor-pointer">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -2030,16 +2088,31 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL BÀI VIẾT QUẢNG CÁO / THÔNG BÁO SỰ KIỆN SẮP DIỄN RA ==================== -->
+  <div id="announcement-modal"
+    class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+    <div
+      class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-[#FDE68A] relative animate-fade-up">
+      <button type="button" onclick="closeAnnouncementModal()" aria-label="Đóng thông báo sự kiện"
+        class="sticky top-3 float-right mr-3 mt-3 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-amber-50 text-slate-600 hover:text-[#DC2626] flex items-center justify-center shadow-md border border-slate-200 transition cursor-pointer">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+      <div id="announcement-modal-body" class="clear-none"></div>
+    </div>
+  </div>
+
   <script src="js/config/env.js?v=20261225"></script>
   <script src="js/utils/dom.util.js?v=20261225"></script>
   <script src="js/api/news.api.js?v=20261226d"></script>
   <script src="js/api/teachers.api.js?v=20261226a"></script>
   <script src="js/api/students.api.js?v=20261225c"></script>
+  <script src="js/api/announcements.api.js?v=20261227b"></script>
   <script src="js/data/home.data.js?v=20261226g"></script>
   <script src="js/modules/lead.module.js?v=20261225c"></script>
   <script src="js/modules/news.module.js?v=20261226e"></script>
   <script src="js/modules/teachers.module.js?v=20261226a"></script>
-  <script src="js/modules/students.module.js?v=20261226c"></script>
+  <script src="js/modules/students.module.js?v=20261227a"></script>
+  <script src="js/modules/announcements.module.js?v=20261227c"></script>
   <script src="js/modules/chatbox.module.js?v=20261226g"></script>
   <script src="js/pages/home.page.js?v=20261226g"></script>
   <script>
