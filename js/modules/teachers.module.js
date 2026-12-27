@@ -132,12 +132,149 @@ async function fetchTeachersFromSupabase() {
         teachersList.splice(0, teachersList.length, ...dbTeachers);
         teachersLoaded = true;
         window.renderTeachersGrid();
+        window.renderHonorBookPage();
     } catch (err) {
         console.error('Không thể kết nối bảng teachers:', err);
         teachersLoaded = true;
         window.renderTeachersGrid();
+        window.renderHonorBookPage();
     }
 }
+
+let currentHonorBookPage = 0;
+const HONOR_BOOK_PER_PAGE = 4;
+
+window.renderHonorBookPage = function () {
+    const grid = document.getElementById('honor-book-grid');
+    const dotsEl = document.getElementById('honor-book-dots');
+    const prevBtn = document.getElementById('honor-book-prev');
+    const nextBtn = document.getElementById('honor-book-next');
+    const paginationWrap = document.getElementById('honor-book-pagination');
+    if (!grid) return;
+
+    const total = teachersList.length;
+    if (total === 0) {
+        grid.innerHTML = `
+          <div class="col-span-2 text-center py-8 text-sm text-slate-500">
+            Chưa có hồ sơ giáo viên nào trên hệ thống.
+          </div>
+        `;
+        if (paginationWrap) paginationWrap.classList.add('hidden');
+        return;
+    }
+
+    const totalPages = Math.max(1, Math.ceil(total / HONOR_BOOK_PER_PAGE));
+    if (currentHonorBookPage >= totalPages) currentHonorBookPage = totalPages - 1;
+    if (currentHonorBookPage < 0) currentHonorBookPage = 0;
+
+    const start = currentHonorBookPage * HONOR_BOOK_PER_PAGE;
+    const pageItems = teachersList.slice(start, start + HONOR_BOOK_PER_PAGE);
+
+    grid.innerHTML = pageItems.map(teacher => {
+        const safeImg = escapeAttrUrl(teacher.image);
+        const safeFallback = escapeAttrUrl(teacher.fallbackImg);
+        const safeName = escapeHtml(teacher.name);
+        const profileHref = `teacher.html?id=${encodeURIComponent(teacher.id)}`;
+
+        return `
+          <a href="${profileHref}"
+            class="group bg-white rounded-2xl p-2.5 sm:p-3.5 border border-amber-200/80 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col">
+            <div class="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-100">
+              <img src="${safeImg || safeFallback}"
+                onerror="this.onerror=null;this.src='${safeFallback}';"
+                alt="${safeName}"
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+              <!-- Huy hiệu vàng + ruy-băng đỏ góc phải trên -->
+              <div class="absolute top-1.5 right-1.5 flex flex-col items-center pointer-events-none">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-[#FEF0A6] via-[#F4B92B] to-[#C88412] border-2 border-white shadow-md flex items-center justify-center p-1 text-center">
+                  <span class="text-[8px] sm:text-[9px] font-extrabold leading-tight text-[#5C2D0C] line-clamp-3">${escapeHtml(teacher.badge)}</span>
+                </div>
+                <div class="-mt-1.5 flex gap-0.5">
+                  <span class="w-2.5 h-3.5 bg-[#DC2626] rounded-b-xs -rotate-12"></span>
+                  <span class="w-2.5 h-3.5 bg-[#B91C1C] rounded-b-xs rotate-12"></span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2.5 sm:pt-3 text-center min-w-0">
+              <h4 class="font-display font-extrabold text-xs sm:text-base text-[#451A03] group-hover:text-[#DC2626] transition-colors truncate">
+                ${safeName}
+              </h4>
+              <p class="text-[10.5px] sm:text-xs text-slate-500 mt-0.5 truncate">
+                ${escapeHtml(teacher.subjectLabel)}
+              </p>
+            </div>
+          </a>
+        `;
+    }).join('');
+
+    if (paginationWrap) {
+        paginationWrap.classList.toggle('hidden', totalPages <= 1);
+    }
+    if (prevBtn) prevBtn.disabled = currentHonorBookPage <= 0;
+    if (nextBtn) nextBtn.disabled = currentHonorBookPage >= totalPages - 1;
+    if (dotsEl) {
+        dotsEl.innerHTML = Array.from({ length: totalPages }, (_, idx) => `
+          <button type="button" onclick="goHonorBookPage(${idx})" aria-label="Trang ${idx + 1}"
+            class="h-2.5 rounded-full transition-all cursor-pointer ${idx === currentHonorBookPage ? 'w-6 bg-[#D99B26]' : 'w-2.5 bg-amber-200 hover:bg-amber-300'}"></button>
+        `).join('');
+    }
+};
+
+window.openHonorBook = function () {
+    const modal = document.getElementById('honor-book-modal');
+    const pageFrame = document.getElementById('honor-book-page-frame');
+    if (!modal) return;
+
+    currentHonorBookPage = 0;
+    window.renderHonorBookPage();
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+
+    if (pageFrame) {
+        pageFrame.classList.remove('book-page-flip');
+        void pageFrame.offsetWidth;
+        pageFrame.classList.add('book-page-flip');
+    }
+};
+
+window.closeHonorBook = function () {
+    const modal = document.getElementById('honor-book-modal');
+    if (!modal) return;
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+};
+
+document.addEventListener('click', (e) => {
+    const modal = document.getElementById('honor-book-modal');
+    if (modal && e.target === modal) window.closeHonorBook();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        const modal = document.getElementById('honor-book-modal');
+        if (modal && !modal.classList.contains('hidden')) window.closeHonorBook();
+    }
+});
+
+window.turnHonorBookPage = function (delta) {
+    const totalPages = Math.max(1, Math.ceil(teachersList.length / HONOR_BOOK_PER_PAGE));
+    const next = currentHonorBookPage + delta;
+    if (next < 0 || next >= totalPages) return;
+    window.goHonorBookPage(next);
+};
+
+window.goHonorBookPage = function (pageIdx) {
+    currentHonorBookPage = pageIdx;
+    window.renderHonorBookPage();
+    const pageFrame = document.getElementById('honor-book-page-frame');
+    if (pageFrame) {
+        pageFrame.classList.remove('book-page-flip');
+        void pageFrame.offsetWidth;
+        pageFrame.classList.add('book-page-flip');
+    }
+};
 
 let currentTeacherFilter = 'all';
 

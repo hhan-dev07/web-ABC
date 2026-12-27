@@ -222,53 +222,44 @@
       animation: fadeSlideUp 0.35s ease-out forwards;
     }
 
-    /* Hero DOL-style orbiting photo wheel (Desktop) & marquee (Mobile/Tablet) */
-    @keyframes heroWheelSpin {
+    /* Hiệu ứng Trống Đồng Đông Sơn xoay tròn nhẹ nhàng & mây cổ truyền */
+    @keyframes trongDongSpin {
       from {
-        transform: translateX(-50%) rotate(0deg);
+        transform: translate(-50%, -50%) rotate(0deg);
       }
 
       to {
-        transform: translateX(-50%) rotate(360deg);
+        transform: translate(-50%, -50%) rotate(360deg);
       }
     }
 
-    .hero-orbit-wheel {
-      position: absolute;
-      left: 50%;
-      top: 315px;
-      width: 1420px;
-      height: 1420px;
-      animation: heroWheelSpin 56s linear infinite;
-      will-change: transform;
+    @keyframes cloudFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
     }
 
-    .hero-orbit-item {
+    .hero-trong-dong {
       position: absolute;
+      left: 50%;
       top: 50%;
-      left: 50%;
-      width: 184px;
-      height: 132px;
-      transform: translate(-50%, -50%) rotate(calc(var(--i) * 25.714deg)) translateY(-650px);
+      animation: trongDongSpin 110s linear infinite;
+      will-change: transform;
+      mix-blend-mode: multiply;
     }
 
-    @keyframes heroMarquee {
-      from {
-        transform: translateX(0);
-      }
-
-      to {
-        transform: translateX(-50%);
-      }
-    }
-
-    .hero-marquee-track {
-      animation: heroMarquee 28s linear infinite;
+    .hero-cloud {
+      animation: cloudFloat 9s ease-in-out infinite;
       will-change: transform;
     }
 
-    .hero-marquee-track:hover {
-      animation-play-state: paused;
+    .hero-cloud-slow {
+      animation: cloudFloat 12s ease-in-out infinite reverse;
+      will-change: transform;
     }
 
     /* Hiệu ứng ruy-băng thành tích cuộn thả xuống đồng bộ khi lướt tới Bảng vàng */
@@ -313,10 +304,90 @@
       animation: bellRing 4.5s ease-in-out infinite;
     }
 
+    /* Sổ Vàng Giáo Viên Tiêu Biểu — Hiệu ứng lật trang sách */
+    @keyframes bookHandTap {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+      }
+      50% {
+        transform: translate(-3px, -4px) scale(0.92);
+      }
+    }
+
+    @keyframes bookPageFlipIn {
+      from {
+        opacity: 0;
+        transform: perspective(1200px) rotateY(-14deg) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1200px) rotateY(0deg) scale(1);
+      }
+    }
+
+    .book-hand-tap {
+      animation: bookHandTap 1.8s ease-in-out infinite;
+    }
+
+    .book-page-flip {
+      transform-origin: left center;
+      animation: bookPageFlipIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Mobile & iPad: tự động đẩy nhẹ 3 tấm ảnh sau quyển Sổ Vàng mini để người dùng nhận ra có thể bấm */
+    @keyframes miniPolaroidPopLeft {
+      0%, 58%, 100% {
+        transform: translate(0, 0) rotate(-12deg);
+      }
+      72%, 82% {
+        transform: translate(-8px, -14px) rotate(-22deg);
+      }
+    }
+
+    @keyframes miniPolaroidPopCenter {
+      0%, 60%, 100% {
+        transform: translate(-50%, 0) rotate(3deg);
+      }
+      74%, 84% {
+        transform: translate(-50%, -18px) rotate(7deg);
+      }
+    }
+
+    @keyframes miniPolaroidPopRight {
+      0%, 62%, 100% {
+        transform: translate(0, 0) rotate(12deg);
+      }
+      76%, 86% {
+        transform: translate(8px, -13px) rotate(24deg);
+      }
+    }
+
+    @media (hover: none), (max-width: 1023px) {
+      .mini-book-photo-1 {
+        animation: miniPolaroidPopLeft 3.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      }
+      .mini-book-photo-2 {
+        animation: miniPolaroidPopCenter 3.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      }
+      .mini-book-photo-3 {
+        animation: miniPolaroidPopRight 3.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mini-book-photo-1,
+      .mini-book-photo-2,
+      .mini-book-photo-3 {
+        animation: none;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
-      .hero-orbit-wheel,
-      .hero-marquee-track {
+      .hero-trong-dong,
+      .hero-cloud,
+      .hero-cloud-slow,
+      .bell-ring-anim {
         animation: none;
       }
 
@@ -516,198 +587,164 @@
     </div>
   </header>
 
-  <!-- ==================== KHỐI 1: HERO SECTION (DOL-STYLE CĂN GIỮA + ẢNH CHẠY VÒNG QUANH) ==================== -->
+  <!-- ==================== KHỐI 1: HERO SECTION (NỀN TRỐNG ĐỒNG ĐÔNG SƠN XOAY TRÒN) ==================== -->
   <section
-    class="relative overflow-hidden bg-gradient-to-b from-white via-[#FFFDF7] to-[#FFFBEB]/70 pt-10 pb-14 md:pt-14 md:pb-20 w-full">
-    <!-- Lớp nền vòng cung ảnh chạy quanh trên Desktop -->
-    <div class="hidden lg:block pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-      <!-- Vòng tròn nét đứt đồng tâm trang trí -->
-      <div
-        class="absolute left-1/2 top-[285px] -translate-x-1/2 w-[1140px] h-[1140px] rounded-full border-2 border-dashed border-slate-300/60">
-      </div>
-      <div
-        class="absolute left-1/2 top-[235px] -translate-x-1/2 w-[1240px] h-[1240px] rounded-full border border-dashed border-amber-200/70">
-      </div>
+    class="relative overflow-hidden pt-8 pb-12 sm:pt-12 sm:pb-16 md:pt-16 md:pb-24 w-full"
+    style="background: radial-gradient(ellipse 75% 75% at 50% 45%, #FFFDF2 0%, #FFF7D6 55%, #FCEBB6 100%);">
+    <!-- Lớp nền Trống Đồng Đông Sơn xoay tròn + Mây cổ truyền 2 bên -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <!-- Hình Trống Đồng Đông Sơn xoay tròn căn giữa -->
+      <img src="images/trong-dong.jpg" alt=""
+        class="hero-trong-dong w-[500px] h-[500px] sm:w-[820px] sm:h-[820px] lg:w-[980px] lg:h-[980px] max-w-none object-contain opacity-85 select-none" />
 
-      <!-- Bánh xe 14 ảnh (2x7 ảnh hoạt động thật) -->
-      <div class="hero-orbit-wheel">
-        <div class="hero-orbit-item" style="--i: 0;"><img src="images/ban-tu-van.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 1;"><img src="images/hoatdongthilendai.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 2;"><img src="images/thuc-hanh-ic3.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 3;"><img src="images/mma.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 4;"><img src="images/anh-bia.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 5;"><img src="images/aoquocki.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 6;"><img src="images/chupvoibacho.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 7;"><img src="images/ban-tu-van.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 8;"><img src="images/hoatdongthilendai.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 9;"><img src="images/thuc-hanh-ic3.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 10;"><img src="images/mma.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 11;"><img src="images/anh-bia.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 12;"><img src="images/aoquocki.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-        <div class="hero-orbit-item" style="--i: 13;"><img src="images/chupvoibacho.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-xl bg-amber-50" /></div>
-      </div>
+      <!-- 2 Cánh chim vàng bay lượn góc trái trên -->
+      <svg class="hero-cloud hidden md:block absolute left-[4%] lg:left-[7%] top-[10%] w-24 lg:w-32 text-[#D4A024]"
+        viewBox="0 0 140 80" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M58 14 C72 18 82 28 88 38 C98 28 112 24 128 24 C116 32 104 38 94 46 C86 52 78 52 74 44 C70 34 65 24 58 14 Z" opacity="0.88" />
+        <path d="M12 42 C24 44 33 52 38 60 C46 52 57 49 70 49 C60 55 51 60 43 66 C36 70 30 70 27 64 C24 56 18 49 12 42 Z" opacity="0.72" />
+      </svg>
 
-      <!-- Lớp phủ sáng mềm ở vùng trung tâm để chữ & thẻ chọn khối nổi rõ -->
+      <!-- Mây mềm cuộn thanh thoát góc trái giữa -->
+      <svg class="hero-cloud-slow hidden md:block absolute -left-8 lg:-left-4 top-[26%] w-40 lg:w-52"
+        viewBox="0 0 220 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="softCloudFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFF4C2" stop-opacity="0.92" />
+            <stop offset="100%" stop-color="#F7DC88" stop-opacity="0.75" />
+          </linearGradient>
+        </defs>
+        <path d="M-10 88 C6 88 18 84 30 88 C46 94 68 88 76 74 C94 76 114 68 118 54 C122 40 108 28 92 32 C84 18 62 14 48 24 C34 10 10 12 -10 24 Z"
+          fill="url(#softCloudFill)" stroke="#E3BA59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M44 58 C50 48 64 46 72 54 C78 60 72 68 64 65 C58 63 58 56 64 55" stroke="#DFB14B" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M18 44 C26 36 38 36 44 44" stroke="#DFB14B" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+
+      <!-- Mây mềm cuộn thanh thoát góc phải trên -->
+      <svg class="hero-cloud hidden md:block absolute -right-6 lg:-right-2 top-[8%] w-48 lg:w-64"
+        viewBox="0 0 260 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M268 18 C246 12 222 16 208 30 C192 22 170 28 164 44 C146 44 128 54 106 62 C88 68 72 68 62 66 C82 78 112 80 144 74 C162 84 190 86 208 74 C228 84 252 80 268 68 Z"
+          fill="url(#softCloudFill)" stroke="#E3BA59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M196 52 C188 42 174 44 170 53 C166 60 174 66 181 62 C186 59 184 53 179 53" stroke="#DFB14B" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M232 42 C222 34 210 38 208 46" stroke="#DFB14B" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+
+      <!-- Mây mềm cuộn thanh thoát góc phải dưới -->
+      <svg class="hero-cloud-slow hidden md:block absolute right-[1%] lg:right-[3%] bottom-[16%] w-44 lg:w-56"
+        viewBox="0 0 240 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M28 74 C44 64 62 62 78 66 C88 48 114 42 132 52 C144 34 174 32 190 48 C206 44 222 52 226 66 C234 68 238 74 234 80 C210 86 72 86 28 74 Z"
+          fill="url(#softCloudFill)" stroke="#E3BA59" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M114 64 C118 54 132 52 138 60 C142 66 136 72 129 69 C125 67 125 61 130 61" stroke="#DFB14B" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M168 60 C174 52 186 52 190 60 C193 66 186 70 181 67" stroke="#DFB14B" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+
+      <!-- Dải sóng vàng mềm + mây góc trái dưới & phải dưới -->
+      <svg class="hidden sm:block absolute left-0 bottom-0 w-full h-24 md:h-32 opacity-85"
+        viewBox="0 0 1440 160" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="abcBottomSilk" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#F2C964" stop-opacity="0.58" />
+            <stop offset="35%" stop-color="#FCE59B" stop-opacity="0.22" />
+            <stop offset="65%" stop-color="#FCE59B" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#F2C964" stop-opacity="0.58" />
+          </linearGradient>
+        </defs>
+        <path d="M0 32 C160 44 260 118 460 132 C660 146 780 146 980 132 C1180 118 1280 56 1440 38 L1440 160 L0 160 Z"
+          fill="url(#abcBottomSilk)" />
+        <path d="M0 46 C155 58 265 126 470 140 C665 152 775 152 970 140 C1175 126 1285 68 1440 52"
+          stroke="#E0B54E" stroke-width="2" stroke-opacity="0.55" />
+      </svg>
+
+      <!-- Lớp sáng mềm ở tâm để chữ & thẻ chọn khối nổi rõ nét trên nền Trống Đồng -->
       <div class="absolute inset-0"
-        style="background: radial-gradient(ellipse 46% 62% at 50% 42%, rgba(255,255,255,0.96) 0%, rgba(255,253,247,0.82) 55%, rgba(255,253,247,0.12) 100%);">
+        style="background: radial-gradient(ellipse 42% 48% at 50% 38%, rgba(255,253,242,0.82) 0%, rgba(255,251,235,0.48) 55%, rgba(255,251,235,0) 100%);">
       </div>
-      <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFFBEB] via-[#FFFBEB]/65 to-transparent">
-      </div>
+      <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/55 to-transparent"></div>
     </div>
 
     <!-- Nội dung trung tâm -->
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <!-- 3 Huy hiệu viên thuốc hơi xoay nhẹ (Tiểu học | THCS | THPT) -->
-      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 mb-5 md:mb-6">
-        <a href="#chuong-trinh" onclick="switchProgramTab('tieu-hoc')"
-          class="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#DC2626] hover:bg-[#B91C1C] text-white font-display font-extrabold text-xs sm:text-sm tracking-wide shadow-md shadow-red-500/25 -rotate-3 hover:rotate-0 transition-transform">
-          Tiểu học
-        </a>
-        <a href="#chuong-trinh" onclick="switchProgramTab('van-hoa-6-9')"
-          class="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#1E3A8A] hover:bg-[#1E40AF] text-white font-display font-extrabold text-xs sm:text-sm tracking-wide shadow-md shadow-blue-900/25 rotate-2 hover:rotate-0 transition-transform">
-          THCS
-        </a>
-        <a href="#chuong-trinh" onclick="switchProgramTab('luyen-thi-thpt')"
-          class="inline-flex items-center px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-display font-extrabold text-xs sm:text-sm tracking-wide shadow-md shadow-purple-700/25 -rotate-2 hover:rotate-0 transition-transform">
-          THPT
-        </a>
-      </div>
-
       <!-- Tiêu đề chính 2 dòng căn giữa -->
       <h1 class="font-display font-extrabold tracking-tight text-center">
         <span class="block text-3xl sm:text-5xl lg:text-[56px] text-[#451A03] leading-[1.15]">
           Trung Tâm ABC
         </span>
         <span
-          class="inline-block mt-1.5 sm:mt-2 text-2xl sm:text-4xl lg:text-[48px] text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] to-[#EA580C] leading-[1.35] pt-1 pb-2.5">
-          Dạy thành tâm - Học thành tài
+          class="inline-block mt-1.5 sm:mt-2 text-2xl sm:text-4xl lg:text-[48px] text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] to-[#EA580C] leading-[1.35] pt-1 pb-2">
+          Dạy thành tâm – Học thành tài
         </span>
       </h1>
 
       <!-- Khối thống kê nổi bật căn giữa -->
-      <div class="mt-5 md:mt-7 flex items-center justify-center gap-3 sm:gap-5">
-        <span class="hidden sm:block h-px w-12 md:w-20 bg-gradient-to-r from-transparent to-[#FCD34D]"></span>
+      <div class="mt-4 md:mt-6 flex items-center justify-center gap-3 sm:gap-5">
+        <span class="hidden sm:block h-px w-12 md:w-20 bg-gradient-to-r from-transparent to-[#D4A44C]"></span>
         <div class="text-center">
           <p class="font-display font-extrabold text-3xl sm:text-4xl text-[#78350F] leading-none">10.000+</p>
           <p class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#57534E] mt-1.5">
             Hơn 10.000 học viên tiến bộ vượt bậc
           </p>
         </div>
-        <span class="hidden sm:block h-px w-12 md:w-20 bg-gradient-to-l from-transparent to-[#FCD34D]"></span>
-      </div>
-    </div>
-
-    <!-- Dải ảnh chạy ngang cho Mobile / Tablet -->
-    <div class="lg:hidden relative z-10 my-7 overflow-hidden w-full py-2" aria-hidden="true">
-      <div class="hero-marquee-track flex w-max gap-4 px-2">
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 -rotate-2"><img src="images/ban-tu-van.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 rotate-2"><img src="images/hoatdongthilendai.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 -rotate-2"><img src="images/thuc-hanh-ic3.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 rotate-2"><img src="images/mma.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 -rotate-2"><img src="images/anh-bia.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 rotate-2"><img src="images/aoquocki.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 -rotate-2"><img src="images/chupvoibacho.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 rotate-2"><img src="images/ban-tu-van.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 -rotate-2"><img src="images/hoatdongthilendai.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 rotate-2"><img src="images/thuc-hanh-ic3.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 -rotate-2"><img src="images/mma.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 rotate-2"><img src="images/anh-bia.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 -rotate-2"><img src="images/aoquocki.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
-        <div class="w-44 sm:w-52 h-32 sm:h-36 shrink-0 rotate-2"><img src="images/chupvoibacho.jpg" alt=""
-            class="w-full h-full object-cover rounded-2xl border-4 border-white shadow-md bg-amber-50" /></div>
+        <span class="hidden sm:block h-px w-12 md:w-20 bg-gradient-to-l from-transparent to-[#D4A44C]"></span>
       </div>
     </div>
 
     <!-- Thẻ trắng bo góc lớn nổi ở trung tâm dưới (Chọn nhanh 3 khối học) -->
-    <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 mt-5 lg:mt-12">
+    <div class="relative z-20 max-w-4xl mx-auto px-3 sm:px-6 mt-6 sm:mt-8 lg:mt-11">
       <div
-        class="bg-white/95 backdrop-blur-md rounded-3xl border border-[#FDE68A]/90 shadow-[0_24px_60px_-15px_rgba(120,53,15,0.14)] overflow-hidden">
-        <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-amber-100">
+        class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-[#FDE68A]/90 shadow-[0_20px_50px_-15px_rgba(120,53,15,0.14)] overflow-hidden">
+        <div class="grid grid-cols-3 divide-x divide-amber-100">
           <!-- Khối 1: Tiểu học -->
           <a href="#chuong-trinh" onclick="switchProgramTab('tieu-hoc')"
-            class="group p-6 sm:p-7 text-center hover:bg-[#FFFBEB]/60 transition-colors flex flex-col items-center justify-center">
+            class="group p-2.5 py-3.5 sm:p-7 text-center hover:bg-[#FFFBEB]/60 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
-              class="inline-flex items-center px-4 py-1.5 rounded-full bg-red-50 text-[#DC2626] border border-red-200/80 font-display font-extrabold text-sm tracking-wide group-hover:bg-[#DC2626] group-hover:text-white transition-colors">
+              class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-red-50 text-[#DC2626] border border-red-200/80 font-display font-extrabold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#DC2626] group-hover:text-white transition-colors whitespace-nowrap">
               Tiểu học
             </span>
-            <p class="font-display font-bold text-base text-[#451A03] mt-3">Khối Tiểu học</p>
-            <p class="text-xs sm:text-[13px] text-[#57534E] mt-1 leading-relaxed">Luyện chữ đẹp &amp; Bồi dưỡng Lớp 1 –
-              5</p>
+            <p class="font-display font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối Tiểu học</p>
+            <p class="text-[10px] sm:text-[13px] text-[#57534E] mt-1 leading-snug sm:leading-relaxed">Luyện chữ &amp; Lớp 1–5</p>
           </a>
 
           <!-- Khối 2: THCS -->
           <a href="#chuong-trinh" onclick="switchProgramTab('van-hoa-6-9')"
-            class="group p-6 sm:p-7 text-center hover:bg-blue-50/40 transition-colors flex flex-col items-center justify-center">
+            class="group p-2.5 py-3.5 sm:p-7 text-center hover:bg-blue-50/40 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
-              class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-50 text-[#1E3A8A] border border-blue-200/80 font-display font-extrabold text-sm tracking-wide group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors">
+              class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-blue-50 text-[#1E3A8A] border border-blue-200/80 font-display font-extrabold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#1E3A8A] group-hover:text-white transition-colors whitespace-nowrap">
               THCS
             </span>
-            <p class="font-display font-bold text-base text-[#451A03] mt-3">Khối THCS</p>
-            <p class="text-xs sm:text-[13px] text-[#57534E] mt-1 leading-relaxed">Toán, Văn, Anh, KHTN Lớp 6 – 9</p>
+            <p class="font-display font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối THCS</p>
+            <p class="text-[10px] sm:text-[13px] text-[#57534E] mt-1 leading-snug sm:leading-relaxed">Toán, Văn, Anh, KHTN 6–9</p>
           </a>
 
           <!-- Khối 3: THPT -->
           <a href="#chuong-trinh" onclick="switchProgramTab('luyen-thi-thpt')"
-            class="group p-6 sm:p-7 text-center hover:bg-purple-50/40 transition-colors flex flex-col items-center justify-center">
+            class="group p-2.5 py-3.5 sm:p-7 text-center hover:bg-purple-50/40 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
-              class="inline-flex items-center px-4 py-1.5 rounded-full bg-purple-50 text-[#6D28D9] border border-purple-200/80 font-display font-extrabold text-sm tracking-wide group-hover:bg-[#6D28D9] group-hover:text-white transition-colors">
+              class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-purple-50 text-[#6D28D9] border border-purple-200/80 font-display font-extrabold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#6D28D9] group-hover:text-white transition-colors whitespace-nowrap">
               THPT
             </span>
-            <p class="font-display font-bold text-base text-[#451A03] mt-3">Khối THPT</p>
-            <p class="text-xs sm:text-[13px] text-[#57534E] mt-1 leading-relaxed">Bồi dưỡng 6 môn trọng tâm Lớp 10 – 12
-            </p>
+            <p class="font-display font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối THPT</p>
+            <p class="text-[10px] sm:text-[13px] text-[#57534E] mt-1 leading-snug sm:leading-relaxed">6 môn trọng tâm 10–12</p>
           </a>
         </div>
 
         <!-- Thanh chân thẻ: liên kết phụ & 3 điểm tin cậy -->
         <div
-          class="bg-[#FFFBEB]/80 border-t border-[#FDE68A]/70 px-5 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs">
-          <div class="flex flex-wrap items-center justify-center gap-2">
+          class="bg-[#FFFBEB]/80 border-t border-[#FDE68A]/70 px-3 py-2.5 sm:px-5 sm:py-3.5 flex flex-col md:flex-row items-center justify-between gap-2 sm:gap-3 text-[10.5px] sm:text-xs">
+          <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
             <a href="#chuong-trinh" onclick="switchProgramTab('luyen-chu')"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-[#FDE68A] text-[#78350F] font-bold hover:bg-amber-100 transition-colors">
+              class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white border border-[#FDE68A] text-[#78350F] font-bold hover:bg-amber-100 transition-colors">
               <i class="fa-solid fa-pen-nib text-[#F97316]"></i>
               <span>Luyện chữ đẹp</span>
             </a>
             <a href="#chuong-trinh" onclick="switchProgramTab('nang-khieu-ic3')"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-emerald-200 text-[#43A047] font-bold hover:bg-emerald-50 transition-colors">
+              class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white border border-emerald-200 text-[#43A047] font-bold hover:bg-emerald-50 transition-colors">
               <i class="fa-solid fa-laptop-code"></i>
               <span>Năng khiếu &amp; IC3</span>
             </a>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[#57534E] font-medium">
-            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-[#43A047]"></i> Sĩ số
-              nhỏ</span>
-            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-[#43A047]"></i> Test
-              đầu vào miễn phí</span>
-            <span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-[#43A047]"></i> Đồng
-              bộ App ABC</span>
+          <div class="flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4 gap-y-1 text-[#57534E] font-medium">
+            <span class="inline-flex items-center gap-1"><i class="fa-solid fa-circle-check text-[#43A047]"></i> Sĩ số nhỏ</span>
+            <span class="inline-flex items-center gap-1"><i class="fa-solid fa-circle-check text-[#43A047]"></i> Test miễn phí</span>
+            <span class="inline-flex items-center gap-1"><i class="fa-solid fa-circle-check text-[#43A047]"></i> App ABC</span>
           </div>
         </div>
       </div>
@@ -1986,6 +2023,52 @@
 
     <!-- Cụm nút nổi góc dưới bên phải -->
     <div class="flex flex-col items-end gap-2.5">
+      <!-- Nút Quyển Sổ Vàng mini cạnh nút Zalo (ảnh ló góc nhỏ, rê chuột đẩy ảnh lên; Mobile/iPad tự đẩy nhẹ) -->
+      <button type="button" onclick="openHonorBook()" aria-label="Mở Sổ Vàng Giáo viên tiêu biểu" title="Sổ Vàng Giáo viên tiêu biểu"
+        class="group flex items-center cursor-pointer pt-3">
+        <!-- Quyển sách mini + 3 ảnh Polaroid ló góc, đẩy lên khi rê chuột (PC) hoặc tự đẩy nhịp (Mobile/iPad) -->
+        <span class="relative inline-flex items-center justify-center w-[54px] h-[64px]">
+          <!-- Ảnh Polaroid 1 (trái trên) -->
+          <span aria-hidden="true"
+            class="mini-book-photo-1 absolute top-0.5 left-1 w-7 h-6 bg-white p-[1.5px] pb-[3px] rounded-[3px] shadow border border-amber-100 -rotate-12 transition-all duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-4 group-hover:-translate-x-2.5 group-hover:-rotate-[22deg]">
+            <img src="images/lop-hoc.jpg" alt="" class="w-full h-full object-cover rounded-[1px]" />
+          </span>
+          <!-- Ảnh Polaroid 2 (giữa trên) -->
+          <span aria-hidden="true"
+            class="mini-book-photo-2 absolute top-0 left-1/2 -translate-x-1/2 w-7 h-6 bg-white p-[1.5px] pb-[3px] rounded-[3px] shadow border border-amber-100 rotate-3 transition-all duration-500 delay-75 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-5 group-hover:rotate-6">
+            <img src="images/covua.jpg" alt="" class="w-full h-full object-cover rounded-[1px]" />
+          </span>
+          <!-- Ảnh Polaroid 3 (phải trên) -->
+          <span aria-hidden="true"
+            class="mini-book-photo-3 absolute top-1.5 right-0.5 w-6 h-6 bg-white p-[1.5px] pb-[3px] rounded-[3px] shadow border border-amber-100 rotate-12 transition-all duration-500 delay-100 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-3.5 group-hover:translate-x-2.5 group-hover:rotate-[24deg]">
+            <img src="images/ren-chu.jpg" alt="" class="w-full h-full object-cover rounded-[1px]" />
+          </span>
+
+          <!-- Bìa quyển sách mini -->
+          <span
+            class="relative z-10 w-[50px] h-[60px] rounded-r-lg rounded-l-[3px] border border-[#D4A44C] overflow-hidden flex -rotate-3 group-hover:rotate-0 group-hover:scale-105 transition-all duration-300"
+            style="background: linear-gradient(145deg, #FFFDF4 0%, #FDF2CF 55%, #F6DE9B 100%); box-shadow: 0 10px 22px -6px rgba(120,53,15,0.38), 2px 3px 0 0 #E5D5B5, 3px 4px 0 0 #C9963B;">
+            <!-- Gáy sách vàng -->
+            <span class="w-[6px] shrink-0 border-r border-[#C9963B]/50"
+              style="background: linear-gradient(90deg, #B8801A 0%, #F4CA5E 50%, #9E6B12 100%);"></span>
+            <!-- Mặt bìa sách mini -->
+            <span class="relative flex-1 flex flex-col items-center justify-center px-1 pb-2 text-center">
+              <span class="w-4 h-4 rounded-full bg-white/95 border border-[#F3C969] flex items-center justify-center mb-0.5 shadow-2xs">
+                <img src="images/logo.jpg" alt="" class="w-3 h-3 rounded-full object-contain" />
+              </span>
+              <span class="text-[6.5px] font-display font-extrabold leading-[1.1] text-[#8A4B08] tracking-tight">Sổ Vàng</span>
+              <span class="text-[5.5px] font-bold text-[#B45309] mt-0.5">ABC</span>
+              <!-- Sóng vàng chân bìa -->
+              <span class="absolute inset-x-0 bottom-0 h-2 bg-gradient-to-r from-[#F2BE38] via-[#F7D774] to-[#E39D1E]"></span>
+              <!-- Huy hiệu tròn nhỏ + ruy-băng đỏ -->
+              <span class="absolute right-0.5 bottom-0.5 w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#FDE68A] to-[#C88412] border border-white flex items-center justify-center shadow-xs">
+                <i class="fa-solid fa-star text-[6px] text-[#78350F]"></i>
+              </span>
+            </span>
+          </span>
+        </span>
+      </button>
+
       <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
         aria-label="Nhắn tin Zalo trực tiếp với Trung Tâm ABC" class="group flex items-center gap-2.5">
         <span
@@ -2088,6 +2171,56 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL SỔ VÀNG LẬT TRANG: GIÁO VIÊN TIÊU BIỂU ==================== -->
+  <div id="honor-book-modal"
+    class="fixed inset-0 z-[96] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-4">
+    <div id="honor-book-page-frame"
+      class="book-page-flip relative max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-3xl border-2 border-[#F3D282] shadow-2xl p-5 sm:p-7"
+      style="background: linear-gradient(180deg, #FFFDF5 0%, #FFF9E6 100%);">
+
+      <button type="button" onclick="closeHonorBook()" aria-label="Đóng Sổ Vàng" title="Đóng sách"
+        class="sticky top-0 float-right z-20 w-9 h-9 rounded-full bg-white hover:bg-amber-100 text-[#78350F] border border-amber-200 shadow-sm flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark text-base"></i>
+      </button>
+
+      <!-- Đầu trang sách -->
+      <div class="text-center max-w-md mx-auto mb-5 sm:mb-6 clear-none">
+        <div class="inline-flex items-center justify-center gap-2 text-[#D99B26] mb-1">
+          <i class="fa-solid fa-leaf -scale-x-100 text-sm"></i>
+          <i class="fa-solid fa-trophy text-2xl text-[#E6A21E] drop-shadow-xs"></i>
+          <i class="fa-solid fa-leaf text-sm"></i>
+        </div>
+        <h3 class="font-display font-extrabold text-xl sm:text-2xl text-[#5C2D0C]">
+          Đội ngũ giáo viên tiêu biểu
+        </h3>
+        <p class="text-xs sm:text-sm text-[#78350F]/85 mt-1 leading-relaxed">
+          Mỗi thầy cô là một tấm gương sáng, lan tỏa tri thức và yêu thương đến học sinh.
+        </p>
+        <div class="mt-2.5 flex items-center justify-center gap-2">
+          <span class="h-px w-14 bg-gradient-to-r from-transparent to-[#E6B84C]"></span>
+          <i class="fa-solid fa-star text-[#E6A21E] text-xs"></i>
+          <span class="h-px w-14 bg-gradient-to-l from-transparent to-[#E6B84C]"></span>
+        </div>
+      </div>
+
+      <!-- Lưới 4 giáo viên mỗi trang (2x2) -->
+      <div id="honor-book-grid" class="grid grid-cols-2 gap-3 sm:gap-4"></div>
+
+      <!-- Thanh lật trang -->
+      <div id="honor-book-pagination" class="mt-5 pt-4 border-t border-amber-200/70 flex items-center justify-center gap-4">
+        <button type="button" id="honor-book-prev" onclick="turnHonorBookPage(-1)" aria-label="Trang trước"
+          class="w-9 h-9 rounded-full bg-white hover:bg-amber-500 text-[#78350F] hover:text-white border border-amber-300 shadow-sm flex items-center justify-center transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+        </button>
+        <div id="honor-book-dots" class="flex items-center gap-2"></div>
+        <button type="button" id="honor-book-next" onclick="turnHonorBookPage(1)" aria-label="Trang sau"
+          class="w-9 h-9 rounded-full bg-white hover:bg-amber-500 text-[#78350F] hover:text-white border border-amber-300 shadow-sm flex items-center justify-center transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL BÀI VIẾT QUẢNG CÁO / THÔNG BÁO SỰ KIỆN SẮP DIỄN RA ==================== -->
   <div id="announcement-modal"
     class="fixed inset-0 z-[95] hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
@@ -2110,7 +2243,7 @@
   <script src="js/data/home.data.js?v=20261226g"></script>
   <script src="js/modules/lead.module.js?v=20261225c"></script>
   <script src="js/modules/news.module.js?v=20261226e"></script>
-  <script src="js/modules/teachers.module.js?v=20261226a"></script>
+  <script src="js/modules/teachers.module.js?v=20261227i"></script>
   <script src="js/modules/students.module.js?v=20261227a"></script>
   <script src="js/modules/announcements.module.js?v=20261227c"></script>
   <script src="js/modules/chatbox.module.js?v=20261226g"></script>
