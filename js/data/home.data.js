@@ -9,7 +9,7 @@ const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbytKX5aUU9Iz8
 const programData = {
        'luyen-chu': {
         badge: 'Chuẩn Bộ GD&ĐT • Thế mạnh truyền thống ABC',
-        badgeClass: 'bg-amber-100 text-[#78350F] border-amber-200',
+        badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border-[#FED7AA]',
         title: 'Luyện Chữ Đẹp & Củng Cố Kiến Thức',
         description: 'Không chỉ rèn chữ đẹp, chương trình còn kết hợp củng cố Tiếng Việt và Toán để con viết đúng, làm bài cẩn thận và tự tin hơn.',
         outcomes: [
@@ -27,7 +27,7 @@ const programData = {
 
            'tieu-hoc': {
         badge: 'Lớp 1 – Lớp 5 • Trung Tâm ABC',
-        badgeClass: 'bg-orange-100 text-[#EA580C] border-orange-200',
+        badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border-[#FED7AA]',
         title: 'Bồi Dưỡng Kiến Thức Tiểu Học (Lớp 1 – 5)',
         description: 'Chắc nền tảng đọc – viết – tính toán, giữ vở sạch đẹp và hình thành thói quen tự học theo từng khối lớp.',
         outcomes: [
@@ -46,7 +46,7 @@ const programData = {
     },
     'van-hoa-6-9': {
         badge: 'Chuẩn GDPT mới • Kèm sát 1-1',
-        badgeClass: 'bg-blue-50 text-[#1A73E8] border-blue-200',
+        badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border-[#FED7AA]',
         title: 'Bồi Dưỡng Văn Hóa THCS (Lớp 6 – 9)',
         description: 'Vững kiến thức Toán, Ngữ Văn, Tiếng Anh và KHTN; rèn tư duy giải bài và bứt phá điểm số theo từng khối lớp.',
         outcomes: [
@@ -67,7 +67,7 @@ const programData = {
 
         'luyen-thi-thpt': {
         badge: 'Lớp 10 – 12 • Thi THPT',
-        badgeClass: 'bg-orange-50 text-[#EA580C] border-orange-200',
+        badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border-[#FED7AA]',
         title: 'Bồi Dưỡng THPT (Lớp 10 – 12)',
         description: 'Vững 6 môn trọng tâm (Toán, Anh, Văn, Lý, Hóa, Sinh) và tự tin chinh phục kỳ thi THPT.',
         outcomes: [
@@ -86,7 +86,7 @@ const programData = {
     },
     'nang-khieu-ic3': {
         badge: 'Phát triển toàn diện • Thể chất – Tư duy – Nghệ thuật – Số hóa',
-        badgeClass: 'bg-emerald-50 text-[#43A047] border-emerald-200',
+        badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border-[#FED7AA]',
         title: 'Các Bộ Môn Năng Khiếu & Kỹ Năng Phát Triển Toàn Diện',
         description: 'Ba/Mẹ hãy chọn từng bộ môn năng khiếu bên dưới để xem chi tiết chương trình huấn luyện, hình ảnh lớp học và lịch khai giảng.',
         defaultSubKey: 'co-vua',
@@ -180,15 +180,15 @@ const programData = {
 const newsCategoryMeta = {
     'su-kien': {
         label: 'Sự kiện & Cuộc thi',
-        badgeClass: 'bg-orange-100 text-[#EA580C]'
+        badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA]'
     },
     'khai-giang': {
         label: 'Lịch khai giảng',
-        badgeClass: 'bg-blue-100 text-[#1A73E8]'
+        badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA]'
     },
     'chia-se': {
         label: 'Góc chia sẻ',
-        badgeClass: 'bg-emerald-100 text-[#43A047]'
+        badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA]'
     }
 };
 

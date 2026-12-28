@@ -202,19 +202,19 @@ function renderProgramCardHTML(data, subTabsHtml = '') {
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-0.5">
-              <div class="bg-[#FFFBEB]/90 p-3 sm:p-4 rounded-2xl border border-[#FDE68A]">
-                <p class="text-[11px] font-extrabold text-[#78350F] uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fa-regular fa-clock text-[#F97316]"></i>
+              <div class="bg-[#FFFDF7] p-3 sm:p-4 rounded-2xl border border-[#F3E8D2]">
+                <p class="text-[11px] font-bold text-[#78350F] uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-regular fa-clock text-[#EA580C]"></i>
                   <span>Lịch học</span>
                 </p>
                 ${formatProgramDurationHTML(data.duration)}
               </div>
-              <div class="bg-blue-50/60 p-3 sm:p-4 rounded-2xl border border-blue-200/75 flex flex-col">
-                <p class="text-[11px] font-extrabold text-[#1E3A8A] uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fa-solid fa-book text-[#1A73E8]"></i>
+              <div class="bg-[#FFFDF7] p-3 sm:p-4 rounded-2xl border border-[#F3E8D2] flex flex-col">
+                <p class="text-[11px] font-bold text-[#78350F] uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-solid fa-book text-[#EA580C]"></i>
                   <span>Giáo trình &amp; Học liệu</span>
                 </p>
-                <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-1.5 leading-snug">${escapeHtml(data.curriculum)}</p>
+                <p class="text-xs sm:text-sm font-medium text-[#475569] mt-1.5 leading-snug">${escapeHtml(data.curriculum)}</p>
               </div>
             </div>
 

@@ -2,15 +2,15 @@
 const ARTICLE_CATEGORY_META = {
   'su-kien': {
     label: 'Sự kiện & Cuộc thi',
-    badgeClass: 'bg-orange-100 text-[#EA580C]'
+    badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA]'
   },
   'khai-giang': {
     label: 'Lịch khai giảng',
-    badgeClass: 'bg-blue-100 text-[#1A73E8]'
+    badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA]'
   },
   'chia-se': {
     label: 'Góc chia sẻ',
-    badgeClass: 'bg-emerald-100 text-[#43A047]'
+    badgeClass: 'bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA]'
   }
 };
 

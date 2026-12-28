@@ -3,27 +3,27 @@ function mapTeacherTheme(category) {
     if (category === 'van-hoa') {
         return {
             badgeClass: 'bg-[#78350F] text-white',
-            themeColor: 'text-[#1A73E8]',
-            boxBg: 'bg-blue-50/70 border-blue-100 text-slate-800',
-            icon: 'fa-solid fa-book-open text-[#1A73E8]',
-            fallbackImg: 'https://placehold.co/600x450/1A73E8/FFFFFF?text=Giao+Vien+Van+Hoa+ABC'
+            themeColor: 'text-[#9A3412]',
+            boxBg: 'bg-[#FFFDF7] border-[#F3E8D2] text-[#451A03]',
+            icon: 'fa-solid fa-book-open text-[#EA580C]',
+            fallbackImg: 'https://placehold.co/600x450/78350F/FFFFFF?text=Giao+Vien+Van+Hoa+ABC'
         };
     }
     if (category === 'nang-khieu') {
         return {
-            badgeClass: 'bg-[#43A047] text-white',
-            themeColor: 'text-[#43A047]',
-            boxBg: 'bg-emerald-50/70 border-emerald-100 text-slate-800',
-            icon: 'fa-solid fa-trophy text-[#43A047]',
-            fallbackImg: 'https://placehold.co/600x450/43A047/FFFFFF?text=Giao+Vien+Nang+Khieu+ABC'
+            badgeClass: 'bg-[#78350F] text-white',
+            themeColor: 'text-[#9A3412]',
+            boxBg: 'bg-[#FFFDF7] border-[#F3E8D2] text-[#451A03]',
+            icon: 'fa-solid fa-trophy text-[#EA580C]',
+            fallbackImg: 'https://placehold.co/600x450/78350F/FFFFFF?text=Giao+Vien+Nang+Khieu+ABC'
         };
     }
     return {
-        badgeClass: 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white',
-        themeColor: 'text-[#F97316]',
-        boxBg: 'bg-[#FFFBEB] border-amber-100 text-amber-950',
-        icon: 'fa-solid fa-graduation-cap text-[#F97316]',
-        fallbackImg: 'https://placehold.co/600x450/F97316/FFFFFF?text=Giao+Vien+Tieu+Hoc+ABC'
+        badgeClass: 'bg-[#78350F] text-white',
+        themeColor: 'text-[#9A3412]',
+        boxBg: 'bg-[#FFFDF7] border-[#F3E8D2] text-[#451A03]',
+        icon: 'fa-solid fa-graduation-cap text-[#EA580C]',
+        fallbackImg: 'https://placehold.co/600x450/78350F/FFFFFF?text=Giao+Vien+Tieu+Hoc+ABC'
     };
 }
 
