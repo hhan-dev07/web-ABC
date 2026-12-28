@@ -18,7 +18,7 @@ const programData = {
             'Toán học: Vững cộng – trừ – nhân – chia, giải toán có lời văn & trình bày rõ ràng.',
             'Rèn nề nếp: Hình thành tính kiên trì, cẩn thận và chủ động khi làm bài.'
         ],
-        duration: 'T2–T6: 08:00–10:00, 15:00–17:00<br>T2–T4–T6: 18:00–19:30, 19:30–21:00<br>T3–T5–T7: 18:00–19:30, 19:30–21:00<br>T7–CN: 08:00–10:00, 15:00–17:00',
+        duration: 'Tất cả các ngày trong tuần',
         curriculum: 'Bộ vở luyện nét chuẩn Sư phạm ABC & Bút máy ngòi mài thanh đậm',
         image: 'images/ren-chu.jpg',
         fallbackImg: 'https://placehold.co/700x500/78350F/FFFFFF?text=Luyen+Chu+Dep+ABC',
@@ -37,9 +37,9 @@ const programData = {
             'Toán học: Vững phép tính, giải toán có lời văn, bồi dưỡng khá – giỏi & hỗ trợ mất gốc.',
             'Đồng hành 1-1: Sửa lỗi ngay trên lớp, theo dõi tiến bộ liên tục.'
         ],
-        duration: 'Các ngày trong tuần & cuối tuần',
+        duration: 'Tất cả các ngày trong tuần',
         curriculum: 'Giáo án Lớp 1–5 & phiếu ôn tập phân hóa ABC',
-        schedule: 'Ca chiều tối trong tuần hoặc cuối tuần tiện đưa đón',
+        schedule: 'Tất cả các ngày trong tuần',
         image: 'images/lop-hoc.jpg',
         fallbackImg: 'https://placehold.co/700x500/EA580C/FFFFFF?text=Tieu+Hoc+ABC',
         chatTag: 'Bồi dưỡng kiến thức Tiểu học (Lớp 1 – 5)'
@@ -57,8 +57,9 @@ const programData = {
         ],
         duration: 'Tất cả các ngày trong tuần',
         curriculum: 'Tài liệu biên soạn ABC bám sát SGK mới & đề thi các quận',
-        schedule: 'Ca tối T2–CN (18:00–19:30 | 19:30–21:00) & lớp tăng cường cuối tuần',
-        image: 'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=800&q=80',
+        schedule: 'Tất cả các ngày trong tuần',
+        image: 'images/THCS.jpg',
+        fullFrame: true,
         fallbackImg: 'https://placehold.co/700x500/1A73E8/FFFFFF?text=Boi+Duong+THCS+6-9',
         chatTag: 'Văn hóa THCS (Lớp 6 – 9)'
     },
@@ -77,8 +78,9 @@ const programData = {
         ],
         duration: 'Tất cả các ngày trong tuần',
         curriculum: 'Bộ chuyên đề luyện thi THPT Trung Tâm ABC & Ngân hàng đề chuẩn hóa',
-        schedule: 'Ca tối T2–T6 (19:00–20:30) & Chiều Thứ 7 – Chủ Nhật (14:00–17:00)',
-        image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80',
+        schedule: 'Tất cả các ngày trong tuần',
+        image: 'images/THPT.jpg',
+        fullFrame: true,
         fallbackImg: 'https://placehold.co/700x500/EA580C/FFFFFF?text=Luyen+Thi+THPT+10-12',
         chatTag: 'Luyện thi THPT 10 – 12'
     },
@@ -98,9 +100,9 @@ const programData = {
                     'Rèn luyện khả năng quan sát đa chiều, tính toán trước nhiều nước đi và kiểm soát cảm xúc.',
                     'Cơ hội tham gia giao lưu cọ xát và thi đấu các giải Cờ vua học đường cấp Quận/Thành phố.'
                 ],
-                duration: 'từ thứ 2 đến chủ nhật hàng tuần',
+                duration: 'Tất cả các ngày trong tuần',
                 curriculum: 'Giáo trình Cờ vua thiếu nhi chuẩn Liên đoàn Cờ Việt Nam',
-                schedule: 'Sáng/Chiều Thứ 7 – Chủ Nhật (08:30–10:00 hoặc 15:30–17:00)',
+                schedule: 'Tất cả các ngày trong tuần',
                 image: 'images/covua.jpg',
                 fallbackImg: 'https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&w=700&q=80',
                 chatTag: 'Năng khiếu - Cờ vua'
@@ -114,9 +116,9 @@ const programData = {
                     'Trang bị kỹ năng thoát hiểm, tự vệ an toàn trong các tình huống thực tế.',
                     'Xây dựng tác phong lễ phép, tính kỷ luật và tinh thần vượt khó kiên cường.'
                 ],
-                duration: 'từ thứ 2 đến chủ nhật hàng tuần',
+                duration: 'Tất cả các ngày trong tuần',
                 curriculum: 'Giáo án huấn luyện Võ thuật thiếu nhi chuẩn Quốc gia',
-                schedule: 'Tối Thứ 3 – Thứ 5 (18:00–19:30) hoặc Sáng Thứ 7 – Chủ Nhật',
+                schedule: 'Tất cả các ngày trong tuần',
                 image: 'images/vo-thuat.jpg',
                 fallbackImg: 'https://placehold.co/700x500/43A047/FFFFFF?text=Lop+Vo+Thuat+ABC',
                 chatTag: 'Năng khiếu - Võ thuật'
@@ -130,9 +132,9 @@ const programData = {
                     'Phát triển khả năng quan sát tinh tế, sự khéo léo của đôi tay và tư duy sáng tạo độc lập.',
                     'Hoàn thiện các tác phẩm trưng bày triển lãm cuối khóa và lưu giữ hồ sơ nghệ thuật cá nhân.'
                 ],
-                duration:'từ thứ 2 đến chủ nhật hàng tuần',
+                duration: 'Tất cả các ngày trong tuần',
                 curriculum: 'Giáo trình Mỹ thuật sáng tạo thiếu nhi theo từng độ tuổi',
-                schedule: 'Sáng/Chiều Thứ 7 – Chủ Nhật (09:00–10:30 hoặc 14:00–15:30)',
+                schedule: 'Tất cả các ngày trong tuần',
                 image: 'images/mithuat.jpg',
                 fallbackImg: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80',
                 chatTag: 'Năng khiếu - Hội họa'
@@ -146,9 +148,9 @@ const programData = {
                     'Nắm vững kỹ thuật di chuyển, đấm – đá cơ bản an toàn với dụng cụ bảo hộ đạt chuẩn.',
                     'Giúp học sinh năng động, tự tin, giảm thời gian sử dụng thiết bị điện tử.'
                 ],
-                duration:'từ thứ 2 đến chủ nhật hàng tuần',
+                duration: 'Tất cả các ngày trong tuần',
                 curriculum: 'Giáo án thể lực & Kickboxing trẻ em chuẩn an toàn học đường',
-                schedule: 'Tối Thứ 2 – Thứ 4 (18:00–19:30) hoặc Chiều Thứ 7 – Chủ Nhật',
+                schedule: 'Tất cả các ngày trong tuần',
                 image: 'images/mma.jpg',
                 fallbackImg: 'https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=700&q=80',
                 chatTag: 'Năng khiếu - Kickboxing'
@@ -162,9 +164,9 @@ const programData = {
                     'Hiểu biết về an toàn Internet, bảo mật thông tin và kỹ năng công dân số văn minh.',
                     'Ôn luyện sát đề thi thật, tự tin chinh phục chứng chỉ Quốc tế IC3 có giá trị vô thời hạn.'
                 ],
-                duration: 'từ thứ 2 đến chủ nhật hàng tuần',
+                duration: 'Tất cả các ngày trong tuần',
                 curriculum: 'Giáo trình IC3 Spark & IC3 GS6 chuẩn Certiport (Hoa Kỳ)',
-                schedule: 'Sáng/Chiều Thứ 7 – Chủ Nhật hoặc Tối T3–T5 (18:00–19:30)',
+                schedule: 'Tất cả các ngày trong tuần',
                 image: 'images/tinhoc.jpg',
                 fallbackImg: 'https://placehold.co/700x500/1A73E8/FFFFFF?text=Tin+Hoc+Quoc+Te+IC3',
                 chatTag: 'Năng khiếu - Tin học IC3'

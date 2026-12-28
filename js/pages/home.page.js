@@ -110,12 +110,29 @@ function renderProgramCardHTML(data, subTabsHtml = '') {
     const safeImg = escapeAttrUrl(data.image);
     const safeFallback = escapeAttrUrl(data.fallbackImg);
     const safeTitle = escapeHtml(data.title);
+    const isFullFrame = Boolean(data.fullFrame);
 
-    return `
-        <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-7 min-w-0 p-4 sm:p-7 lg:p-9 space-y-4 sm:space-y-5">
-            ${subTabsHtml}
-            <!-- Mobile/Tablet: Ảnh bên trái + thông tin bên phải gọn gàng -->
+    const mobileMediaHtml = isFullFrame
+        ? `
+            <div class="lg:hidden space-y-3">
+              <div class="w-full rounded-2xl overflow-hidden bg-amber-50/70 border border-amber-200/80 shadow-sm">
+                <img src="${safeImg}" onerror="this.onerror=null;this.src='${safeFallback}';" alt="${safeTitle}" class="w-full h-auto object-contain" />
+              </div>
+              <div class="space-y-1.5">
+                <span class="inline-block px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border text-[11px] sm:text-xs font-bold leading-snug ${data.badgeClass || 'bg-emerald-50 text-[#43A047] border-emerald-200'}">
+                  ${escapeHtml(data.badge || 'Chương trình Năng khiếu Trung Tâm ABC')}
+                </span>
+                <h3 class="font-display font-extrabold text-lg sm:text-2xl text-[#451A03] leading-snug">${safeTitle}</h3>
+              </div>
+            </div>
+            <div class="hidden lg:block space-y-2.5">
+              <span class="inline-block px-3 py-1 rounded-full border text-xs font-bold leading-snug ${data.badgeClass || 'bg-emerald-50 text-[#43A047] border-emerald-200'}">
+                ${escapeHtml(data.badge || 'Chương trình Năng khiếu Trung Tâm ABC')}
+              </span>
+              <h3 class="font-display font-extrabold text-3xl text-[#451A03] leading-snug">${safeTitle}</h3>
+            </div>
+        `
+        : `
             <div class="flex items-start gap-3.5 sm:gap-4 lg:block space-y-0 lg:space-y-2.5">
               <div class="lg:hidden relative w-28 h-28 sm:w-36 sm:h-28 shrink-0 rounded-2xl overflow-hidden bg-amber-50 border border-amber-200/80 shadow-sm">
                 <img src="${safeImg}" onerror="this.onerror=null;this.src='${safeFallback}';" alt="${safeTitle}" class="w-full h-full object-cover object-top" />
@@ -127,6 +144,49 @@ function renderProgramCardHTML(data, subTabsHtml = '') {
                 <h3 class="font-display font-extrabold text-lg sm:text-2xl lg:text-3xl text-[#451A03] leading-snug">${safeTitle}</h3>
               </div>
             </div>
+        `;
+
+    const desktopMediaHtml = isFullFrame
+        ? `
+          <div class="hidden lg:flex lg:col-span-5 min-w-0 bg-gradient-to-br from-[#FFFBEB] via-amber-50/70 to-orange-50/40 p-5 flex-col justify-between gap-4 border-l border-amber-100">
+            <div class="flex-1 flex items-center justify-center">
+              <img src="${safeImg}" onerror="this.onerror=null;this.src='${safeFallback}';" alt="${safeTitle}" class="w-full h-auto max-h-[420px] object-contain rounded-2xl shadow-md border border-amber-200/80 bg-white" />
+            </div>
+            <div class="bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-amber-100">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#F97316] flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-xs text-[#451A03]">Đồng bộ tiến độ trên App ABC Learning Hub</p>
+                  <p class="text-[11px] text-slate-500">Cập nhật điểm danh, bài viết mẫu &amp; nhận xét của giáo viên sau mỗi tháng</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+        : `
+          <div class="hidden lg:block lg:col-span-5 min-w-0 bg-amber-50 relative min-h-[280px]">
+            <img src="${safeImg}" onerror="this.onerror=null;this.src='${safeFallback}';" alt="${safeTitle}" class="w-full h-full object-cover" />
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-amber-100">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#F97316] flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+                </div>
+                <div>
+                  <p class="font-bold text-xs text-[#451A03]">Đồng bộ tiến độ trên App ABC Learning Hub</p>
+                  <p class="text-[11px] text-slate-500">Cập nhật điểm danh, bài viết mẫu &amp; nhận xét của giáo viên sau mỗi tháng</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+    return `
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7 min-w-0 p-4 sm:p-7 lg:p-9 space-y-4 sm:space-y-5">
+            ${subTabsHtml}
+            ${mobileMediaHtml}
 
             <p class="text-slate-700 text-xs sm:text-[15px] leading-relaxed bg-red-50/45 border-l-4 border-[#DC2626] rounded-r-xl px-3.5 py-2 sm:px-4 sm:py-2.5">${escapeHtml(data.description)}</p>
 
@@ -173,20 +233,7 @@ function renderProgramCardHTML(data, subTabsHtml = '') {
           </div>
 
           <!-- Desktop: Ảnh lớn bên phải -->
-          <div class="hidden lg:block lg:col-span-5 min-w-0 bg-amber-50 relative min-h-[280px]">
-            <img src="${safeImg}" onerror="this.onerror=null;this.src='${safeFallback}';" alt="${safeTitle}" class="w-full h-full object-cover" />
-            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-amber-100">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#F97316] flex items-center justify-center shrink-0">
-                  <i class="fa-solid fa-mobile-screen-button text-lg"></i>
-                </div>
-                <div>
-                  <p class="font-bold text-xs text-[#451A03]">Đồng bộ tiến độ trên App ABC Learning Hub</p>
-                  <p class="text-[11px] text-slate-500">Cập nhật điểm danh, bài viết mẫu &amp; nhận xét của giáo viên sau mỗi tháng</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          ${desktopMediaHtml}
         </div>
       `;
 }
