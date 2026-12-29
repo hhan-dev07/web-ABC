@@ -24,18 +24,34 @@ const LEAD_CSV_HEADERS = [
   'Ngày đăng ký'
 ];
 
+let lastLeadSubmitAt = 0;
+let lastLeadPhone = '';
+const LEAD_COOLDOWN_MS = 25000;
+
 export const LeadsAPI = {
   async submit({ parentName, parentPhone, program, source }) {
     if (!supabaseClient) return unavailableResult();
 
-    return await supabaseClient
+    const now = Date.now();
+    const phoneKey = String(parentPhone || '').trim();
+    if (phoneKey && phoneKey === lastLeadPhone && (now - lastLeadSubmitAt) < LEAD_COOLDOWN_MS) {
+      return { data: null, error: null, deduplicated: true };
+    }
+
+    const res = await supabaseClient
       .from('leads')
       .insert([{
         parent_name: String(parentName || '').trim(),
-        parent_phone: String(parentPhone || '').trim(),
+        parent_phone: phoneKey,
         program: String(program || 'Đăng ký tư vấn').trim() || 'Đăng ký tư vấn',
         source: String(source || 'Form Đăng Ký Website').trim() || 'Form Đăng Ký Website'
       }]);
+
+    if (!res.error) {
+      lastLeadSubmitAt = now;
+      lastLeadPhone = phoneKey;
+    }
+    return res;
   },
 
   async getAll(status = 'all') {
