@@ -180,7 +180,7 @@ export function resetChat() {
       { action: 'faq_1', label: 'Các môn đào tạo tại ABC' },
       { action: 'faq_3', label: 'Kiểm tra năng lực đầu vào' },
       { action: 'faq_4', label: 'Lịch học & Lớp cuối tuần' },
-      { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
+      { action: 'show_all_faq', label: 'Xem các câu hỏi thường gặp' }
     ]
   );
 }
@@ -189,7 +189,7 @@ function handleChatAction(action, label) {
   appendUserMessage(label);
 
   window.setTimeout(() => {
-    if (action === 'show_all_10') {
+    if (action === 'show_all_faq') {
       showAllFaqMenu();
       return;
     }
@@ -206,7 +206,7 @@ function handleChatAction(action, label) {
         `${matchedFaq.answer}<br><br><span class="text-xs text-slate-500">Ba/Mẹ có thể để lại SĐT/Zalo bên dưới hoặc nhắn trực tiếp Zalo trung tâm để được tư vấn nhanh ạ!</span>`,
         [
           { action: 'open_lead_form', label: 'Đăng ký học ngay' },
-          { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
+          { action: 'show_all_faq', label: 'Xem các câu hỏi thường gặp' }
         ]
       );
       if (action === 'faq_3') {
@@ -268,7 +268,7 @@ function handleTextSubmission(text) {
     window.setTimeout(() => {
       appendBotMessage(
         `Cảm ơn Ba/Mẹ đã để lại số <strong>${escapeHtml(normalizedPhone)}</strong>! Ba/Mẹ điền thêm Tên bên dưới để hệ thống lưu phiếu tư vấn chính thức cho Thầy Minh nhé:`,
-        [{ action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }]
+        [{ action: 'show_all_faq', label: 'Xem các câu hỏi thường gặp' }]
       );
       appendInlineLeadForm(`SĐT ${normalizedPhone}`);
       const forms = chatMessagesEl?.querySelectorAll('form');
@@ -288,7 +288,7 @@ function handleTextSubmission(text) {
     window.setTimeout(() => {
       appendBotMessage(foundFaq.answer, [
         { action: 'open_lead_form', label: 'Đăng ký học ngay' },
-        { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
+        { action: 'show_all_faq', label: 'Xem các câu hỏi thường gặp' }
       ]);
     }, 260);
     return;
@@ -308,7 +308,7 @@ function handleTextSubmission(text) {
     appendBotMessage(
       'Dạ Thầy đã nhận được câu hỏi của Ba/Mẹ! Để tư vấn chính xác nhất cho bé, Ba/Mẹ có thể chọn nhanh trong danh sách <strong>các câu hỏi thường gặp</strong> bên dưới hoặc để lại <strong>Số điện thoại/Zalo</strong> để Thầy Minh hỗ trợ trực tiếp nhé:',
       [
-        { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' },
+        { action: 'show_all_faq', label: 'Xem các câu hỏi thường gặp' },
         { action: 'open_lead_form', label: 'Đăng ký học ngay' }
       ]
     );

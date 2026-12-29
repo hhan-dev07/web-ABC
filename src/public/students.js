@@ -162,8 +162,7 @@ export function openStudentDetail(studentId) {
     </div>
   `;
 
-  openModal(studentModalEl);
-  document.body.style.overflow = 'hidden';
+  openModal(studentModalEl, { lockScroll: true });
   animateModalOpen(studentModalEl);
 }
 
@@ -171,8 +170,7 @@ export function closeStudentDetail() {
   if (!studentModalEl || studentModalEl.classList.contains('hidden')) return;
   const body = document.getElementById('student-detail-body');
   if (body) body.innerHTML = '';
-  closeModal(studentModalEl);
-  document.body.style.overflow = '';
+  closeModal(studentModalEl, { unlockScroll: true });
 }
 
 async function fetchTopStudents() {

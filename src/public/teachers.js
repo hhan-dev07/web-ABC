@@ -54,8 +54,8 @@ export function renderTeachersGrid() {
 
   if (filtered.length === 0) {
     grid.innerHTML = `
-      <div class="w-full shrink-0 text-center py-10 bg-[#FFFBEB] rounded-3xl border border-amber-200 px-6">
-        <p class="text-slate-600 font-medium text-sm">Hiện chưa có hồ sơ giáo viên trong nhóm này.</p>
+      <div class="w-full shrink-0 text-center py-10 bg-[#FAF8F4] rounded-2xl border border-[#E7DFD3] px-6">
+        <p class="text-[#5C5147] font-medium text-sm">Hiện chưa có hồ sơ giáo viên trong nhóm này.</p>
       </div>
     `;
   } else {
@@ -229,15 +229,15 @@ export function openTeacherDetail(teacherId) {
     </div>
   `;
 
-  openModal(teacherModalEl);
-  document.body.style.overflow = 'hidden';
+  openModal(teacherModalEl, { lockScroll: true });
   animateModalOpen(teacherModalEl);
 }
 
 export function closeTeacherDetail() {
   if (!teacherModalEl || teacherModalEl.classList.contains('hidden')) return;
-  closeModal(teacherModalEl);
-  document.body.style.overflow = '';
+  const body = document.getElementById('teacher-detail-body');
+  if (body) body.innerHTML = '';
+  closeModal(teacherModalEl, { unlockScroll: true });
 }
 
 async function fetchTeachers() {

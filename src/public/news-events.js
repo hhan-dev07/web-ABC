@@ -85,8 +85,8 @@ export function renderNewsCards(filterKey = 'all') {
 
   if (filtered.length === 0) {
     grid.innerHTML = `
-      <div class="w-full shrink-0 col-span-full text-center py-12 bg-[#FFFBEB] rounded-3xl border border-amber-200 px-6">
-        <p class="text-slate-600 font-medium">Hiện chưa có bài viết nào trong danh mục này.</p>
+      <div class="w-full shrink-0 col-span-full text-center py-12 bg-[#FAF8F4] rounded-2xl border border-[#E7DFD3] px-6">
+        <p class="text-[#5C5147] font-medium">Hiện chưa có bài viết nào trong danh mục này.</p>
       </div>
     `;
     grid.scrollLeft = 0;
@@ -204,8 +204,7 @@ export function openNewsDetail(postId) {
     </div>
   `;
 
-  openModal(newsModalEl);
-  document.body.classList.add('overflow-hidden');
+  openModal(newsModalEl, { lockScroll: true });
   animateModalOpen(newsModalEl);
 }
 
@@ -213,8 +212,7 @@ export function closeNewsDetailModal() {
   if (!newsModalEl || newsModalEl.classList.contains('hidden')) return;
   const body = document.getElementById('news-detail-body');
   if (body) body.innerHTML = '';
-  closeModal(newsModalEl);
-  document.body.classList.remove('overflow-hidden');
+  closeModal(newsModalEl, { unlockScroll: true });
 }
 
 async function fetchNews() {

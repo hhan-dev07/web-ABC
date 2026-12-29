@@ -155,8 +155,7 @@ export function openAnnouncementModal(id) {
     </div>
   `;
 
-  openModal(announcementModalEl);
-  document.body.style.overflow = 'hidden';
+  openModal(announcementModalEl, { lockScroll: true });
   animateModalOpen(announcementModalEl);
 }
 
@@ -164,8 +163,7 @@ export function closeAnnouncementModal() {
   if (!announcementModalEl || announcementModalEl.classList.contains('hidden')) return;
   const body = document.getElementById('announcement-modal-body');
   if (body) body.innerHTML = '';
-  closeModal(announcementModalEl);
-  document.body.style.overflow = '';
+  closeModal(announcementModalEl, { unlockScroll: true });
 }
 
 async function fetchAnnouncements() {
