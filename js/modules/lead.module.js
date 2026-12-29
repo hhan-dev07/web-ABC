@@ -22,11 +22,22 @@ function validateAndFormatVNPhone(rawPhone) {
     return null;
 }
 
+let lastLeadSubmitAt = 0;
+let lastLeadPhone = '';
+const LEAD_COOLDOWN_MS = 25000;
+
 async function sendToGoogleSheets(payload) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
         console.warn('Thiết bị đang ngoại tuyến, không thể gửi dữ liệu lên Google Sheets.');
         return { ok: false, error: new Error('Thiết bị đang mất kết nối Internet.') };
     }
+
+    const now = Date.now();
+    const phoneKey = String(payload?.parentPhone || '').trim();
+    if (phoneKey && phoneKey === lastLeadPhone && (now - lastLeadSubmitAt) < LEAD_COOLDOWN_MS) {
+        return { ok: true, error: null, deduplicated: true };
+    }
+
     try {
         await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
@@ -36,6 +47,8 @@ async function sendToGoogleSheets(payload) {
             },
             body: JSON.stringify(payload)
         });
+        lastLeadSubmitAt = now;
+        lastLeadPhone = phoneKey;
         return { ok: true, error: null };
     } catch (err) {
         console.error("Lỗi gửi dữ liệu lên Google Sheets:", err);

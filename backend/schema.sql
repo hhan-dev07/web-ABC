@@ -566,4 +566,38 @@ GRANT SELECT ON TABLE public.announcements TO anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.announcements TO authenticated;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 
+-- ----------------------------------------------------------------------------
+-- 9. SIẾT CHẶT BẢO MẬT STORAGE & RPC (CHẠY 1 LẦN TRÊN SUPABASE SQL EDITOR)
+--    - Chặn người lạ upload/xóa ảnh trong bucket news-media (bắt buộc đúng Email Admin + OTP aal2)
+--    - Chặn khách ẩn danh (anon) gọi hàm thống kê hệ thống get_system_stats()
+-- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "Authenticated upload news-media" ON storage.objects;
+DROP POLICY IF EXISTS "Authenticated delete news-media" ON storage.objects;
+
+CREATE POLICY "Authenticated upload news-media"
+  ON storage.objects
+  AS PERMISSIVE
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    bucket_id = 'news-media'::text
+    AND (auth.jwt() ->> 'email'::text) = ANY (ARRAY['hohuuan070626@gmail.com'::text, 'tuyensinhabc.edu@gmail.com'::text])
+    AND (auth.jwt() ->> 'aal'::text) = 'aal2'::text
+  );
+
+CREATE POLICY "Authenticated delete news-media"
+  ON storage.objects
+  AS PERMISSIVE
+  FOR DELETE
+  TO authenticated
+  USING (
+    bucket_id = 'news-media'::text
+    AND (auth.jwt() ->> 'email'::text) = ANY (ARRAY['hohuuan070626@gmail.com'::text, 'tuyensinhabc.edu@gmail.com'::text])
+    AND (auth.jwt() ->> 'aal'::text) = 'aal2'::text
+  );
+
+REVOKE EXECUTE ON FUNCTION public.get_system_stats() FROM PUBLIC;
+REVOKE EXECUTE ON FUNCTION public.get_system_stats() FROM anon;
+GRANT EXECUTE ON FUNCTION public.get_system_stats() TO authenticated;
+
 NOTIFY pgrst, 'reload schema';

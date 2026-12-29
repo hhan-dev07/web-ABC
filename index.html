@@ -8,6 +8,7 @@
   <meta name="description"
     content="Trung Tâm ABC - Dạy Thành Tâm, Học Thành Tài. Luyện chữ đẹp, bồi dưỡng văn hóa Lớp 1–12 (Toán, Văn, Anh, KHTN), năng khiếu (Cờ vua, Võ thuật, Hội họa, Kickboxing) và Tin học Quốc tế IC3." />
   <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Favicon & App Icons -->
   <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
@@ -89,6 +90,19 @@
       max-width: 100%;
       font-family: 'Be Vietnam Pro', sans-serif;
       color: #475569;
+    }
+
+    /* Cân đối tỷ lệ toàn trang ở mức zoom 100% trên Laptop/Desktop (tương đương khung nhìn 90%) */
+    @media (min-width: 1024px) {
+      html {
+        font-size: 14.4px;
+      }
+    }
+
+    @media (min-width: 1536px) {
+      html {
+        font-size: 15.2px;
+      }
     }
 
     h1, h2 {
@@ -272,13 +286,124 @@
       will-change: transform;
     }
 
-    /* Hiệu ứng ruy-băng thành tích cuộn thả xuống đồng bộ khi lướt tới Bảng vàng */
+    /* Vòng ảnh hoạt động trung tâm chạy tròn ngược chiều kim đồng hồ (10 ảnh) */
+    @keyframes heroWheelCCW {
+      from {
+        transform: translate(-50%, -50%) rotate(0deg);
+      }
+
+      to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+      }
+    }
+
+    .hero-photo-wheel {
+      --ring-r: 17.5rem;
+      position: absolute;
+      left: 50%;
+      top: 26rem;
+      width: calc(var(--ring-r) * 2);
+      height: calc(var(--ring-r) * 2);
+      border-radius: 9999px;
+      animation: heroWheelCCW 56s linear infinite;
+      will-change: transform;
+    }
+
+    .hero-photo-wheel::before {
+      content: '';
+      position: absolute;
+      inset: -1.1rem;
+      border-radius: 9999px;
+      border: 2px dashed rgba(212, 164, 76, 0.34);
+      pointer-events: none;
+    }
+
+    .hero-photo-wheel::after {
+      content: '';
+      position: absolute;
+      inset: 1.1rem;
+      border-radius: 9999px;
+      border: 1.5px dashed rgba(212, 164, 76, 0.24);
+      pointer-events: none;
+    }
+
+    .hero-photo-tile {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6rem;
+      height: 4.8rem;
+      margin-left: -3rem;
+      margin-top: -2.4rem;
+      transform: rotate(calc(var(--i) * 36deg)) translateY(calc(-1 * var(--ring-r)));
+      border-radius: 1rem;
+      overflow: hidden;
+      background: #fff;
+      border: 3px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 12px 28px -10px rgba(120, 53, 15, 0.24), 0 4px 10px -4px rgba(15, 23, 42, 0.12);
+    }
+
+    @media (min-width: 768px) {
+      .hero-photo-wheel {
+        --ring-r: 27rem;
+        top: 35rem;
+      }
+
+      .hero-photo-tile {
+        width: 9rem;
+        height: 7.2rem;
+        margin-left: -4.5rem;
+        margin-top: -3.6rem;
+        border-radius: 1.25rem;
+        border-width: 4px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-photo-wheel {
+        --ring-r: 38.5rem;
+        top: 47.5rem;
+      }
+
+      .hero-photo-tile {
+        width: 11.75rem;
+        height: 9.25rem;
+        margin-left: -5.875rem;
+        margin-top: -4.625rem;
+        border-radius: 1.4rem;
+        border-width: 4px;
+      }
+    }
+
+    /* Hiệu ứng thẻ học sinh Bảng vàng xuất hiện nhanh nối tiếp từng em + ruy-băng cuộn thả xuống */
+    .student-card-reveal {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      will-change: transform, opacity;
+      transition:
+        opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+        box-shadow 0.25s ease;
+    }
+
+    .ribbons-revealed .student-card-reveal {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .ribbons-revealed .student-card-reveal:hover {
+      transform: translateY(-4px) scale(1);
+      transition-delay: 0ms;
+    }
+
     .student-ribbon {
       transform-origin: top center;
       transform: translateY(-115%);
       opacity: 0;
       will-change: transform, opacity;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease-out;
+      transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0ms) + 60ms),
+        opacity 0.28s ease-out calc(var(--stagger, 0ms) + 60ms);
     }
 
     .ribbons-revealed .student-ribbon,
@@ -401,6 +526,7 @@
         animation: none;
       }
 
+      .student-card-reveal,
       .student-ribbon {
         transform: none;
         opacity: 1;
@@ -605,7 +731,41 @@
     <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       <!-- Hình Trống Đồng Đông Sơn xoay tròn căn giữa -->
       <img src="images/trong-dong.jpg" alt=""
-        class="hero-trong-dong w-[500px] h-[500px] sm:w-[820px] sm:h-[820px] lg:w-[980px] lg:h-[980px] max-w-none object-contain opacity-85 select-none" />
+        class="hero-trong-dong w-[500px] h-[500px] sm:w-[820px] sm:h-[820px] lg:w-[980px] lg:h-[980px] max-w-none object-contain opacity-60 select-none" />
+
+      <!-- Vòng 10 ảnh hoạt động Trung Tâm ABC chạy tròn ngược chiều kim đồng hồ -->
+      <div class="hero-photo-wheel opacity-80 md:opacity-95 select-none">
+        <div class="hero-photo-tile" style="--i: 0;">
+          <img src="images/lop-hoc.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 1;">
+          <img src="images/THCS.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 2;">
+          <img src="images/THPT.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 3;">
+          <img src="images/ren-chu.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 4;">
+          <img src="images/covua.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 5;">
+          <img src="images/vo-thuat.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 6;">
+          <img src="images/thuc-hanh-ic3.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 7;">
+          <img src="images/hoi-cho.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 8;">
+          <img src="images/mithuat.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="hero-photo-tile" style="--i: 9;">
+          <img src="images/lehoi.jpg" alt="" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
 
       <!-- 2 Cánh chim vàng bay lượn góc trái trên -->
       <svg class="hero-cloud hidden md:block absolute left-[4%] lg:left-[7%] top-[10%] w-24 lg:w-32 text-[#D4A024]"
@@ -664,11 +824,11 @@
           stroke="#E0B54E" stroke-width="2" stroke-opacity="0.55" />
       </svg>
 
-      <!-- Lớp sáng mềm ở tâm để chữ & thẻ chọn khối nổi rõ nét trên nền Trống Đồng -->
+      <!-- Lớp sáng mềm ở tâm để chữ & thẻ chọn khối nổi rõ nét trên nền Trống Đồng & vòng ảnh -->
       <div class="absolute inset-0"
-        style="background: radial-gradient(ellipse 42% 48% at 50% 38%, rgba(255,253,242,0.82) 0%, rgba(255,251,235,0.48) 55%, rgba(255,251,235,0) 100%);">
+        style="background: radial-gradient(ellipse 36% 48% at 50% 42%, rgba(255,253,242,0.92) 0%, rgba(255,251,235,0.68) 52%, rgba(255,251,235,0) 86%);">
       </div>
-      <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/55 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white via-white/65 to-transparent"></div>
     </div>
 
     <!-- Nội dung trung tâm -->
@@ -679,7 +839,7 @@
           Trung Tâm ABC
         </span>
         <span
-          class="inline-block mt-1.5 sm:mt-2 text-2xl sm:text-4xl lg:text-[48px] text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] to-[#EA580C] leading-[1.35] pt-1 pb-2">
+          class="block mt-1.5 sm:mt-2 text-2xl sm:text-4xl lg:text-[48px] text-[#DC2626] leading-[1.35] pb-1">
           Dạy thành tâm – Học thành tài
         </span>
       </h1>
@@ -698,64 +858,39 @@
     </div>
 
     <!-- Thẻ trắng bo góc lớn nổi ở trung tâm dưới (Chọn nhanh 3 khối học) -->
-    <div class="relative z-20 max-w-4xl mx-auto px-3 sm:px-6 mt-6 sm:mt-8 lg:mt-11">
+    <div class="relative z-20 max-w-3xl mx-auto px-3 sm:px-6 mt-6 sm:mt-8 lg:mt-11">
       <div
         class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-[#FDE68A]/90 shadow-[0_20px_50px_-15px_rgba(120,53,15,0.14)] overflow-hidden">
         <div class="grid grid-cols-3 divide-x divide-[#F3E8D2]">
           <!-- Khối 1: Tiểu học -->
           <a href="#chuong-trinh" onclick="switchProgramTab('tieu-hoc')"
-            class="group p-2.5 py-3.5 sm:p-7 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
+            class="group p-3 py-4 sm:p-6 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
               class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
               Tiểu học
             </span>
             <p class="font-sans font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối Tiểu học</p>
-            <p class="text-[10px] sm:text-[13px] text-[#64748B] mt-1 leading-snug sm:leading-relaxed">Luyện chữ &amp; Lớp 1–5</p>
           </a>
 
           <!-- Khối 2: THCS -->
           <a href="#chuong-trinh" onclick="switchProgramTab('van-hoa-6-9')"
-            class="group p-2.5 py-3.5 sm:p-7 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
+            class="group p-3 py-4 sm:p-6 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
               class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
               THCS
             </span>
             <p class="font-sans font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối THCS</p>
-            <p class="text-[10px] sm:text-[13px] text-[#64748B] mt-1 leading-snug sm:leading-relaxed">Toán, Văn, Anh, KHTN 6–9</p>
           </a>
 
           <!-- Khối 3: THPT -->
           <a href="#chuong-trinh" onclick="switchProgramTab('luyen-thi-thpt')"
-            class="group p-2.5 py-3.5 sm:p-7 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
+            class="group p-3 py-4 sm:p-6 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
               class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
               THPT
             </span>
             <p class="font-sans font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối THPT</p>
-            <p class="text-[10px] sm:text-[13px] text-[#64748B] mt-1 leading-snug sm:leading-relaxed">6 môn trọng tâm 10–12</p>
           </a>
-        </div>
-
-        <!-- Thanh chân thẻ: liên kết phụ & 3 điểm tin cậy -->
-        <div
-          class="bg-[#FFFDF7] border-t border-[#F3E8D2] px-3 py-2.5 sm:px-5 sm:py-3.5 flex flex-col md:flex-row items-center justify-between gap-2 sm:gap-3 text-[10.5px] sm:text-xs">
-          <div class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-            <a href="#chuong-trinh" onclick="switchProgramTab('luyen-chu')"
-              class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white border border-[#E2E8F0] text-[#78350F] font-semibold hover:border-[#FED7AA] hover:bg-[#FFF7ED] transition-colors">
-              <i class="fa-solid fa-pen-nib text-[#EA580C]"></i>
-              <span>Luyện chữ đẹp</span>
-            </a>
-            <a href="#chuong-trinh" onclick="switchProgramTab('nang-khieu-ic3')"
-              class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-white border border-[#E2E8F0] text-[#78350F] font-semibold hover:border-[#FED7AA] hover:bg-[#FFF7ED] transition-colors">
-              <i class="fa-solid fa-laptop-code text-[#EA580C]"></i>
-              <span>Năng khiếu &amp; IC3</span>
-            </a>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-x-2.5 sm:gap-x-4 gap-y-1 text-[#64748B] font-medium">
-            <span class="inline-flex items-center gap-1"><i class="fa-solid fa-circle-check text-[#16A34A]"></i> Sĩ số nhỏ</span>
-            <span class="inline-flex items-center gap-1"><i class="fa-solid fa-circle-check text-[#16A34A]"></i> Test miễn phí</span>
-            <span class="inline-flex items-center gap-1"><i class="fa-solid fa-circle-check text-[#16A34A]"></i> App ABC</span>
-          </div>
         </div>
       </div>
     </div>
@@ -823,15 +958,15 @@
               class="inline-flex items-center p-1 rounded-full bg-slate-50 border border-slate-200/90 shadow-sm w-full sm:w-auto justify-between sm:justify-start"
               role="tablist" aria-label="Chọn khối học sinh">
               <button type="button" id="student-tab-tieu-hoc" onclick="filterTopStudents('tieu-hoc')"
-                class="student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer whitespace-nowrap">
+                class="student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer whitespace-nowrap">
                 Tiểu học
               </button>
               <button type="button" id="student-tab-thcs" onclick="filterTopStudents('thcs')"
-                class="student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer whitespace-nowrap">
+                class="student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer whitespace-nowrap">
                 THCS
               </button>
               <button type="button" id="student-tab-thpt" onclick="filterTopStudents('thpt')"
-                class="student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer whitespace-nowrap">
+                class="student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer whitespace-nowrap">
                 THPT
               </button>
             </div>
@@ -844,12 +979,12 @@
           <!-- Render tự động bằng js/modules/students.module.js -->
         </div>
 
-        <!-- Nút Hiển thị thêm bảng vàng / Thu gọn -->
+        <!-- Nút Xem thêm học viên xuất sắc / Thu gọn -->
         <div id="top-students-more-wrap" class="mt-9 text-center hidden">
           <button type="button" id="top-students-more-btn" onclick="toggleMoreTopStudents()"
-            class="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-white hover:bg-[#DC2626] text-[#DC2626] hover:text-white border-2 border-[#DC2626]/25 hover:border-[#DC2626] font-display font-bold text-sm shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer">
-            <span id="top-students-more-label">Hiển thị thêm bảng vàng</span>
-            <i id="top-students-more-icon" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+            class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-slate-50 text-[#1E293B] hover:text-[#DC2626] border border-slate-200/90 hover:border-[#FED7AA] font-sans font-semibold text-sm shadow-xs hover:shadow-sm transition-all duration-200 cursor-pointer">
+            <span id="top-students-more-label">Xem thêm học viên xuất sắc</span>
+            <i id="top-students-more-icon" class="fa-solid fa-chevron-down text-[11px] text-slate-400 transition-transform"></i>
           </button>
         </div>
       </div>
@@ -864,100 +999,6 @@
             <i class="fa-solid fa-xmark"></i>
           </button>
           <div id="student-detail-body" class="clear-both"></div>
-        </div>
-      </div>
-
-      <!-- Lưới 3 Thẻ Nhận Xét Phụ Huynh -->
-      <div class="pt-12 border-t border-slate-100">
-        <div
-          class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-6 pb-4 scroll-smooth no-scrollbar mb-0 md:grid md:grid-cols-3 md:overflow-visible md:pb-0">
-          <!-- Review 1: Chị Thu Hương -->
-          <div
-            class="shrink-0 snap-start w-[86%] sm:w-[70%] md:w-auto bg-[#FFFBEB]/60 p-6 sm:p-7 rounded-3xl border border-[#FDE68A]/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-1 text-[#F59E0B] text-sm">
-                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-                <span
-                  class="text-[11px] font-bold px-3 py-1 rounded-full bg-white border border-[#FDE68A] text-[#78350F]">Luyện
-                  Chữ Đẹp</span>
-              </div>
-              <p class="text-[#57534E] text-sm sm:text-[15px] leading-relaxed italic">
-                "Trước đây bé Min nhà mình viết chữ rất ẩu và hay cúi sát mặt bàn. Sau 3 tháng học thầy Thắng ở Trung
-                Tâm
-                ABC, con ngồi thẳng lưng hơn hẳn, nét chữ đều tăm tắp và vừa đạt giải Vở sạch chữ đẹp của trường."
-              </p>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-[#FDE68A]/60">
-              <div
-                class="w-10 h-10 rounded-full bg-amber-100 border border-[#FDE68A] text-[#78350F] font-bold flex items-center justify-center text-sm shrink-0">
-                TH</div>
-              <div>
-                <p class="font-bold text-sm text-[#78350F]">Chị Thu Hương</p>
-                <p class="text-xs text-[#57534E]">Phụ huynh bé Gia Minh (Lớp 3 – Bình Tân)</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Review 2: Anh Minh Tuấn -->
-          <div
-            class="shrink-0 snap-start w-[86%] sm:w-[70%] md:w-auto bg-[#FFFBEB]/60 p-6 sm:p-7 rounded-3xl border border-[#FDE68A]/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-1 text-[#F59E0B] text-sm">
-                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-                <span
-                  class="text-[11px] font-bold px-3 py-1 rounded-full bg-white border border-blue-200 text-[#1A73E8]">Toán
-                  &amp; Tiếng Anh</span>
-              </div>
-              <p class="text-[#57534E] text-sm sm:text-[15px] leading-relaxed italic">
-                "Con trai mình học lớp 8 từng rất ngại môn Toán và Khoa học Tự nhiên. Nhờ cô Minh Thư hệ thống lại kiến
-                thức cơ bản và theo dõi bài tập qua App ABC Learning Hub, học kỳ vừa rồi con tăng từ 6.2 lên 8.8 điểm."
-              </p>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-[#FDE68A]/60">
-              <div
-                class="w-10 h-10 rounded-full bg-blue-100 border border-blue-200 text-[#1A73E8] font-bold flex items-center justify-center text-sm shrink-0">
-                MT</div>
-              <div>
-                <p class="font-bold text-sm text-[#78350F]">Anh Minh Tuấn</p>
-                <p class="text-xs text-[#57534E]">Phụ huynh bé Hoàng Nam (Lớp 8 – Tân Bình)</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Review 3: Chị Ngọc Lan -->
-          <div
-            class="shrink-0 snap-start w-[86%] sm:w-[70%] md:w-auto bg-[#FFFBEB]/60 p-6 sm:p-7 rounded-3xl border border-[#FDE68A]/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <div class="flex items-center gap-1 text-[#F59E0B] text-sm">
-                  <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                    class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-                </div>
-                <span
-                  class="text-[11px] font-bold px-3 py-1 rounded-full bg-white border border-emerald-200 text-[#43A047]">Tin
-                  Học IC3 &amp; Cờ Vua</span>
-              </div>
-              <p class="text-[#57534E] text-sm sm:text-[15px] leading-relaxed italic">
-                "Cuối tuần bé nhà mình học Tin học IC3 Spark buổi sáng và Cờ vua buổi chiều ngay tại Trung Tâm ABC. Con
-                vừa thi đỗ chứng chỉ IC3 với 920/1000 điểm, lại rèn được tính điềm tĩnh, tập trung hơn hẳn."
-              </p>
-            </div>
-            <div class="flex items-center gap-3 mt-6 pt-4 border-t border-[#FDE68A]/60">
-              <div
-                class="w-10 h-10 rounded-full bg-emerald-100 border border-emerald-200 text-[#43A047] font-bold flex items-center justify-center text-sm shrink-0">
-                NL</div>
-              <div>
-                <p class="font-bold text-sm text-[#78350F]">Chị Ngọc Lan</p>
-                <p class="text-xs text-[#57534E]">Phụ huynh bé Bảo Châu (Lớp 5 – Bình Tân)</p>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -983,37 +1024,37 @@
         </p>
       </div>
 
-      <!-- 5 Interactive Tab Buttons (đồng bộ kiểu Tiểu học | THCS | THPT, tự canh Mobile / iPad / PC) -->
+      <!-- 5 Interactive Tab Buttons (tự xuống dòng gọn trên Mobile để thấy hết 5 nút không cần kéo ngang, 1 hàng trên PC) -->
       <div class="w-full max-w-full mb-6 lg:mb-8 flex justify-center">
         <div
-          class="max-w-full overflow-x-auto no-scrollbar p-1 rounded-full bg-slate-100/90 border border-slate-200/90 shadow-sm inline-flex flex-nowrap items-center gap-0.5 xl:grid xl:grid-cols-5 xl:w-full"
+          class="w-full p-1.5 rounded-2xl xl:rounded-full bg-slate-100/90 border border-slate-200/90 shadow-sm flex flex-wrap justify-center items-center gap-1.5 xl:grid xl:grid-cols-5 xl:gap-0.5"
           role="tablist" aria-label="Chọn chương trình đào tạo">
           <button type="button" onclick="switchProgramTab('luyen-chu')" id="tab-btn-luyen-chu"
-            class="tab-btn tab-btn-active shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-extrabold text-xs sm:text-sm bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            class="tab-btn tab-btn-active whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-bold text-xs sm:text-sm bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-pen-nib text-[12px] shrink-0"></i>
             <span>Luyện chữ &amp; Tiền Tiểu học</span>
           </button>
 
           <button type="button" onclick="switchProgramTab('tieu-hoc')" id="tab-btn-tieu-hoc"
-            class="tab-btn shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            class="tab-btn whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-semibold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-shapes text-[12px] shrink-0"></i>
             <span>Tiểu học</span>
           </button>
 
           <button type="button" onclick="switchProgramTab('van-hoa-6-9')" id="tab-btn-van-hoa-6-9"
-            class="tab-btn shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            class="tab-btn whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-semibold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-book-open text-[12px] shrink-0"></i>
             <span>Văn hóa Lớp 6 – 9</span>
           </button>
 
           <button type="button" onclick="switchProgramTab('luyen-thi-thpt')" id="tab-btn-luyen-thi-thpt"
-            class="tab-btn shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            class="tab-btn whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-semibold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-graduation-cap text-[12px] shrink-0"></i>
             <span>Luyện thi THPT 10 – 12</span>
           </button>
 
           <button type="button" onclick="switchProgramTab('nang-khieu-ic3')" id="tab-btn-nang-khieu-ic3"
-            class="tab-btn shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            class="tab-btn whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-semibold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-trophy text-[12px] shrink-0"></i>
             <span>Năng khiếu &amp; Tin học IC3</span>
           </button>
@@ -1051,26 +1092,22 @@
       <!-- Khung hiển thị đầu: Các giáo viên được ghim (tick Ghim trong trang Admin) -->
       <div id="pinned-teachers-wrap" class="max-w-3xl mx-auto mb-12 space-y-6 hidden"></div>
 
-      <!-- Thanh lọc Bộ môn Giáo viên (đồng bộ kiểu Tiểu học | THCS | THPT) -->
+      <!-- Thanh lọc Bộ môn Giáo viên (3 mục hàng ngang trên cả Mobile & Desktop) -->
       <div class="w-full max-w-full mb-8 flex justify-center">
         <div
-          class="max-w-full overflow-x-auto no-scrollbar inline-flex items-center gap-0.5 p-1 rounded-full bg-slate-50 border border-slate-200/90 shadow-sm"
+          class="max-w-full overflow-x-auto no-scrollbar inline-flex flex-nowrap items-center gap-0.5 p-1 rounded-full bg-slate-50 border border-slate-200/90 shadow-sm"
           role="tablist" aria-label="Lọc bộ môn giáo viên">
-          <button type="button" id="teacher-filter-all" onclick="filterTeachers('all')"
-            class="teacher-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer">
-            Tất cả
-          </button>
           <button type="button" id="teacher-filter-chu-dep" onclick="filterTeachers('chu-dep')"
-            class="teacher-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer">
             Luyện chữ &amp; Tiểu học
           </button>
           <button type="button" id="teacher-filter-van-hoa" onclick="filterTeachers('van-hoa')"
-            class="teacher-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
-            Văn hóa (Toán – Văn – Anh – Lý)
+            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            Văn hóa
           </button>
           <button type="button" id="teacher-filter-nang-khieu" onclick="filterTeachers('nang-khieu')"
-            class="teacher-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
-            Tin học IC3 &amp; Năng khiếu
+            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            Tin học &amp; Năng khiếu
           </button>
         </div>
       </div>
@@ -1096,6 +1133,15 @@
           <i class="fa-solid fa-arrows-left-right mr-1.5"></i>Kéo hoặc vuốt ngang để xem thêm giáo viên • Bấm vào thẻ để
           xem hồ sơ chi tiết
         </p>
+
+        <!-- Nút Xem tất cả giáo viên / Thu gọn -->
+        <div id="teachers-more-wrap" class="mt-7 text-center hidden">
+          <button type="button" id="teachers-more-btn" onclick="toggleMoreTeachers()"
+            class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-slate-50 text-[#1E293B] hover:text-[#DC2626] border border-slate-200/90 hover:border-[#FED7AA] font-sans font-semibold text-sm shadow-xs hover:shadow-sm transition-all duration-200 cursor-pointer">
+            <span id="teachers-more-label">Xem tất cả</span>
+            <i id="teachers-more-icon" class="fa-solid fa-chevron-down text-[11px] text-slate-400 transition-transform"></i>
+          </button>
+        </div>
       </div>
 
       <!-- Modal Chi tiết Giáo viên (Phóng to ảnh & tiểu sử) -->
@@ -1225,25 +1271,21 @@
         </p>
       </div>
 
-      <!-- Bộ lọc danh mục Tin tức (đồng bộ kiểu Tiểu học | THCS | THPT) -->
+      <!-- Bộ lọc danh mục Tin tức (3 mục hàng ngang trên cả Mobile & Desktop) -->
       <div class="w-full max-w-full mb-6 md:mb-10 flex justify-center">
         <div
-          class="max-w-full overflow-x-auto no-scrollbar inline-flex items-center gap-0.5 p-1 rounded-full bg-slate-100/90 border border-slate-200/90 shadow-sm"
+          class="max-w-full overflow-x-auto no-scrollbar inline-flex flex-nowrap items-center gap-0.5 p-1 rounded-full bg-slate-100/90 border border-slate-200/90 shadow-sm"
           role="tablist" aria-label="Lọc chuyên mục tin tức">
-          <button type="button" onclick="filterNews('all')" id="news-filter-all"
-            class="news-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer">
-            Tất cả tin tức
-          </button>
           <button type="button" onclick="filterNews('su-kien')" id="news-filter-su-kien"
-            class="news-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            class="news-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer">
             Sự kiện &amp; Cuộc thi
           </button>
           <button type="button" onclick="filterNews('khai-giang')" id="news-filter-khai-giang"
-            class="news-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            class="news-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
             Lịch khai giảng
           </button>
           <button type="button" onclick="filterNews('chia-se')" id="news-filter-chia-se"
-            class="news-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            class="news-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
             Góc chia sẻ
           </button>
         </div>
@@ -1261,6 +1303,15 @@
       <div id="news-grid"
         class="w-full max-w-full min-w-0 flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-5 pb-4 scroll-smooth no-scrollbar md:grid md:grid-cols-2 lg:grid-cols-3 lg:gap-7 md:overflow-visible md:pb-0">
         <!-- Bài viết được render tự động bằng JavaScript -->
+      </div>
+
+      <!-- Nút Xem tất cả (3 mục) / Thu gọn -->
+      <div id="news-more-wrap" class="mt-9 text-center hidden">
+        <button type="button" id="news-more-btn" onclick="toggleMoreNews()"
+          class="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-white hover:bg-slate-50 text-[#1E293B] hover:text-[#DC2626] border border-slate-200/90 hover:border-[#FED7AA] font-sans font-semibold text-sm shadow-xs hover:shadow-sm transition-all duration-200 cursor-pointer">
+          <span id="news-more-label">Xem tất cả</span>
+          <i id="news-more-icon" class="fa-solid fa-chevron-down text-[11px] text-slate-400 transition-transform"></i>
+        </button>
       </div>
 
     </div>
@@ -1955,22 +2006,22 @@
 
   <!-- Mobile Sticky Bottom Action Bar -->
   <div
-    class="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-[#FDE68A] px-3 py-2.5 flex items-center gap-2 shadow-[0_-8px_24px_-6px_rgba(120,53,15,0.12)]">
+    class="fixed bottom-0 inset-x-0 z-30 md:hidden bg-white/95 backdrop-blur-md border-t border-[#F3E8D2] px-2.5 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] grid grid-cols-3 gap-2 shadow-[0_-8px_24px_-6px_rgba(120,53,15,0.12)]">
     <a href="tel:0903932858"
-      class="flex-1 py-2.5 px-2.5 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] text-[#78350F] font-bold text-xs flex items-center justify-center gap-1.5">
-      <i class="fa-solid fa-phone text-[#F97316]"></i>
-      <span>0903932858</span>
+      class="h-11 min-w-0 px-1.5 rounded-2xl bg-[#FFFBEB] border border-[#FDE68A] text-[#78350F] font-bold text-[11px] sm:text-xs leading-none whitespace-nowrap flex items-center justify-center gap-1">
+      <i class="fa-solid fa-phone text-[#EA580C] text-[11px] shrink-0"></i>
+      <span class="truncate">0903932858</span>
     </a>
     <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer"
-      class="flex-1 py-2.5 px-2.5 rounded-2xl bg-[#0068FF] text-white font-bold text-xs flex items-center justify-center gap-1.5">
+      class="h-11 min-w-0 px-1.5 rounded-2xl bg-[#0068FF] border border-transparent text-white font-bold text-[11px] sm:text-xs leading-none whitespace-nowrap flex items-center justify-center gap-1">
       <span
-        class="w-4 h-4 rounded-full bg-white text-[#0068FF] text-[9px] font-extrabold flex items-center justify-center">Z</span>
-      <span>Chat Zalo</span>
+        class="w-4 h-4 rounded-full bg-white text-[#0068FF] text-[9px] font-extrabold flex items-center justify-center shrink-0">Z</span>
+      <span class="truncate">Chat Zalo</span>
     </a>
     <button type="button" onclick="openChatbox()"
-      class="flex-[1.3] py-2.5 px-3 rounded-2xl bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20 cursor-pointer">
-      <i class="fa-solid fa-comments"></i>
-      <span>Đăng ký học</span>
+      class="h-11 min-w-0 px-1.5 rounded-2xl bg-[#EA580C] hover:bg-[#C2410C] border border-transparent text-white font-bold text-[11px] sm:text-xs leading-none whitespace-nowrap flex items-center justify-center gap-1 shadow-md shadow-orange-500/20 cursor-pointer">
+      <i class="fa-solid fa-comments text-[11px] shrink-0"></i>
+      <span class="truncate">Đăng ký học</span>
     </button>
   </div>
 
@@ -2251,13 +2302,13 @@
   <script src="js/api/students.api.js?v=20261225c"></script>
   <script src="js/api/announcements.api.js?v=20261227b"></script>
   <script src="js/data/home.data.js?v=20261228a"></script>
-  <script src="js/modules/lead.module.js?v=20261225c"></script>
-  <script src="js/modules/news.module.js?v=20261226e"></script>
-  <script src="js/modules/teachers.module.js?v=20261228a"></script>
-  <script src="js/modules/students.module.js?v=20261227a"></script>
+  <script src="js/modules/lead.module.js?v=20261228b"></script>
+  <script src="js/modules/news.module.js?v=20261229f"></script>
+  <script src="js/modules/teachers.module.js?v=20261229g"></script>
+  <script src="js/modules/students.module.js?v=20261229d"></script>
   <script src="js/modules/announcements.module.js?v=20261227c"></script>
-  <script src="js/modules/chatbox.module.js?v=20261226g"></script>
-  <script src="js/pages/home.page.js?v=20261228a"></script>
+  <script src="js/modules/chatbox.module.js?v=20261228b"></script>
+  <script src="js/pages/home.page.js?v=20261229e"></script>
   <script>
     function openFacilityLightbox(src, title, desc) {
       const modal = document.getElementById("facility-lightbox");

@@ -247,10 +247,11 @@ function handleChatAction(action, label) {
 
 function consultProgramFromTab(programLabel) {
     openChatbox();
+    const safeLabel = escapeHtml(programLabel);
     appendUserMessage(`Tôi muốn đăng ký học lộ trình ${programLabel}`);
     setTimeout(() => {
         appendBotMessage(
-            `Dạ vâng ạ! Chương trình <strong>${programLabel}</strong> tại <strong>Trung Tâm ABC</strong> đang tuyển sinh khóa mới với sĩ số nhỏ 8–12 học viên/lớp. Ba/Mẹ để lại thông tin bên dưới để Thầy Minh gửi lịch học chi tiết và tư vấn lộ trình phù hợp cho bé nhé!`
+            `Dạ vâng ạ! Chương trình <strong>${safeLabel}</strong> tại <strong>Trung Tâm ABC</strong> đang tuyển sinh khóa mới với sĩ số nhỏ 8–12 học viên/lớp. Ba/Mẹ để lại thông tin bên dưới để Thầy Minh gửi lịch học chi tiết và tư vấn lộ trình phù hợp cho bé nhé!`
         );
         appendInlineLeadForm(programLabel);
     }, 300);

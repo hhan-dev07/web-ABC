@@ -252,14 +252,14 @@ function switchTalentSubTab(subKey) {
     const subTabsHtml = `
         <div class="pb-3 border-b border-slate-100">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Chọn bộ môn năng khiếu:</p>
-          <div class="max-w-full overflow-x-auto no-scrollbar inline-flex flex-nowrap items-center gap-0.5 p-1 rounded-full bg-slate-50 border border-slate-200/90 shadow-sm" role="tablist" aria-label="Chọn bộ môn năng khiếu">
+          <div class="w-full sm:w-auto flex sm:inline-flex flex-wrap items-center gap-1 p-1.5 sm:p-1 rounded-2xl sm:rounded-full bg-slate-50 border border-slate-200/90 shadow-sm" role="tablist" aria-label="Chọn bộ môn năng khiếu">
             ${Object.entries(parentData.subPrograms).map(([key, item]) => `
               <button 
                 type="button" 
                 onclick="switchTalentSubTab('${key}')" 
-                class="shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] transition-all cursor-pointer ${key === subKey
-            ? 'font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80'
-            : 'font-bold text-slate-500 hover:text-[#451A03] border border-transparent'
+                class="whitespace-nowrap px-3 sm:px-4 py-1.5 rounded-xl sm:rounded-full text-xs sm:text-[13px] transition-all cursor-pointer ${key === subKey
+            ? 'font-bold bg-white text-[#DC2626] shadow-sm border border-slate-200/80'
+            : 'font-semibold text-slate-500 hover:text-[#451A03] border border-transparent'
         }"
               >
                 ${item.tabLabel}
@@ -274,11 +274,11 @@ function switchTalentSubTab(subKey) {
 
 function switchProgramTab(tabKey) {
     document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.className = 'tab-btn shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-bold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+        btn.className = 'tab-btn whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-semibold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer';
     });
     const activeBtn = document.getElementById(`tab-btn-${tabKey}`);
     if (activeBtn) {
-        activeBtn.className = 'tab-btn tab-btn-active shrink-0 xl:shrink whitespace-nowrap px-4 sm:px-5 xl:px-3 py-2.5 rounded-full font-display font-extrabold text-xs sm:text-sm bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all flex items-center justify-center gap-1.5 cursor-pointer';
+        activeBtn.className = 'tab-btn tab-btn-active whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-bold text-xs sm:text-sm bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all flex items-center justify-center gap-1.5 cursor-pointer';
     }
 
     const data = programData[tabKey];
@@ -317,7 +317,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 2. Khởi tạo Tab chương trình đào tạo & danh sách Tin tức
     switchProgramTab('luyen-chu');
-    renderNewsCards('all');
+    renderNewsCards('su-kien');
     fetchNewsFromSupabase();
 
     // 3. Gắn link tải App vào Modal

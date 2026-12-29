@@ -36,31 +36,39 @@ async function fetchTopStudentsFromSupabase() {
   }
 }
 
-function updateTopStudentsMoreButton(totalCount) {
+function updateTopStudentsMoreButton(filteredCount) {
   const wrap = document.getElementById('top-students-more-wrap');
   const label = document.getElementById('top-students-more-label');
   const icon = document.getElementById('top-students-more-icon');
   if (!wrap || !label || !icon) return;
 
-  if (totalCount <= TOP_STUDENTS_LIMIT_MOBILE) {
+  const totalAll = topStudentsList.length;
+  if (totalAll === 0) {
     wrap.className = 'mt-9 text-center hidden';
     return;
   }
 
-  // Trên PC (>1024px) chỉ hiện nút khi có nhiều hơn 8 học sinh; trên Mobile hiện khi > 3 học sinh
-  if (totalCount <= TOP_STUDENTS_LIMIT_PC) {
-    wrap.className = 'mt-9 text-center block lg:hidden';
-  } else {
-    wrap.className = 'mt-9 text-center block';
-  }
+  // Nếu đang lọc riêng 1 khối và vẫn còn học sinh ở các khối khác, luôn hiện nút "Xem thêm học viên xuất sắc" để mở toàn bộ
+  const hasMoreAcrossAll = currentStudentLevel !== 'all' && totalAll > filteredCount;
 
   if (isTopStudentsExpanded) {
-    label.textContent = 'Thu gọn bảng vàng';
-    icon.className = 'fa-solid fa-chevron-up text-xs transition-transform';
-  } else {
-    label.textContent = 'Hiển thị thêm bảng vàng';
-    icon.className = 'fa-solid fa-chevron-down text-xs transition-transform';
+    wrap.className = 'mt-9 text-center block';
+    label.textContent = 'Thu gọn danh sách';
+    icon.className = 'fa-solid fa-chevron-up text-[11px] text-slate-400 transition-transform';
+    return;
   }
+
+  if (hasMoreAcrossAll || filteredCount > TOP_STUDENTS_LIMIT_PC) {
+    wrap.className = 'mt-9 text-center block';
+  } else if (filteredCount > TOP_STUDENTS_LIMIT_MOBILE) {
+    wrap.className = 'mt-9 text-center block lg:hidden';
+  } else {
+    wrap.className = 'mt-9 text-center hidden';
+    return;
+  }
+
+  label.textContent = 'Xem thêm học viên xuất sắc';
+  icon.className = 'fa-solid fa-chevron-down text-[11px] text-slate-400 transition-transform';
 }
 
 let topStudentsRibbonObserver = null;
@@ -149,10 +157,14 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
   const grid = document.getElementById('top-students-grid');
   if (!grid) return;
 
-  const filtered = topStudentsList.filter(s => s.level === level);
-  const meta = (typeof topStudentLevelMeta !== 'undefined' && topStudentLevelMeta[level])
-    ? topStudentLevelMeta[level]
-    : { label: 'Học sinh' };
+  const filtered = level === 'all'
+    ? topStudentsList
+    : topStudentsList.filter(s => s.level === level);
+  const meta = level === 'all'
+    ? { label: 'tất cả các khối' }
+    : ((typeof topStudentLevelMeta !== 'undefined' && topStudentLevelMeta[level])
+      ? topStudentLevelMeta[level]
+      : { label: 'Học sinh' });
 
   if (filtered.length === 0) {
     grid.innerHTML = `
@@ -183,10 +195,13 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
       }
     }
 
+    const staggerMs = Math.min(index, 11) * 55;
+
     return `
       <article
         data-student-id="${safeId}"
-        class="${visibilityClass} flex-col bg-white rounded-3xl p-3.5 pb-5 border border-slate-200/80 shadow-card hover:shadow-soft hover:-translate-y-1 transition-all duration-300 cursor-pointer group min-w-0"
+        style="--stagger: ${staggerMs}ms;"
+        class="student-card-reveal ${visibilityClass} flex-col bg-white rounded-3xl p-3.5 pb-5 border border-slate-200/80 shadow-card hover:shadow-soft cursor-pointer group min-w-0"
       >
         <div class="relative aspect-[4/3] w-full rounded-2xl overflow-hidden bg-amber-50">
           <img
@@ -216,24 +231,39 @@ function renderTopStudentsGrid(level = 'tieu-hoc') {
   replayTopStudentsRibbonReveal();
 }
 
+let lastSelectedStudentLevel = 'tieu-hoc';
+
+function syncStudentTabStyles(level) {
+  document.querySelectorAll('.student-level-tab').forEach(btn => {
+    btn.className = 'student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-semibold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer whitespace-nowrap';
+  });
+  const activeBtn = document.getElementById(`student-tab-${level}`);
+  if (activeBtn) {
+    activeBtn.className = 'student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer whitespace-nowrap';
+  }
+}
+
 function toggleMoreTopStudents() {
-  isTopStudentsExpanded = !isTopStudentsExpanded;
-  renderTopStudentsGrid(currentStudentLevel);
   if (!isTopStudentsExpanded) {
+    if (currentStudentLevel !== 'all') lastSelectedStudentLevel = currentStudentLevel;
+    currentStudentLevel = 'all';
+    isTopStudentsExpanded = true;
+    syncStudentTabStyles('all');
+    renderTopStudentsGrid('all');
+  } else {
+    isTopStudentsExpanded = false;
+    currentStudentLevel = lastSelectedStudentLevel || 'tieu-hoc';
+    syncStudentTabStyles(currentStudentLevel);
+    renderTopStudentsGrid(currentStudentLevel);
     document.getElementById('minh-chung')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 }
 
 function filterTopStudents(level) {
   currentStudentLevel = level;
+  if (level !== 'all') lastSelectedStudentLevel = level;
   isTopStudentsExpanded = false;
-  document.querySelectorAll('.student-level-tab').forEach(btn => {
-    btn.className = 'student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer whitespace-nowrap';
-  });
-  const activeBtn = document.getElementById(`student-tab-${level}`);
-  if (activeBtn) {
-    activeBtn.className = 'student-level-tab flex-1 sm:flex-none px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer whitespace-nowrap';
-  }
+  syncStudentTabStyles(level);
   renderTopStudentsGrid(level);
 }
 

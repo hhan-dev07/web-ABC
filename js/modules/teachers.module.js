@@ -276,7 +276,36 @@ window.goHonorBookPage = function (pageIdx) {
     }
 };
 
-let currentTeacherFilter = 'all';
+let currentTeacherFilter = 'chu-dep';
+let lastSelectedTeacherCategory = 'chu-dep';
+let isTeachersExpanded = false;
+
+function updateTeachersMoreButton(filteredCount, totalStaffCount) {
+    const wrap = document.getElementById('teachers-more-wrap');
+    const label = document.getElementById('teachers-more-label');
+    const icon = document.getElementById('teachers-more-icon');
+    if (!wrap || !label || !icon) return;
+
+    if (!teachersLoaded || totalStaffCount === 0) {
+        wrap.className = 'mt-7 text-center hidden';
+        return;
+    }
+
+    if (isTeachersExpanded) {
+        wrap.className = 'mt-7 text-center block';
+        label.textContent = 'Thu gọn';
+        icon.className = 'fa-solid fa-chevron-up text-[11px] text-slate-400 transition-transform';
+        return;
+    }
+
+    if (totalStaffCount > filteredCount) {
+        wrap.className = 'mt-7 text-center block';
+        label.textContent = 'Xem tất cả';
+        icon.className = 'fa-solid fa-chevron-down text-[11px] text-slate-400 transition-transform';
+    } else {
+        wrap.className = 'mt-7 text-center hidden';
+    }
+}
 
 function renderPinnedTeachers() {
     const wrap = document.getElementById('pinned-teachers-wrap');
@@ -365,6 +394,7 @@ window.renderTeachersGrid = function () {
             <i class="fa-solid fa-spinner fa-spin mr-2 text-[#F97316]"></i>Đang tải danh sách giáo viên...
           </div>
         `;
+        updateTeachersMoreButton(0, 0);
         return;
     }
 
@@ -381,6 +411,7 @@ window.renderTeachersGrid = function () {
           </div>
         `;
         grid.scrollLeft = 0;
+        updateTeachersMoreButton(0, staffTeachers.length);
         return;
     }
 
@@ -394,7 +425,7 @@ window.renderTeachersGrid = function () {
 
         return `
         <article data-teacher-id="${safeTeacherId}"
-            class="teacher-card snap-center shrink-0 w-[72vw] max-w-[285px] sm:w-[250px] md:w-[270px] lg:w-[285px] cursor-pointer flex flex-col">
+            class="teacher-card first:ml-auto last:mr-auto snap-center shrink-0 w-[72vw] max-w-[17rem] sm:w-[15rem] md:w-[15.75rem] lg:w-[16.5rem] cursor-pointer flex flex-col">
             <div class="teacher-card-frame relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-amber-50/70 shadow-sm border border-slate-200/70 transition-all duration-300">
                 <img
                     src="${safeImg || safeFallback}"
@@ -439,6 +470,7 @@ window.renderTeachersGrid = function () {
     }).join('');
 
     grid.scrollLeft = 0;
+    updateTeachersMoreButton(filtered.length, staffTeachers.length);
     if (typeof window.syncActiveTeacherCard === 'function') {
         requestAnimationFrame(window.syncActiveTeacherCard);
     }
@@ -598,16 +630,38 @@ window.scrollTeachersCarousel = function (direction) {
     });
 };
 
-window.filterTeachers = function (category) {
-    currentTeacherFilter = category;
+function syncTeacherFilterStyles(category) {
     document.querySelectorAll('.teacher-filter-btn').forEach(btn => {
-        btn.className = 'teacher-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
+        btn.className = 'teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
     });
     const activeBtn = document.getElementById(`teacher-filter-${category}`);
     if (activeBtn) {
-        activeBtn.className = 'teacher-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
+        activeBtn.className = 'teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
     }
+}
+
+window.filterTeachers = function (category) {
+    currentTeacherFilter = category;
+    if (category !== 'all') lastSelectedTeacherCategory = category;
+    isTeachersExpanded = false;
+    syncTeacherFilterStyles(category);
     window.renderTeachersGrid();
+};
+
+window.toggleMoreTeachers = function () {
+    if (!isTeachersExpanded) {
+        if (currentTeacherFilter !== 'all') lastSelectedTeacherCategory = currentTeacherFilter;
+        currentTeacherFilter = 'all';
+        isTeachersExpanded = true;
+        syncTeacherFilterStyles('all');
+        window.renderTeachersGrid();
+    } else {
+        isTeachersExpanded = false;
+        currentTeacherFilter = lastSelectedTeacherCategory || 'chu-dep';
+        syncTeacherFilterStyles(currentTeacherFilter);
+        window.renderTeachersGrid();
+        document.getElementById('giao-vien')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 };
 
 window.openTeacherDetail = function (teacherId) {

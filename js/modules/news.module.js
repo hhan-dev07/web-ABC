@@ -1,7 +1,10 @@
 // News & Events rendering, Supabase sync and detail modal
 let newsPosts = [];
 let newsLoaded = false;
-let currentNewsFilter = 'all';
+let currentNewsFilter = 'su-kien';
+let lastSelectedNewsCategory = 'su-kien';
+let isNewsExpanded = false;
+const NEWS_INITIAL_LIMIT = 3;
 
 function formatNewsDate(isoString) {
     if (!isoString) return 'Mới cập nhật';
@@ -86,7 +89,38 @@ async function fetchNewsFromSupabase() {
         renderNewsCards(currentNewsFilter);
     }
 }
-function renderNewsCards(filterKey = 'all') {
+function updateNewsMoreButton(filteredCount) {
+    const wrap = document.getElementById('news-more-wrap');
+    const label = document.getElementById('news-more-label');
+    const icon = document.getElementById('news-more-icon');
+    if (!wrap || !label || !icon) return;
+
+    const totalAll = newsPosts.length;
+    if (!newsLoaded || totalAll === 0) {
+        wrap.className = 'mt-9 text-center hidden';
+        return;
+    }
+
+    if (isNewsExpanded) {
+        wrap.className = 'mt-9 text-center block';
+        label.textContent = 'Thu gọn';
+        icon.className = 'fa-solid fa-chevron-up text-[11px] text-slate-400 transition-transform';
+        return;
+    }
+
+    const visibleCount = Math.min(filteredCount, NEWS_INITIAL_LIMIT);
+    const hasMoreToShow = totalAll > visibleCount;
+
+    if (hasMoreToShow) {
+        wrap.className = 'mt-9 text-center block';
+        label.textContent = 'Xem tất cả';
+        icon.className = 'fa-solid fa-chevron-down text-[11px] text-slate-400 transition-transform';
+    } else {
+        wrap.className = 'mt-9 text-center hidden';
+    }
+}
+
+function renderNewsCards(filterKey = currentNewsFilter) {
     const grid = document.getElementById('news-grid');
     if (!grid) return;
 
@@ -96,6 +130,7 @@ function renderNewsCards(filterKey = 'all') {
             <i class="fa-solid fa-spinner fa-spin mr-2 text-[#F97316]"></i>Đang tải tin tức &amp; sự kiện...
           </div>
         `;
+        updateNewsMoreButton(0);
         return;
     }
 
@@ -110,10 +145,13 @@ function renderNewsCards(filterKey = 'all') {
           </div>
         `;
         grid.scrollLeft = 0;
+        updateNewsMoreButton(0);
         return;
     }
 
-    grid.innerHTML = filtered.map(post => {
+    const visiblePosts = isNewsExpanded ? filtered : filtered.slice(0, NEWS_INITIAL_LIMIT);
+
+    grid.innerHTML = visiblePosts.map(post => {
         const meta = newsCategoryMeta[post.category] || newsCategoryMeta['su-kien'];
         const mediaHtml = buildNewsMediaHTML(post.image, post.fallbackImg, post.title, false);
         const articleHref = `news.html?id=${encodeURIComponent(post.id)}`;
@@ -135,18 +173,43 @@ function renderNewsCards(filterKey = 'all') {
           </a>
         `;
     }).join('');
+
+    grid.scrollLeft = 0;
+    updateNewsMoreButton(filtered.length);
+}
+
+function syncNewsFilterStyles(filterKey) {
+    document.querySelectorAll('.news-filter-btn').forEach(btn => {
+        btn.className = 'news-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
+    });
+    const activeBtn = document.getElementById(`news-filter-${filterKey}`);
+    if (activeBtn) {
+        activeBtn.className = 'news-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
+    }
 }
 
 function filterNews(filterKey) {
     currentNewsFilter = filterKey;
-    document.querySelectorAll('.news-filter-btn').forEach(btn => {
-        btn.className = 'news-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
-    });
-    const activeBtn = document.getElementById(`news-filter-${filterKey}`);
-    if (activeBtn) {
-        activeBtn.className = 'news-filter-btn shrink-0 whitespace-nowrap px-4 sm:px-6 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
-    }
+    if (filterKey !== 'all') lastSelectedNewsCategory = filterKey;
+    isNewsExpanded = false;
+    syncNewsFilterStyles(filterKey);
     renderNewsCards(filterKey);
+}
+
+function toggleMoreNews() {
+    if (!isNewsExpanded) {
+        if (currentNewsFilter !== 'all') lastSelectedNewsCategory = currentNewsFilter;
+        currentNewsFilter = 'all';
+        isNewsExpanded = true;
+        syncNewsFilterStyles('all');
+        renderNewsCards('all');
+    } else {
+        isNewsExpanded = false;
+        currentNewsFilter = lastSelectedNewsCategory || 'su-kien';
+        syncNewsFilterStyles(currentNewsFilter);
+        renderNewsCards(currentNewsFilter);
+        document.getElementById('tin-tuc')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
 }
 
 function openNewsDetail(postId) {
