@@ -1,7 +1,8 @@
 // Sources: docs/02_REQUIREMENTS.md#FR-012; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin; docs/database/schema.md#3-bảng-leads
 import { LeadsAPI } from '../shared/api/leads.api.js';
+import { isMissingTableError } from '../shared/api/supabase.client.js';
 import { formatEventDateTime } from '../shared/utils/date.js';
-import { escapeAttr, escapeHtml } from '../shared/utils/dom.js';
+import { escapeAttr, escapeHtml, triggerBlobDownload } from '../shared/utils/dom.js';
 
 const LEAD_STATUS_META = {
   new: { label: 'Mới đăng ký', badge: 'bg-orange-100 text-orange-800' },
@@ -12,15 +13,6 @@ const LEAD_STATUS_META = {
 let cachedLeads = [];
 let onLeadsChangedCallback = null;
 let listenersBound = false;
-
-function isMissingTableError(error) {
-  if (!error) return false;
-  return (
-    error.code === '42P01' ||
-    error.code === 'PGRST205' ||
-    /relation .* does not exist|could not find the table/i.test(error.message || '')
-  );
-}
 
 function setBanner(message = '', isError = false) {
   const banner = document.getElementById('leads-status-banner');
@@ -202,15 +194,7 @@ function exportLeadsCsv() {
     return;
   }
   const csv = LeadsAPI.toCsv(cachedLeads);
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `leads-trungtam-abc-${new Date().toISOString().slice(0, 10)}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  triggerBlobDownload(csv, 'text/csv;charset=utf-8;', `leads-trungtam-abc-${new Date().toISOString().slice(0, 10)}.csv`);
 }
 
 export function initLeadsManager({ onLeadsChanged } = {}) {

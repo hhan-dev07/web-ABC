@@ -2,7 +2,7 @@
 import { MediaAPI } from '../shared/api/media.api.js';
 import { TeachersAPI } from '../shared/api/teachers.api.js';
 import { parseTeacherHighlights } from '../shared/data/fallback-teachers.data.js';
-import { escapeAttr, escapeHtml } from '../shared/utils/dom.js';
+import { escapeAttr, escapeHtml, getTrimmedValue, parseIntInput, setInputValue } from '../shared/utils/dom.js';
 import { isSafeUrl } from '../shared/utils/media-url.js';
 
 const TEACHER_CAT_LABELS = {
@@ -17,14 +17,10 @@ let listenersBound = false;
 
 export function resetTeacherForm() {
   document.getElementById('teacher-form')?.reset();
-  const setVal = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.value = val;
-  };
-  setVal('edit-teacher-id', '');
-  setVal('edit-teacher-old-url', '');
-  setVal('edit-teacher-old-path', '');
-  setVal('teacher-sort', '1');
+  setInputValue('edit-teacher-id', '');
+  setInputValue('edit-teacher-old-url', '');
+  setInputValue('edit-teacher-old-path', '');
+  setInputValue('teacher-sort', '1');
   const pinCheckbox = document.getElementById('teacher-is-pinned');
   if (pinCheckbox) pinCheckbox.checked = false;
 
@@ -42,26 +38,21 @@ function startEditTeacher(id) {
   const teacher = cachedTeachers.find((item) => String(item.id) === String(id));
   if (!teacher) return;
 
-  const setVal = (elId, val) => {
-    const el = document.getElementById(elId);
-    if (el) el.value = val;
-  };
-
-  setVal('edit-teacher-id', String(teacher.id));
-  setVal('edit-teacher-old-url', teacher.image_url || '');
-  setVal('edit-teacher-old-path', teacher.file_path || '');
-  setVal('teacher-category', teacher.category || 'chu-dep');
-  setVal('teacher-sort', String(teacher.sort_order ?? 10));
+  setInputValue('edit-teacher-id', String(teacher.id));
+  setInputValue('edit-teacher-old-url', teacher.image_url || '');
+  setInputValue('edit-teacher-old-path', teacher.file_path || '');
+  setInputValue('teacher-category', teacher.category || 'chu-dep');
+  setInputValue('teacher-sort', String(teacher.sort_order ?? 10));
   const pinCheckbox = document.getElementById('teacher-is-pinned');
   if (pinCheckbox) pinCheckbox.checked = Boolean(teacher.is_pinned);
-  setVal('teacher-name', teacher.name || '');
-  setVal('teacher-subject-label', teacher.subject_label || '');
-  setVal('teacher-badge', teacher.badge || '');
-  setVal('teacher-degree', teacher.degree || '');
-  setVal('teacher-summary', teacher.summary || '');
-  setVal('teacher-bio', teacher.bio || '');
-  setVal('teacher-quote', teacher.quote || '');
-  setVal('teacher-highlights', parseTeacherHighlights(teacher.highlights).join('\n'));
+  setInputValue('teacher-name', teacher.name || '');
+  setInputValue('teacher-subject-label', teacher.subject_label || '');
+  setInputValue('teacher-badge', teacher.badge || '');
+  setInputValue('teacher-degree', teacher.degree || '');
+  setInputValue('teacher-summary', teacher.summary || '');
+  setInputValue('teacher-bio', teacher.bio || '');
+  setInputValue('teacher-quote', teacher.quote || '');
+  setInputValue('teacher-highlights', parseTeacherHighlights(teacher.highlights).join('\n'));
 
   const hint = document.getElementById('teacher-edit-image-hint');
   if (hint) {
@@ -90,13 +81,7 @@ async function deleteTeacher(id) {
     return;
   }
 
-  if (teacher.file_path) {
-    try {
-      await MediaAPI.removeFromSupabase(teacher.file_path);
-    } catch (storageErr) {
-      console.warn('Không thể xóa ảnh Storage sau khi đã xóa giáo viên:', storageErr);
-    }
-  }
+  await MediaAPI.safeRemoveFromSupabase(teacher.file_path, 'xóa giáo viên');
 
   const editingId = document.getElementById('edit-teacher-id')?.value || '';
   if (String(editingId) === String(teacher.id)) {
@@ -171,15 +156,14 @@ async function handleTeacherFormSubmit(event) {
   const oldPath = document.getElementById('edit-teacher-old-path')?.value || null;
 
   const category = document.getElementById('teacher-category')?.value || 'chu-dep';
-  const parsedSort = parseInt(document.getElementById('teacher-sort')?.value ?? '', 10);
-  const sort_order = Number.isNaN(parsedSort) ? 10 : parsedSort;
-  const name = (document.getElementById('teacher-name')?.value || '').trim();
-  const subject_label = (document.getElementById('teacher-subject-label')?.value || '').trim();
-  const badge = (document.getElementById('teacher-badge')?.value || '').trim();
-  const degree = (document.getElementById('teacher-degree')?.value || '').trim();
-  const summary = (document.getElementById('teacher-summary')?.value || '').trim();
-  const bio = (document.getElementById('teacher-bio')?.value || '').trim();
-  const quote = (document.getElementById('teacher-quote')?.value || '').trim();
+  const sort_order = parseIntInput('teacher-sort', 10);
+  const name = getTrimmedValue('teacher-name');
+  const subject_label = getTrimmedValue('teacher-subject-label');
+  const badge = getTrimmedValue('teacher-badge');
+  const degree = getTrimmedValue('teacher-degree');
+  const summary = getTrimmedValue('teacher-summary');
+  const bio = getTrimmedValue('teacher-bio');
+  const quote = getTrimmedValue('teacher-quote');
   const highlights = parseTeacherHighlights(document.getElementById('teacher-highlights')?.value || '');
   const is_pinned = Boolean(document.getElementById('teacher-is-pinned')?.checked);
   const imageFile = document.getElementById('teacher-image')?.files?.[0] || null;
@@ -218,25 +202,15 @@ async function handleTeacherFormSubmit(event) {
       ({ error } = editId ? await TeachersAPI.update(editId, basePayload) : await TeachersAPI.create(basePayload));
     }
     if (error) {
-      if (newlyUploadedPath) {
-        try {
-          await MediaAPI.removeFromSupabase(newlyUploadedPath);
-        } catch (cleanupErr) {
-          console.warn('Không thể dọn ảnh mồ côi trên Storage:', cleanupErr);
-        }
-        newlyUploadedPath = null;
-      }
+      await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
+      newlyUploadedPath = null;
       throw error;
     }
 
     // DB write succeeded; safe to remove old Storage file now
     newlyUploadedPath = null;
     if (shouldDeleteOldPath && oldPath) {
-      try {
-        await MediaAPI.removeFromSupabase(oldPath);
-      } catch (storageErr) {
-        console.warn('Không thể xóa ảnh cũ trên Storage sau khi cập nhật:', storageErr);
-      }
+      await MediaAPI.safeRemoveFromSupabase(oldPath, 'xóa ảnh cũ sau cập nhật');
     }
 
     alert(
@@ -248,13 +222,7 @@ async function handleTeacherFormSubmit(event) {
     if (onDataChangedCallback) onDataChangedCallback();
     await loadTeachersAdmin();
   } catch (err) {
-    if (newlyUploadedPath) {
-      try {
-        await MediaAPI.removeFromSupabase(newlyUploadedPath);
-      } catch (cleanupErr) {
-        console.warn('Không thể dọn ảnh mồ côi trên Storage:', cleanupErr);
-      }
-    }
+    await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
     alert('Có lỗi xảy ra: ' + (err?.message || err));
   } finally {
     if (btn) {

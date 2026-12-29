@@ -1,8 +1,9 @@
 // Sources: docs/02_REQUIREMENTS.md#FR-014; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin; docs/database/schema.md#7-bảng-top_students
 import { MediaAPI } from '../shared/api/media.api.js';
 import { StudentsAPI } from '../shared/api/students.api.js';
+import { isMissingTableError } from '../shared/api/supabase.client.js';
 import { topStudentLevelMeta } from '../shared/data/fallback-students.data.js';
-import { escapeAttr, escapeHtml } from '../shared/utils/dom.js';
+import { escapeAttr, escapeHtml, getTrimmedValue, parseIntInput, setInputValue } from '../shared/utils/dom.js';
 import { isSafeUrl } from '../shared/utils/media-url.js';
 
 let cachedStudents = [];
@@ -22,14 +23,10 @@ function toggleSchemaBanner(show, message = '') {
 
 export function resetStudentForm() {
   document.getElementById('student-form')?.reset();
-  const setVal = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.value = val;
-  };
-  setVal('edit-student-id', '');
-  setVal('edit-student-old-url', '');
-  setVal('edit-student-old-path', '');
-  setVal('student-sort', '10');
+  setInputValue('edit-student-id', '');
+  setInputValue('edit-student-old-url', '');
+  setInputValue('edit-student-old-path', '');
+  setInputValue('student-sort', '10');
 
   document.getElementById('student-edit-image-hint')?.classList.add('hidden');
   document.getElementById('student-compress-status')?.classList.add('hidden');
@@ -45,21 +42,16 @@ function startEditStudent(id) {
   const student = cachedStudents.find((item) => String(item.id) === String(id));
   if (!student) return;
 
-  const setVal = (elId, val) => {
-    const el = document.getElementById(elId);
-    if (el) el.value = val;
-  };
-
-  setVal('edit-student-id', String(student.id));
-  setVal('edit-student-old-url', student.image_url || '');
-  setVal('edit-student-old-path', student.file_path || '');
-  setVal('student-level', student.level || 'tieu-hoc');
-  setVal('student-sort', String(student.sort_order ?? 10));
-  setVal('student-name', student.name || '');
-  setVal('student-school', student.school || '');
-  setVal('student-score', student.score || '');
-  setVal('student-score-label', student.score_label || '');
-  setVal('student-achievement', student.achievement || '');
+  setInputValue('edit-student-id', String(student.id));
+  setInputValue('edit-student-old-url', student.image_url || '');
+  setInputValue('edit-student-old-path', student.file_path || '');
+  setInputValue('student-level', student.level || 'tieu-hoc');
+  setInputValue('student-sort', String(student.sort_order ?? 10));
+  setInputValue('student-name', student.name || '');
+  setInputValue('student-school', student.school || '');
+  setInputValue('student-score', student.score || '');
+  setInputValue('student-score-label', student.score_label || '');
+  setInputValue('student-achievement', student.achievement || '');
 
   const hint = document.getElementById('student-edit-image-hint');
   if (hint) {
@@ -88,13 +80,7 @@ async function deleteStudent(id) {
     return;
   }
 
-  if (student.file_path) {
-    try {
-      await MediaAPI.removeFromSupabase(student.file_path);
-    } catch (storageErr) {
-      console.warn('Không thể xóa ảnh Storage sau khi đã xóa học sinh:', storageErr);
-    }
-  }
+  await MediaAPI.safeRemoveFromSupabase(student.file_path, 'xóa học sinh');
 
   const editingId = document.getElementById('edit-student-id')?.value || '';
   if (String(editingId) === String(student.id)) {
@@ -112,9 +98,8 @@ export async function loadStudentsAdmin() {
   const { data, error } = await StudentsAPI.getAll(filterLevel);
 
   if (error) {
-    const looksMissingTable = /top_students|does not exist|schema cache/i.test(error.message || '');
     toggleSchemaBanner(
-      looksMissingTable,
+      isMissingTableError(error),
       'Cơ sở dữ liệu chưa có bảng top_students. Hãy chạy migration trong backend/schema.sql để bật quản lý Bảng Vàng học sinh.'
     );
     listEl.innerHTML = `<p class="text-sm text-red-500">Lỗi tải danh sách học sinh: ${escapeHtml(error.message)}</p>`;
@@ -175,13 +160,12 @@ async function handleStudentFormSubmit(event) {
   const oldPath = document.getElementById('edit-student-old-path')?.value || null;
 
   const level = document.getElementById('student-level')?.value || 'tieu-hoc';
-  const parsedSort = parseInt(document.getElementById('student-sort')?.value ?? '', 10);
-  const sort_order = Number.isNaN(parsedSort) ? 10 : parsedSort;
-  const name = (document.getElementById('student-name')?.value || '').trim();
-  const school = (document.getElementById('student-school')?.value || '').trim();
-  const score = (document.getElementById('student-score')?.value || '').trim();
-  const score_label = (document.getElementById('student-score-label')?.value || '').trim();
-  const achievement = (document.getElementById('student-achievement')?.value || '').trim();
+  const sort_order = parseIntInput('student-sort', 10);
+  const name = getTrimmedValue('student-name');
+  const school = getTrimmedValue('student-school');
+  const score = getTrimmedValue('student-score');
+  const score_label = getTrimmedValue('student-score-label');
+  const achievement = getTrimmedValue('student-achievement');
   const imageFile = document.getElementById('student-image')?.files?.[0] || null;
 
   if (btn) {
@@ -211,24 +195,14 @@ async function handleStudentFormSubmit(event) {
     const payload = { level, sort_order, name, school, score, score_label, achievement, image_url, file_path };
     const { error } = editId ? await StudentsAPI.update(editId, payload) : await StudentsAPI.create(payload);
     if (error) {
-      if (newlyUploadedPath) {
-        try {
-          await MediaAPI.removeFromSupabase(newlyUploadedPath);
-        } catch (cleanupErr) {
-          console.warn('Không thể dọn ảnh mồ côi trên Storage:', cleanupErr);
-        }
-        newlyUploadedPath = null;
-      }
+      await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
+      newlyUploadedPath = null;
       throw error;
     }
 
     newlyUploadedPath = null;
     if (shouldDeleteOldPath && oldPath) {
-      try {
-        await MediaAPI.removeFromSupabase(oldPath);
-      } catch (storageErr) {
-        console.warn('Không thể xóa ảnh cũ trên Storage sau khi cập nhật:', storageErr);
-      }
+      await MediaAPI.safeRemoveFromSupabase(oldPath, 'xóa ảnh cũ sau cập nhật');
     }
 
     alert(editId ? 'Cập nhật học sinh thành công!' : 'Đã thêm học sinh vào Bảng vàng!');
@@ -236,13 +210,7 @@ async function handleStudentFormSubmit(event) {
     if (onDataChangedCallback) onDataChangedCallback();
     await loadStudentsAdmin();
   } catch (err) {
-    if (newlyUploadedPath) {
-      try {
-        await MediaAPI.removeFromSupabase(newlyUploadedPath);
-      } catch (cleanupErr) {
-        console.warn('Không thể dọn ảnh mồ côi trên Storage:', cleanupErr);
-      }
-    }
+    await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
     alert('Có lỗi xảy ra: ' + (err?.message || err));
   } finally {
     if (btn) {

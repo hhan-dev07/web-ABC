@@ -1,8 +1,9 @@
 // Sources: docs/02_REQUIREMENTS.md#FR-009; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin; docs/database/schema.md#1-bảng-news_posts
 import { MediaAPI } from '../shared/api/media.api.js';
 import { NewsAPI } from '../shared/api/news.api.js';
+import { isMissingColumnError } from '../shared/api/supabase.client.js';
 import { formatEventDateTime, formatNewsDate, getEventBadge } from '../shared/utils/date.js';
-import { escapeAttr, escapeHtml } from '../shared/utils/dom.js';
+import { escapeAttr, escapeHtml, getTrimmedValue, setInputValue } from '../shared/utils/dom.js';
 import { isSafeUrl, isVideoUrl } from '../shared/utils/media-url.js';
 
 const CATEGORY_LABELS = {
@@ -20,11 +21,6 @@ const STATUS_LABELS = {
 let cachedPosts = [];
 let onDataChangedCallback = null;
 let listenersBound = false;
-
-function isMissingColumnError(error) {
-  if (!error) return false;
-  return error.code === '42703' || /column .* does not exist/i.test(error.message || '');
-}
 
 /**
  * Convert an ISO timestamp string to local `YYYY-MM-DDTHH:mm` for `<input type="datetime-local">`.
@@ -54,17 +50,13 @@ function fromDateTimeLocalValue(localValue) {
 
 export function resetPostForm() {
   document.getElementById('post-form')?.reset();
-  const setVal = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.value = val;
-  };
-  setVal('edit-post-id', '');
-  setVal('edit-post-old-url', '');
-  setVal('edit-post-old-path', '');
-  setVal('post-status', 'published');
-  setVal('post-event-date', '');
-  setVal('post-location', '');
-  setVal('post-author', 'Ban Học Thuật ABC');
+  setInputValue('edit-post-id', '');
+  setInputValue('edit-post-old-url', '');
+  setInputValue('edit-post-old-path', '');
+  setInputValue('post-status', 'published');
+  setInputValue('post-event-date', '');
+  setInputValue('post-location', '');
+  setInputValue('post-author', 'Ban Học Thuật ABC');
 
   const featuredEl = document.getElementById('post-is-featured');
   if (featuredEl) featuredEl.checked = false;
@@ -84,23 +76,18 @@ function startEditPost(id) {
   const post = cachedPosts.find((item) => String(item.id) === String(id));
   if (!post) return;
 
-  const setVal = (elId, val) => {
-    const el = document.getElementById(elId);
-    if (el) el.value = val;
-  };
-
-  setVal('edit-post-id', String(post.id));
-  setVal('edit-post-old-url', post.media_url || '');
-  setVal('edit-post-old-path', post.file_path || '');
-  setVal('post-category', post.category || 'su-kien');
-  setVal('post-status', post.status || 'published');
-  setVal('post-event-date', toDateTimeLocalValue(post.event_date));
-  setVal('post-location', post.location || '');
-  setVal('post-title', post.title || '');
-  setVal('post-summary', post.summary || '');
-  setVal('post-content', post.content || '');
-  setVal('post-author', post.author || 'Ban Học Thuật ABC');
-  setVal('post-external-url', post.file_path ? '' : (post.media_url || ''));
+  setInputValue('edit-post-id', String(post.id));
+  setInputValue('edit-post-old-url', post.media_url || '');
+  setInputValue('edit-post-old-path', post.file_path || '');
+  setInputValue('post-category', post.category || 'su-kien');
+  setInputValue('post-status', post.status || 'published');
+  setInputValue('post-event-date', toDateTimeLocalValue(post.event_date));
+  setInputValue('post-location', post.location || '');
+  setInputValue('post-title', post.title || '');
+  setInputValue('post-summary', post.summary || '');
+  setInputValue('post-content', post.content || '');
+  setInputValue('post-author', post.author || 'Ban Học Thuật ABC');
+  setInputValue('post-external-url', post.file_path ? '' : (post.media_url || ''));
 
   const featuredEl = document.getElementById('post-is-featured');
   if (featuredEl) featuredEl.checked = Boolean(post.is_featured);
@@ -133,11 +120,7 @@ async function deletePost(id) {
   }
 
   if (post.file_path) {
-    try {
-      await MediaAPI.removeFromSupabase(post.file_path);
-    } catch (storageErr) {
-      console.warn('Không thể xóa tệp Storage sau khi đã xóa bài:', storageErr);
-    }
+    await MediaAPI.safeRemoveFromSupabase(post.file_path, 'xóa bài viết');
   }
 
   const editingId = document.getElementById('edit-post-id')?.value || '';
@@ -225,6 +208,41 @@ export async function loadPosts() {
   }).join('');
 }
 
+async function uploadSelectedPostMedia(selectedFile, category, oldPath, ui) {
+  const { statusEl, progressWrap, progressBar, progressText } = ui;
+  const isVideo = selectedFile.type.startsWith('video/') || /\.(mp4|mov|webm|avi)$/i.test(selectedFile.name);
+
+  if (isVideo) {
+    const sizeMB = (selectedFile.size / (1024 * 1024)).toFixed(1);
+    progressWrap?.classList.remove('hidden');
+    if (progressBar) progressBar.style.width = '0%';
+    if (progressText) progressText.textContent = `Đang tải video (${sizeMB} MB) lên Cloudinary: 0%`;
+
+    const mediaUrl = await MediaAPI.uploadVideoToCloudinary(selectedFile, (percent) => {
+      if (progressBar) progressBar.style.width = `${percent}%`;
+      if (progressText) progressText.textContent = `Đang tải video (${sizeMB} MB) lên Cloudinary: ${percent}%`;
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `Đã tải video lên Cloudinary thành công (${sizeMB} MB)!`;
+      statusEl.classList.remove('hidden');
+    }
+    return { mediaUrl, filePath: null, newlyUploadedPath: null, shouldDeleteOldPath: Boolean(oldPath) };
+  }
+
+  const uploaded = await MediaAPI.uploadImageToSupabase(selectedFile, category, 1200, 0.82);
+  if (statusEl) {
+    statusEl.textContent = `Đã nén ảnh: ${uploaded.originalKB} KB → ${uploaded.compressedKB} KB (WebP)`;
+    statusEl.classList.remove('hidden');
+  }
+  return {
+    mediaUrl: uploaded.publicUrl,
+    filePath: uploaded.filePath,
+    newlyUploadedPath: uploaded.filePath,
+    shouldDeleteOldPath: Boolean(oldPath && oldPath !== uploaded.filePath)
+  };
+}
+
 async function handlePostFormSubmit(event) {
   event.preventDefault();
   const btn = document.getElementById('submit-post-btn');
@@ -240,14 +258,14 @@ async function handlePostFormSubmit(event) {
   const category = document.getElementById('post-category')?.value || 'su-kien';
   const status = document.getElementById('post-status')?.value || 'published';
   const event_date = fromDateTimeLocalValue(document.getElementById('post-event-date')?.value || '');
-  const location = (document.getElementById('post-location')?.value || '').trim() || null;
+  const location = getTrimmedValue('post-location') || null;
   const is_featured = Boolean(document.getElementById('post-is-featured')?.checked);
-  const title = (document.getElementById('post-title')?.value || '').trim();
-  const summary = (document.getElementById('post-summary')?.value || '').trim();
-  const content = (document.getElementById('post-content')?.value || '').trim();
-  const author = (document.getElementById('post-author')?.value || '').trim();
+  const title = getTrimmedValue('post-title');
+  const summary = getTrimmedValue('post-summary');
+  const content = getTrimmedValue('post-content');
+  const author = getTrimmedValue('post-author');
   const selectedFile = document.getElementById('post-image')?.files?.[0] || null;
-  const externalUrl = (document.getElementById('post-external-url')?.value || '').trim();
+  const externalUrl = getTrimmedValue('post-external-url');
 
   if (externalUrl && !isSafeUrl(externalUrl)) {
     alert('Liên kết media không hợp lệ. Vui lòng dùng đường dẫn http:// hoặc https://.');
@@ -261,45 +279,23 @@ async function handlePostFormSubmit(event) {
   progressWrap?.classList.add('hidden');
 
   let newlyUploadedPath = null;
-  let shouldDeleteOldPath = false;
+  let shouldDeleteOldPath = Boolean(externalUrl && oldPath);
 
   try {
     let mediaUrl = externalUrl || oldUrl;
     let filePath = externalUrl ? null : oldPath;
 
     if (selectedFile) {
-      const isVideo = selectedFile.type.startsWith('video/') || /\.(mp4|mov|webm|avi)$/i.test(selectedFile.name);
-      if (isVideo) {
-        const sizeMB = (selectedFile.size / (1024 * 1024)).toFixed(1);
-        progressWrap?.classList.remove('hidden');
-        if (progressBar) progressBar.style.width = '0%';
-        if (progressText) progressText.textContent = `Đang tải video (${sizeMB} MB) lên Cloudinary: 0%`;
-
-        mediaUrl = await MediaAPI.uploadVideoToCloudinary(selectedFile, (percent) => {
-          if (progressBar) progressBar.style.width = `${percent}%`;
-          if (progressText) progressText.textContent = `Đang tải video (${sizeMB} MB) lên Cloudinary: ${percent}%`;
-        });
-
-        filePath = null;
-        shouldDeleteOldPath = Boolean(oldPath);
-
-        if (statusEl) {
-          statusEl.textContent = `Đã tải video lên Cloudinary thành công (${sizeMB} MB)!`;
-          statusEl.classList.remove('hidden');
-        }
-      } else {
-        const uploaded = await MediaAPI.uploadImageToSupabase(selectedFile, category, 1200, 0.82);
-        newlyUploadedPath = uploaded.filePath;
-        if (statusEl) {
-          statusEl.textContent = `Đã nén ảnh: ${uploaded.originalKB} KB → ${uploaded.compressedKB} KB (WebP)`;
-          statusEl.classList.remove('hidden');
-        }
-        mediaUrl = uploaded.publicUrl;
-        filePath = uploaded.filePath;
-        shouldDeleteOldPath = Boolean(oldPath && oldPath !== uploaded.filePath);
-      }
-    } else if (externalUrl && oldPath) {
-      shouldDeleteOldPath = true;
+      const uploadedMedia = await uploadSelectedPostMedia(selectedFile, category, oldPath, {
+        statusEl,
+        progressWrap,
+        progressBar,
+        progressText
+      });
+      mediaUrl = uploadedMedia.mediaUrl;
+      filePath = uploadedMedia.filePath;
+      newlyUploadedPath = uploadedMedia.newlyUploadedPath;
+      shouldDeleteOldPath = uploadedMedia.shouldDeleteOldPath;
     }
 
     const payload = {
@@ -318,14 +314,8 @@ async function handlePostFormSubmit(event) {
 
     const { error } = editId ? await NewsAPI.update(editId, payload) : await NewsAPI.create(payload);
     if (error) {
-      if (newlyUploadedPath) {
-        try {
-          await MediaAPI.removeFromSupabase(newlyUploadedPath);
-        } catch (cleanupErr) {
-          console.warn('Không thể dọn tệp mồ côi trên Storage:', cleanupErr);
-        }
-        newlyUploadedPath = null;
-      }
+      await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
+      newlyUploadedPath = null;
       if (isMissingColumnError(error)) {
         throw new Error('Cơ sở dữ liệu chưa có cột sự kiện mới (status, event_date, location, is_featured). Vui lòng chạy migration backend/schema.sql trước khi lưu.');
       }
@@ -335,11 +325,7 @@ async function handlePostFormSubmit(event) {
     // DB write succeeded; safe to remove old Storage file now
     newlyUploadedPath = null;
     if (shouldDeleteOldPath && oldPath) {
-      try {
-        await MediaAPI.removeFromSupabase(oldPath);
-      } catch (storageErr) {
-        console.warn('Không thể xóa tệp cũ trên Storage sau khi cập nhật:', storageErr);
-      }
+      await MediaAPI.safeRemoveFromSupabase(oldPath, 'xóa tệp cũ sau cập nhật');
     }
 
     alert(editId ? 'Cập nhật bài viết thành công!' : 'Lưu bài viết thành công!');
@@ -347,13 +333,7 @@ async function handlePostFormSubmit(event) {
     if (onDataChangedCallback) onDataChangedCallback();
     await loadPosts();
   } catch (err) {
-    if (newlyUploadedPath) {
-      try {
-        await MediaAPI.removeFromSupabase(newlyUploadedPath);
-      } catch (cleanupErr) {
-        console.warn('Không thể dọn tệp mồ côi trên Storage:', cleanupErr);
-      }
-    }
+    await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
     alert('Có lỗi xảy ra: ' + (err?.message || err));
   } finally {
     if (btn) {

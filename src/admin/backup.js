@@ -4,6 +4,7 @@ import { LeadsAPI } from '../shared/api/leads.api.js';
 import { NewsAPI } from '../shared/api/news.api.js';
 import { StudentsAPI } from '../shared/api/students.api.js';
 import { TeachersAPI } from '../shared/api/teachers.api.js';
+import { triggerBlobDownload } from '../shared/utils/dom.js';
 
 export async function exportBackupJSON() {
   let newsRes;
@@ -50,15 +51,11 @@ export async function exportBackupJSON() {
     backupPayload.leads_error = leadsRes.error.message || 'Không thể tải bảng leads.';
   }
 
-  const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `backup-trungtam-abc-${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  triggerBlobDownload(
+    JSON.stringify(backupPayload, null, 2),
+    'application/json;charset=utf-8',
+    `backup-trungtam-abc-${new Date().toISOString().slice(0, 10)}.json`
+  );
 
   const warnings = [];
   if (studentsRes.error) warnings.push(`bảng top_students (${studentsRes.error.message})`);

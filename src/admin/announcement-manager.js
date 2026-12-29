@@ -1,7 +1,8 @@
 // Sources: docs/02_REQUIREMENTS.md#FR-015; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin; docs/database/schema.md#8-bảng-announcements
 import { AnnouncementsAPI } from '../shared/api/announcements.api.js';
 import { MediaAPI } from '../shared/api/media.api.js';
-import { escapeAttr, escapeHtml } from '../shared/utils/dom.js';
+import { isMissingTableError } from '../shared/api/supabase.client.js';
+import { escapeAttr, escapeHtml, getTrimmedValue, parseIntInput, setInputValue } from '../shared/utils/dom.js';
 import { isSafeUrl } from '../shared/utils/media-url.js';
 
 let cachedAnnouncements = [];
@@ -21,17 +22,13 @@ function toggleSchemaBanner(show, message = '') {
 
 export function resetAnnouncementForm() {
   document.getElementById('announcement-form')?.reset();
-  const setVal = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.value = val;
-  };
-  setVal('edit-announcement-id', '');
-  setVal('edit-announcement-old-url', '');
-  setVal('edit-announcement-old-path', '');
-  setVal('announcement-badge', 'Sắp diễn ra');
-  setVal('announcement-sort', '1');
-  setVal('announcement-cta-label', 'Đăng ký tham gia ngay');
-  setVal('announcement-cta-link', '#dang-ky-form');
+  setInputValue('edit-announcement-id', '');
+  setInputValue('edit-announcement-old-url', '');
+  setInputValue('edit-announcement-old-path', '');
+  setInputValue('announcement-badge', 'Sắp diễn ra');
+  setInputValue('announcement-sort', '1');
+  setInputValue('announcement-cta-label', 'Đăng ký tham gia ngay');
+  setInputValue('announcement-cta-link', '#dang-ky-form');
 
   const activeCheckbox = document.getElementById('announcement-is-active');
   if (activeCheckbox) activeCheckbox.checked = true;
@@ -50,22 +47,17 @@ function startEditAnnouncement(id) {
   const item = cachedAnnouncements.find((row) => String(row.id) === String(id));
   if (!item) return;
 
-  const setVal = (elId, val) => {
-    const el = document.getElementById(elId);
-    if (el) el.value = val;
-  };
-
-  setVal('edit-announcement-id', String(item.id));
-  setVal('edit-announcement-old-url', item.image_url || '');
-  setVal('edit-announcement-old-path', item.file_path || '');
-  setVal('announcement-badge', item.badge || 'Sắp diễn ra');
-  setVal('announcement-sort', String(item.sort_order ?? 1));
-  setVal('announcement-title', item.title || '');
-  setVal('announcement-event-time', item.event_time || '');
-  setVal('announcement-summary', item.summary || '');
-  setVal('announcement-content', item.content || '');
-  setVal('announcement-cta-label', item.cta_label || 'Đăng ký tham gia ngay');
-  setVal('announcement-cta-link', item.cta_link || '#dang-ky-form');
+  setInputValue('edit-announcement-id', String(item.id));
+  setInputValue('edit-announcement-old-url', item.image_url || '');
+  setInputValue('edit-announcement-old-path', item.file_path || '');
+  setInputValue('announcement-badge', item.badge || 'Sắp diễn ra');
+  setInputValue('announcement-sort', String(item.sort_order ?? 1));
+  setInputValue('announcement-title', item.title || '');
+  setInputValue('announcement-event-time', item.event_time || '');
+  setInputValue('announcement-summary', item.summary || '');
+  setInputValue('announcement-content', item.content || '');
+  setInputValue('announcement-cta-label', item.cta_label || 'Đăng ký tham gia ngay');
+  setInputValue('announcement-cta-link', item.cta_link || '#dang-ky-form');
 
   const activeCheckbox = document.getElementById('announcement-is-active');
   if (activeCheckbox) activeCheckbox.checked = Boolean(item.is_active);
@@ -97,13 +89,7 @@ async function deleteAnnouncement(id) {
     return;
   }
 
-  if (item.file_path) {
-    try {
-      await MediaAPI.removeFromSupabase(item.file_path);
-    } catch (storageErr) {
-      console.warn('Không thể xóa ảnh Storage sau khi đã xóa thông báo:', storageErr);
-    }
-  }
+  await MediaAPI.safeRemoveFromSupabase(item.file_path, 'xóa thông báo');
 
   const editingId = document.getElementById('edit-announcement-id')?.value || '';
   if (String(editingId) === String(item.id)) {
@@ -119,9 +105,8 @@ export async function loadAnnouncementsAdmin() {
 
   const { data, error } = await AnnouncementsAPI.getAll(false);
   if (error) {
-    const looksMissingTable = /announcements|does not exist|schema cache/i.test(error.message || '');
     toggleSchemaBanner(
-      looksMissingTable,
+      isMissingTableError(error),
       'Cơ sở dữ liệu chưa có bảng announcements. Hãy chạy migration trong backend/schema.sql để bật quản lý thông báo sự kiện.'
     );
     listEl.innerHTML = `<p class="text-sm text-red-500">Lỗi tải danh sách thông báo: ${escapeHtml(error.message)}</p>`;
@@ -183,16 +168,15 @@ async function handleAnnouncementFormSubmit(event) {
   const oldUrl = document.getElementById('edit-announcement-old-url')?.value || null;
   const oldPath = document.getElementById('edit-announcement-old-path')?.value || null;
 
-  const badge = (document.getElementById('announcement-badge')?.value || '').trim() || 'Sắp diễn ra';
-  const parsedSort = parseInt(document.getElementById('announcement-sort')?.value ?? '', 10);
-  const sort_order = Number.isNaN(parsedSort) ? 1 : parsedSort;
+  const badge = getTrimmedValue('announcement-badge') || 'Sắp diễn ra';
+  const sort_order = parseIntInput('announcement-sort', 1);
   const is_active = Boolean(document.getElementById('announcement-is-active')?.checked);
-  const title = (document.getElementById('announcement-title')?.value || '').trim();
-  const event_time = (document.getElementById('announcement-event-time')?.value || '').trim();
-  const summary = (document.getElementById('announcement-summary')?.value || '').trim();
-  const content = (document.getElementById('announcement-content')?.value || '').trim();
-  const cta_label = (document.getElementById('announcement-cta-label')?.value || '').trim() || 'Đăng ký tham gia ngay';
-  const cta_link = (document.getElementById('announcement-cta-link')?.value || '').trim() || '#dang-ky-form';
+  const title = getTrimmedValue('announcement-title');
+  const event_time = getTrimmedValue('announcement-event-time');
+  const summary = getTrimmedValue('announcement-summary');
+  const content = getTrimmedValue('announcement-content');
+  const cta_label = getTrimmedValue('announcement-cta-label') || 'Đăng ký tham gia ngay';
+  const cta_link = getTrimmedValue('announcement-cta-link') || '#dang-ky-form';
   const imageFile = document.getElementById('announcement-image')?.files?.[0] || null;
 
   if (btn) {
@@ -238,24 +222,14 @@ async function handleAnnouncementFormSubmit(event) {
       : await AnnouncementsAPI.create(payload);
 
     if (error) {
-      if (newlyUploadedPath) {
-        try {
-          await MediaAPI.removeFromSupabase(newlyUploadedPath);
-        } catch (cleanupErr) {
-          console.warn('Không thể dọn ảnh mồ côi trên Storage:', cleanupErr);
-        }
-        newlyUploadedPath = null;
-      }
+      await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
+      newlyUploadedPath = null;
       throw error;
     }
 
     newlyUploadedPath = null;
     if (shouldDeleteOldPath && oldPath) {
-      try {
-        await MediaAPI.removeFromSupabase(oldPath);
-      } catch (storageErr) {
-        console.warn('Không thể xóa ảnh cũ trên Storage sau khi cập nhật:', storageErr);
-      }
+      await MediaAPI.safeRemoveFromSupabase(oldPath, 'xóa ảnh cũ sau cập nhật');
     }
 
     alert(editId ? 'Cập nhật thông báo sự kiện thành công!' : 'Đã thêm thông báo sự kiện mới!');
@@ -263,13 +237,7 @@ async function handleAnnouncementFormSubmit(event) {
     if (onDataChangedCallback) onDataChangedCallback();
     await loadAnnouncementsAdmin();
   } catch (err) {
-    if (newlyUploadedPath) {
-      try {
-        await MediaAPI.removeFromSupabase(newlyUploadedPath);
-      } catch (cleanupErr) {
-        console.warn('Không thể dọn ảnh mồ côi trên Storage:', cleanupErr);
-      }
-    }
+    await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
     alert('Có lỗi xảy ra: ' + (err?.message || err));
   } finally {
     if (btn) {
