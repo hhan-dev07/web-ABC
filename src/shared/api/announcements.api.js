@@ -1,12 +1,5 @@
 // Sources: docs/database/schema.md#8-bảng-announcements; docs/architecture/shared-core.md#2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas; docs/02_REQUIREMENTS.md#FR-015
-import { supabaseClient } from './supabase.client.js';
-
-function unavailableResult() {
-  return {
-    data: null,
-    error: new Error('Chưa cấu hình kết nối Supabase (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY).')
-  };
-}
+import { supabaseClient, unavailableResult } from './supabase.client.js';
 
 export const AnnouncementsAPI = {
   async getAll(onlyActive = false) {
@@ -26,7 +19,7 @@ export const AnnouncementsAPI = {
   },
 
   async count() {
-    if (!supabaseClient) return { count: 0, ...unavailableResult() };
+    if (!supabaseClient) return unavailableResult({ count: 0 });
     return await supabaseClient
       .from('announcements')
       .select('*', { count: 'exact', head: true });

@@ -1,6 +1,11 @@
 // Sources: docs/02_REQUIREMENTS.md#FR-004; docs/02_REQUIREMENTS.md#FR-005; docs/02_REQUIREMENTS.md#AC-003
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import {
+  isMissingColumnError,
+  isMissingTableError,
+  unavailableResult
+} from '../src/shared/api/supabase.client.js';
 import { escapeHtml, escapeAttr } from '../src/shared/utils/dom.js';
 import {
   parseYouTubeId,
@@ -121,5 +126,29 @@ describe('buildNewsMediaHTML', () => {
     assert.equal(cardHtml.includes('autoplay'), false);
     assert.equal(modalHtml.includes('autoplay'), true);
     assert.equal(/onerror\s*=/i.test(cardHtml), false);
+  });
+});
+
+describe('supabase error helpers', () => {
+  it('detects missing column errors by Postgres code or message', () => {
+    assert.equal(isMissingColumnError(null), false);
+    assert.equal(isMissingColumnError({ code: '42703' }), true);
+    assert.equal(isMissingColumnError({ message: 'column news_posts.status does not exist' }), true);
+    assert.equal(isMissingColumnError({ code: '23505', message: 'duplicate key' }), false);
+  });
+
+  it('detects missing table errors by code or schema cache message', () => {
+    assert.equal(isMissingTableError(null), false);
+    assert.equal(isMissingTableError({ code: '42P01' }), true);
+    assert.equal(isMissingTableError({ code: 'PGRST205' }), true);
+    assert.equal(isMissingTableError({ message: "Could not find the table 'public.top_students' in the schema cache" }), true);
+    assert.equal(isMissingTableError({ code: '42501', message: 'permission denied' }), false);
+  });
+
+  it('builds unavailableResult with optional extra fields', () => {
+    const res = unavailableResult({ count: 0 });
+    assert.equal(res.data, null);
+    assert.equal(res.count, 0);
+    assert.ok(res.error instanceof Error);
   });
 });

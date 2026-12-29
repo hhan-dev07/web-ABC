@@ -1,17 +1,9 @@
 // Sources: docs/architecture/shared-core.md#2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas; docs/database/schema.md#1-bảng-news_posts
-import { supabaseClient } from './supabase.client.js';
-
-function isMissingColumnError(error) {
-  if (!error) return false;
-  return error.code === '42703' || /column .* does not exist/i.test(error.message || '');
-}
-
-function unavailableResult() {
-  return {
-    data: null,
-    error: new Error('Chưa cấu hình kết nối Supabase (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY).')
-  };
-}
+import {
+  isMissingColumnError,
+  supabaseClient,
+  unavailableResult
+} from './supabase.client.js';
 
 export const NewsAPI = {
   async getPublic(category = 'all') {

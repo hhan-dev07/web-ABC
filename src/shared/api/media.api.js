@@ -70,6 +70,18 @@ export const MediaAPI = {
     await supabaseClient.storage.from('news-media').remove([filePath]);
   },
 
+  async safeRemoveFromSupabase(filePath, contextLabel = '') {
+    if (!filePath) return true;
+    try {
+      await this.removeFromSupabase(filePath);
+      return true;
+    } catch (err) {
+      const suffix = contextLabel ? ` (${contextLabel})` : '';
+      console.warn(`Không thể xóa tệp Storage${suffix}:`, err);
+      return false;
+    }
+  },
+
   uploadVideoToCloudinary(file, onProgress) {
     return new Promise((resolve, reject) => {
       if (!CLOUDINARY_CONFIG.cloudName || !CLOUDINARY_CONFIG.uploadPreset) {
