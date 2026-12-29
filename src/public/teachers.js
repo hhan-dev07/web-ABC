@@ -1,6 +1,10 @@
 // Sources: docs/architecture/home-modules.md#1-danh-sách-module-dự-kiến-srcpublic; docs/02_REQUIREMENTS.md#FR-003
 import { TeachersAPI } from '../shared/api/teachers.api.js';
-import { defaultStaticTeachers, mapTeacherTheme } from '../shared/data/fallback-teachers.data.js';
+import {
+  defaultStaticTeachers,
+  mapTeacherTheme,
+  parseTeacherHighlights
+} from '../shared/data/fallback-teachers.data.js';
 import { closeModal, escapeAttr, escapeHtml, openModal } from '../shared/utils/dom.js';
 import { isSafeUrl } from '../shared/utils/media-url.js';
 import { animateActivePill, animateCardsEntrance, animateModalOpen } from './animations.js';
@@ -71,6 +75,10 @@ export function renderTeachersGrid() {
                   class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#16100C]/65 via-transparent to-transparent"></div>
+                ${teacher.isPinned
+                  ? `<div class="absolute top-3 left-3"><span class="inline-flex items-center gap-1 bg-[#C2410C] text-white text-[10px] font-semibold uppercase tracking-wide px-2.5 py-1 rounded-full shadow-sm"><i class="fa-solid fa-thumbtack text-[9px]"></i> Nổi bật</span></div>`
+                  : ''
+                }
                 <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 text-[#1F1610] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm" title="Xem hồ sơ">
                   <i class="fa-solid fa-expand text-[10px]"></i>
                 </div>
@@ -158,6 +166,21 @@ export function openTeacherDetail(teacherId) {
     .map((p) => `<p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(p.trim())}</p>`)
     .join('');
 
+  const quoteHtml = teacher.quote
+    ? `<blockquote class="font-serif italic text-sm sm:text-[15px] text-[#1F1610] bg-[#FAF8F4] border-l-2 border-[#C2410C] rounded-r-xl px-4 py-3 leading-relaxed">&ldquo;${escapeHtml(teacher.quote)}&rdquo;</blockquote>`
+    : '';
+
+  const highlightsHtml = Array.isArray(teacher.highlights) && teacher.highlights.length > 0
+    ? `<ul class="space-y-1.5 pt-2">
+        ${teacher.highlights.map((item) => `
+          <li class="flex items-start gap-2 text-xs sm:text-sm text-[#5C5147]">
+            <i class="fa-solid fa-check text-[#C2410C] mt-1 shrink-0 text-[11px]"></i>
+            <span>${escapeHtml(item)}</span>
+          </li>
+        `).join('')}
+      </ul>`
+    : '';
+
   body.innerHTML = `
     <div class="grid grid-cols-1 sm:grid-cols-5 gap-6 p-6 sm:p-8 pt-2">
       <div class="sm:col-span-2">
@@ -184,6 +207,9 @@ export function openTeacherDetail(teacherId) {
             <i class="fa-solid fa-graduation-cap text-[#C2410C] mt-0.5 shrink-0"></i>
             <span>${escapeHtml(teacher.degree)}</span>
           </div>
+
+          ${quoteHtml}
+          ${highlightsHtml}
 
           <div class="pt-2 border-t border-[#E7DFD3] space-y-2.5">
             ${bioParagraphs}
@@ -241,6 +267,9 @@ async function fetchTeachers() {
           degree: row.degree || '',
           summary: row.summary || '',
           bio: row.bio || '',
+          quote: String(row.quote || '').trim(),
+          highlights: parseTeacherHighlights(row.highlights),
+          isPinned: Boolean(row.is_pinned),
           image: row.image_url || theme.fallbackImg,
           fallbackImg: theme.fallbackImg
         };

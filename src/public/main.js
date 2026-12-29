@@ -3,6 +3,7 @@ import '../shared/styles/main.css';
 import { bindEscapeToClose } from '../shared/utils/dom.js';
 import { isSafeUrl } from '../shared/utils/media-url.js';
 import { initAnimations } from './animations.js';
+import { closeAnnouncementModal, initAnnouncements } from './announcements.js';
 import { initChatbox } from './chatbox.js';
 import { initLeadForm } from './lead-form.js';
 import { closeFacilityLightbox, initLightbox } from './lightbox.js';
@@ -39,6 +40,7 @@ function bindGlobalImageFallbacks() {
 function bootstrap() {
   bindGlobalImageFallbacks();
   initNavbar();
+  initAnnouncements();
   initPrograms();
   initTeachers();
   initStudents();
@@ -49,6 +51,7 @@ function bootstrap() {
   initAnimations();
 
   bindEscapeToClose(() => [
+    closeAnnouncementModal,
     closeNewsDetailModal,
     closeTeacherDetail,
     closeStudentDetail,

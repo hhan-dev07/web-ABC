@@ -118,6 +118,19 @@ Không chỉ dạy kiến thức, thầy còn mong muốn giúp mỗi học sinh
 
 export const teachersList = defaultStaticTeachers;
 
+/**
+ * Parse teacher highlight items from either an array or newline-delimited text.
+ */
+export function parseTeacherHighlights(input) {
+  if (Array.isArray(input)) {
+    return input.map((item) => String(item || '').trim()).filter(Boolean);
+  }
+  if (typeof input === 'string') {
+    return input.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  }
+  return [];
+}
+
 export function mapTeacherTheme(category) {
   if (category === 'van-hoa') {
     return {

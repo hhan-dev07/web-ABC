@@ -183,22 +183,27 @@
       <!-- THANH CHUYỂN TAB QUẢN LÝ -->
       <div class="bg-white p-2 rounded-2xl border border-amber-100 shadow-sm flex flex-wrap gap-2">
         <button type="button" id="admin-tab-news" data-admin-tab="news"
-          class="flex-1 min-w-[160px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+          class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-newspaper"></i>
           <span>Bài viết & Sự kiện</span>
         </button>
         <button type="button" id="admin-tab-teachers" data-admin-tab="teachers"
-          class="flex-1 min-w-[160px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-chalkboard-user"></i>
           <span>Đội ngũ Giáo viên</span>
         </button>
         <button type="button" id="admin-tab-students" data-admin-tab="students"
-          class="flex-1 min-w-[160px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-trophy"></i>
           <span>Bảng Vàng học sinh</span>
         </button>
+        <button type="button" id="admin-tab-announcements" data-admin-tab="announcements"
+          class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-bullhorn"></i>
+          <span>Thông báo sự kiện</span>
+        </button>
         <button type="button" id="admin-tab-leads" data-admin-tab="leads"
-          class="flex-1 min-w-[160px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-address-book"></i>
           <span>Leads đăng ký</span>
           <span id="tab-leads-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-orange-500 text-white hidden">0</span>
@@ -436,6 +441,24 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
             </div>
 
+            <label for="teacher-is-pinned" class="flex items-center gap-2 p-3 rounded-xl bg-amber-50/50 border border-amber-200/70 text-sm font-medium text-amber-950 cursor-pointer">
+              <input type="checkbox" id="teacher-is-pinned"
+                class="w-4 h-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer" />
+              <span><i class="fa-solid fa-thumbtack text-amber-600 mr-1"></i> Ghim giáo viên lên đầu danh sách trang chủ</span>
+            </label>
+
+            <div>
+              <label for="teacher-quote" class="block text-sm font-medium text-slate-700 mb-1">Câu trích dẫn / Triết lý giảng dạy (tùy chọn)</label>
+              <input type="text" id="teacher-quote" placeholder="VD: Dạy học bằng cái tâm, đồng hành cùng từng bước tiến của con"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="teacher-highlights" class="block text-sm font-medium text-slate-700 mb-1">Thành tích nổi bật (mỗi dòng 1 ý, tùy chọn)</label>
+              <textarea id="teacher-highlights" rows="3" placeholder="VD:&#10;10+ năm kinh nghiệm bồi dưỡng&#10;Hơn 200 học sinh đạt giải cấp Quận"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
             <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70">
               <label for="teacher-image" class="block text-sm font-medium text-slate-700 mb-1">
                 <i class="fa-solid fa-camera text-amber-600 mr-1"></i> Ảnh chân dung Thầy / Cô
@@ -586,7 +609,120 @@
         </section>
       </div>
 
-      <!-- ==================== TAB 4: QUẢN LÝ LEADS ĐĂNG KÝ ==================== -->
+      <!-- ==================== TAB 4: QUẢN LÝ THÔNG BÁO SỰ KIỆN (CHUÔNG) ==================== -->
+      <div id="panel-announcements" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="announcement-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-bullhorn text-amber-500"></i> Thêm Thông Báo Sự Kiện
+            </h2>
+            <button type="button" id="cancel-edit-announcement-btn"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+              Hủy sửa
+            </button>
+          </div>
+
+          <form id="announcement-form" class="space-y-3.5">
+            <input type="hidden" id="edit-announcement-id" value="" />
+            <input type="hidden" id="edit-announcement-old-url" value="" />
+            <input type="hidden" id="edit-announcement-old-path" value="" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="announcement-badge" class="block text-sm font-medium text-slate-700 mb-1">Nhãn nổi bật</label>
+                <input type="text" id="announcement-badge" value="Sắp diễn ra" required placeholder="VD: Sắp diễn ra, Sự kiện hot"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="announcement-sort" class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
+                <input type="number" id="announcement-sort" value="1" min="0" max="100" required
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+            </div>
+
+            <label for="announcement-is-active" class="flex items-start gap-2.5 p-3 rounded-xl bg-amber-50/80 border border-amber-200/90 cursor-pointer hover:bg-amber-100/60 transition">
+              <input type="checkbox" id="announcement-is-active" checked
+                class="mt-0.5 w-4 h-4 rounded border-amber-400 text-amber-600 focus:ring-amber-500 cursor-pointer" />
+              <div class="min-w-0">
+                <span class="block text-sm font-bold text-amber-900">
+                  <i class="fa-solid fa-bell text-amber-600 mr-1"></i> Bật hiển thị trên chuông thông báo
+                </span>
+                <span class="block text-[11px] text-slate-600 mt-0.5">
+                  Tắt ô này nếu sự kiện đã kết thúc mà vẫn muốn giữ lại trong Admin.
+                </span>
+              </div>
+            </label>
+
+            <div>
+              <label for="announcement-title" class="block text-sm font-medium text-slate-700 mb-1">Tiêu đề sự kiện / thông báo</label>
+              <input type="text" id="announcement-title" required placeholder="VD: Ngày hội trải nghiệm Cờ vua & Tin học IC3"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="announcement-event-time" class="block text-sm font-medium text-slate-700 mb-1">Thời gian diễn ra (tùy chọn)</label>
+              <input type="text" id="announcement-event-time" placeholder="VD: 08:30 Chủ Nhật, 15/01/2027"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="announcement-summary" class="block text-sm font-medium text-slate-700 mb-1">Tóm tắt ngắn</label>
+              <textarea id="announcement-summary" rows="2" required placeholder="Mô tả ngắn gọn 1–2 câu..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div>
+              <label for="announcement-content" class="block text-sm font-medium text-slate-700 mb-1">Nội dung chi tiết</label>
+              <textarea id="announcement-content" rows="4" required placeholder="Thông tin chi tiết sự kiện, quyền lợi tham gia..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="announcement-cta-label" class="block text-sm font-medium text-slate-700 mb-1">Chữ trên nút hành động</label>
+                <input type="text" id="announcement-cta-label" value="Đăng ký tham gia ngay"
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="announcement-cta-link" class="block text-sm font-medium text-slate-700 mb-1">Liên kết nút hành động</label>
+                <input type="text" id="announcement-cta-link" value="#dang-ky-form" placeholder="#dang-ky-form hoặc https://..."
+                  class="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70">
+              <label for="announcement-image" class="block text-sm font-medium text-slate-700 mb-1">
+                <i class="fa-solid fa-image text-amber-600 mr-1"></i> Ảnh banner sự kiện (tự nén WebP)
+              </label>
+              <input type="file" id="announcement-image" accept="image/*"
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+              <p id="announcement-edit-image-hint" class="text-xs text-amber-700 mt-1 hidden"></p>
+              <p id="announcement-compress-status" class="text-xs text-emerald-700 font-medium mt-1 hidden"></p>
+            </div>
+
+            <button type="submit" id="submit-announcement-btn"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu thông báo sự kiện
+            </button>
+          </form>
+        </section>
+
+        <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-bell text-amber-500"></i> Danh Sách Thông Báo Sự Kiện
+            </h2>
+          </div>
+
+          <div id="announcements-schema-banner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900"></div>
+
+          <div id="announcements-admin-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải danh sách thông báo...</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 5: QUẢN LÝ LEADS ĐĂNG KÝ ==================== -->
       <div id="panel-leads" class="hidden">
         <section class="bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-3 mb-4">

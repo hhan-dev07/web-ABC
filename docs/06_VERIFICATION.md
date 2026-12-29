@@ -7,9 +7,21 @@
 | Name | Kiểm chứng và debug (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-24T22:00+07:00 |
+| Last updated | 2026-12-29T08:45+07:00 |
 | Updated by | HoangDang |
-| Phạm vi | Bằng chứng kiểm chứng bộ `docs/`, **Tasks 1–5 (Vite MPA chạy local, QA + Independent Review)** và **port Hall of Fame (`origin/huuan`)** |
+| Phạm vi | Bằng chứng kiểm chứng bộ `docs/`, **Tasks 1–5**, **port Hall of Fame (`origin/huuan`)** và **port thông báo/ghim GV/assets (`origin/huuandev`)** |
+
+## VERIFY-007 — Port thông báo (`announcements`), ghim giáo viên, ảnh thật & `robots.txt` từ `origin/huuandev`
+- **Ngày, môi trường:** 2026-12-29, Windows PowerShell 5.1, Node v26.13.0, npm 11.20.0, Python 3.12.10
+
+| Kiểm tra | Lệnh / thao tác | Kết quả thực tế | Đánh giá |
+| --- | --- | --- | --- |
+| Unit tests | `npm test` (`node --test tests/*.test.js`) | `41 tests / 14 suites / 41 pass / 0 fail` (`219.37ms`, exit `0`; gồm `tests/huuandev-port.test.js`) | Đạt |
+| Production build | `npm run build` | `371 modules transformed`, `784ms` (sau fix header mobile), exit `0`; `dist/robots.txt`, `dist/images/THCS.jpg`, `dist/images/THPT.jpg` đều tồn tại | Đạt |
+| Cô lập bundle `/` | Quét `dist/assets/main-*.js` | `NO_ADMIN_LEAKS` (0 symbol `announcements-admin-list`, `students-admin-list`, `leads-admin-list`, `mfa-enroll`, `AuthAPI`, `exportBackupJSON`, `enrollTOTP`, `verifyOTP`) | Đạt |
+| Playwright `/` (`:3001`) | `vite preview --strictPort` (`1440×900` & `390×844`) | Chuông thông báo mở/đóng dropdown đúng; tab THCS/THPT nạp `THCS.jpg` (`1690px`) & `THPT.jpg` (`1695px`); chatbox còn 9 FAQ (bỏ `faq_2`, không lộ học phí); sửa overflow mobile `392→384` (`overflowDesktop: false`, `overflowMobile: false`); `1` lỗi HTTP `400` dự kiến từ `news_posts` chưa migrate | Đạt |
+| Playwright `/admin.html` (`:3001`) | `vite preview --strictPort` | `0` errors, `0` warnings; `loginVisible: true`, `dashboardHidden: true`, có `#admin-tab-announcements` / `#panel-announcements` / `#teacher-is-pinned` / `#teacher-quote` / `#teacher-highlights`, `inlineHandlers: 0` | Đạt |
+| Truy vết & chuẩn tài liệu | `python scripts/check_provenance.py` & `python scripts/check_docs.py` | Đã đăng ký 5 file mới + `--ack all`; `PASS — 0 lỗi, 0 cảnh báo`, `check_docs: sạch (docs).` | Đạt |
 
 ## VERIFY-006 — Port Hall of Fame (`top_students`) & Schema thật từ `origin/huuan`
 - **Ngày, môi trường:** 2026-12-24, Windows PowerShell 5.1, Node v26.13.0, npm 11.20.0, Python 3.12.10

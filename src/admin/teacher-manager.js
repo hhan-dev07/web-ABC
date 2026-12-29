@@ -1,6 +1,7 @@
 // Sources: docs/02_REQUIREMENTS.md#FR-010; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin; docs/database/schema.md#2-bảng-teachers
 import { MediaAPI } from '../shared/api/media.api.js';
 import { TeachersAPI } from '../shared/api/teachers.api.js';
+import { parseTeacherHighlights } from '../shared/data/fallback-teachers.data.js';
 import { escapeAttr, escapeHtml } from '../shared/utils/dom.js';
 import { isSafeUrl } from '../shared/utils/media-url.js';
 
@@ -24,6 +25,8 @@ export function resetTeacherForm() {
   setVal('edit-teacher-old-url', '');
   setVal('edit-teacher-old-path', '');
   setVal('teacher-sort', '1');
+  const pinCheckbox = document.getElementById('teacher-is-pinned');
+  if (pinCheckbox) pinCheckbox.checked = false;
 
   document.getElementById('teacher-edit-image-hint')?.classList.add('hidden');
   document.getElementById('teacher-compress-status')?.classList.add('hidden');
@@ -49,12 +52,16 @@ function startEditTeacher(id) {
   setVal('edit-teacher-old-path', teacher.file_path || '');
   setVal('teacher-category', teacher.category || 'chu-dep');
   setVal('teacher-sort', String(teacher.sort_order ?? 10));
+  const pinCheckbox = document.getElementById('teacher-is-pinned');
+  if (pinCheckbox) pinCheckbox.checked = Boolean(teacher.is_pinned);
   setVal('teacher-name', teacher.name || '');
   setVal('teacher-subject-label', teacher.subject_label || '');
   setVal('teacher-badge', teacher.badge || '');
   setVal('teacher-degree', teacher.degree || '');
   setVal('teacher-summary', teacher.summary || '');
   setVal('teacher-bio', teacher.bio || '');
+  setVal('teacher-quote', teacher.quote || '');
+  setVal('teacher-highlights', parseTeacherHighlights(teacher.highlights).join('\n'));
 
   const hint = document.getElementById('teacher-edit-image-hint');
   if (hint) {
@@ -130,6 +137,7 @@ export async function loadTeachersAdmin() {
         }
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 flex-wrap mb-1">
+            ${teacher.is_pinned ? '<span class="text-xs font-semibold px-2 py-0.5 rounded-md bg-orange-100 text-orange-800"><i class="fa-solid fa-thumbtack mr-1"></i>Ghim</span>' : ''}
             <span class="text-xs font-semibold px-2 py-0.5 rounded-md ${cat.badge}">${escapeHtml(cat.text)}</span>
             <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">${escapeHtml(teacher.badge)}</span>
             <span class="text-xs text-slate-400">Thứ tự: #${escapeHtml(teacher.sort_order ?? 10)}</span>
@@ -171,6 +179,9 @@ async function handleTeacherFormSubmit(event) {
   const degree = (document.getElementById('teacher-degree')?.value || '').trim();
   const summary = (document.getElementById('teacher-summary')?.value || '').trim();
   const bio = (document.getElementById('teacher-bio')?.value || '').trim();
+  const quote = (document.getElementById('teacher-quote')?.value || '').trim();
+  const highlights = parseTeacherHighlights(document.getElementById('teacher-highlights')?.value || '');
+  const is_pinned = Boolean(document.getElementById('teacher-is-pinned')?.checked);
   const imageFile = document.getElementById('teacher-image')?.files?.[0] || null;
 
   if (btn) {
@@ -197,8 +208,15 @@ async function handleTeacherFormSubmit(event) {
       shouldDeleteOldPath = Boolean(oldPath && oldPath !== uploaded.filePath);
     }
 
-    const payload = { category, sort_order, name, subject_label, badge, degree, summary, bio, image_url, file_path };
-    const { error } = editId ? await TeachersAPI.update(editId, payload) : await TeachersAPI.create(payload);
+    const basePayload = { category, sort_order, name, subject_label, badge, degree, summary, bio, image_url, file_path };
+    const fullPayload = { ...basePayload, is_pinned, quote, highlights };
+    let usedLegacyFallback = false;
+
+    let { error } = editId ? await TeachersAPI.update(editId, fullPayload) : await TeachersAPI.create(fullPayload);
+    if (error && /is_pinned|quote|highlights/i.test(error.message || '')) {
+      usedLegacyFallback = true;
+      ({ error } = editId ? await TeachersAPI.update(editId, basePayload) : await TeachersAPI.create(basePayload));
+    }
     if (error) {
       if (newlyUploadedPath) {
         try {
@@ -221,7 +239,11 @@ async function handleTeacherFormSubmit(event) {
       }
     }
 
-    alert(editId ? 'Cập nhật hồ sơ giáo viên thành công!' : 'Thêm giáo viên mới thành công!');
+    alert(
+      usedLegacyFallback
+        ? 'Đã lưu thông tin cơ bản của giáo viên. Lưu ý: DB chưa có cột is_pinned/quote/highlights — hãy chạy migration trong backend/schema.sql.'
+        : (editId ? 'Cập nhật hồ sơ giáo viên thành công!' : 'Thêm giáo viên mới thành công!')
+    );
     resetTeacherForm();
     if (onDataChangedCallback) onDataChangedCallback();
     await loadTeachersAdmin();

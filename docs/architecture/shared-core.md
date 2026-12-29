@@ -7,7 +7,7 @@
 | Name | Đặc tả tầng lõi dùng chung (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-24T22:00+07:00 |
+| Last updated | 2026-12-29T08:45+07:00 |
 | Updated by | HoangDang |
 | Phạm vi | Thiết kế chi tiết `src/shared/` (`config/`, `api/`, `data/`, `utils/`, `styles/`) cho Vite MPA (`TASK-002`, `DRAFT`) |
 
@@ -26,19 +26,21 @@
 | `supabase.client.js` | `js/config/env.js` | `supabaseClient` | Khởi tạo singleton từ gói npm `@supabase/supabase-js` |
 | `auth.api.js` | `js/api/auth.api.js` | `AuthAPI` (`getSession`, `getAAL`, `listFactors`, `unenrollFactor`, `enrollTOTP`, `verifyOTP`, `signIn`, `signOut`) | Export ES Module, import `supabaseClient` |
 | `news.api.js` | `js/api/news.api.js` | `NewsAPI` (`getPublic`, `getAll`, `create`, `update`, `delete`, `getSystemStats`) | `getPublic()` lọc `status IN ('published', 'ended')`, ưu tiên `is_featured` cho `/`; `getAll()` lấy cả `draft` cho `/admin` |
-| `teachers.api.js` | `js/api/teachers.api.js` | `TeachersAPI` (`getAll`, `count`, `create`, `update`, `delete`) | Dùng chung cho cả `src/public/teachers.js` và `src/admin/teacher-manager.js` |
+| `teachers.api.js` | `js/api/teachers.api.js` | `TeachersAPI` (`getAll`, `getById`, `count`, `create`, `update`, `delete`) | Ưu tiên `is_pinned DESC` (tự fallback nếu DB chưa migrate); dùng chung cho `src/public/teachers.js` và `src/admin/teacher-manager.js` |
 | `media.api.js` | `js/api/media.api.js` | `MediaAPI` (`compressImageToWebP`, `uploadImageToSupabase`, `removeFromSupabase`, `uploadVideoToCloudinary`) | Giữ giới hạn video ≤100 MB & nén WebP phía client |
 | `leads.api.js` | *(mới — thay `sendToGoogleSheets`)* | `LeadsAPI` (`submit`, `getAll`, `countNew`, `updateStatus`, `remove`, `toCsv`) | `submit()` **`INSERT` trực tiếp vào bảng Supabase `leads`** trả về `{ data, error }` thật; các hàm quản lý yêu cầu session `aal2` |
 | `students.api.js` | *(port từ `origin/huuan`)* | `StudentsAPI` (`getAll`, `count`, `create`, `update`, `delete`) | CRUD bảng `top_students` (`sort_order` tăng dần, `created_at` giảm dần), lọc theo `level` (`all` \| `tieu-hoc` \| `thcs` \| `thpt`) |
+| `announcements.api.js` | *(port từ `origin/huuandev`)* | `AnnouncementsAPI` (`getAll`, `count`, `create`, `update`, `delete`) | CRUD bảng `announcements` (hỗ trợ lọc `onlyActive` cho chuông thông báo `/`) |
 
 ## 3. `src/shared/data/` (dữ liệu tĩnh thuần, không chứa logic)
 | File | Chuyển từ (`js/pages/home.page.js`) | Nội dung |
 | --- | --- | --- |
-| `programs.data.js` | `programData` | 5 chương trình (`luyen-chu`, `tieu-hoc`, `van-hoa-6-9`, `luyen-thi-thpt`, `nang-khieu-ic3` + 5 sub-tabs) |
-| `faq.data.js` | `faqKnowledgeBase` | 10 câu hỏi-đáp + danh sách `keywords` cho chatbox "Thầy Minh" |
+| `programs.data.js` | `programData` | 5 chương trình (`luyen-chu`, `tieu-hoc`, `van-hoa-6-9` dùng `images/THCS.jpg`, `luyen-thi-thpt` dùng `images/THPT.jpg`, `nang-khieu-ic3` + 5 sub-tabs); lịch học thống nhất `'Tất cả các ngày trong tuần'` |
+| `faq.data.js` | `faqKnowledgeBase` | 9 câu hỏi-đáp (bỏ mục công khai học phí `faq_2`) + danh sách `keywords` cho chatbox "Thầy Minh" |
 | `fallback-news.data.js` | `defaultStaticNewsPosts`, `newsCategoryMeta` | 4 bài mẫu dự phòng (bổ sung `status: 'published'`, `is_featured`, `event_date`, `location`) + nhãn/màu 3 danh mục tin & badge trạng thái sự kiện |
-| `fallback-teachers.data.js` | `defaultStaticTeachers`, `mapTeacherTheme` | 5 hồ sơ mẫu (gồm `gv-leader`) + theme theo nhóm giáo viên |
+| `fallback-teachers.data.js` | `defaultStaticTeachers`, `mapTeacherTheme` | 5 hồ sơ mẫu (gồm `gv-leader`), theme theo nhóm giáo viên & helper thuần `parseTeacherHighlights()` |
 | `fallback-students.data.js` | *(port từ `origin/huuan`)* | `DEFAULT_STUDENT_FALLBACK_IMG`, `topStudentLevelMeta`, `defaultTopStudents` (3 hồ sơ mẫu) & hàm `normalizeStudentRow(row)` |
+| `announcements.data.js` | *(port từ `origin/huuandev`)* | Hàm thuần `normalizeAnnouncementRow(row)` làm sạch/kiểm tra `ctaLink` (`#anchor` hoặc `isSafeUrl`) & `imageUrl` |
 
 ## 4. `src/shared/utils/` (hàm thuần dùng chung)
 | File | Exports chính | Mục đích & điểm chuẩn hóa |

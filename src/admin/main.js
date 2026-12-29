@@ -1,6 +1,7 @@
-// Sources: docs/02_REQUIREMENTS.md#FR-007; docs/02_REQUIREMENTS.md#FR-008; docs/02_REQUIREMENTS.md#FR-009; docs/02_REQUIREMENTS.md#FR-010; docs/02_REQUIREMENTS.md#FR-011; docs/02_REQUIREMENTS.md#FR-012; docs/02_REQUIREMENTS.md#FR-014; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin
+// Sources: docs/02_REQUIREMENTS.md#FR-007; docs/02_REQUIREMENTS.md#FR-008; docs/02_REQUIREMENTS.md#FR-009; docs/02_REQUIREMENTS.md#FR-010; docs/02_REQUIREMENTS.md#FR-011; docs/02_REQUIREMENTS.md#FR-012; docs/02_REQUIREMENTS.md#FR-014; docs/02_REQUIREMENTS.md#FR-015; docs/architecture/admin-modules.md#1-danh-sách-module-dự-kiến-srcadmin
 import '../shared/styles/main.css';
 import { bindEscapeToClose } from '../shared/utils/dom.js';
+import { initAnnouncementManager, loadAnnouncementsAdmin } from './announcement-manager.js';
 import { checkAuth, handleLogout, initAuthMfa } from './auth-mfa.js';
 import { exportBackupJSON } from './backup.js';
 import { initLeadsManager, loadLeadsAdmin } from './leads-manager.js';
@@ -11,15 +12,16 @@ import { initStudentManager, loadStudentsAdmin } from './student-manager.js';
 import { initTeacherManager, loadTeachersAdmin } from './teacher-manager.js';
 
 const TAB_ACTIVE_CLASS =
-  'flex-1 min-w-[160px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer';
+  'flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-500 text-white shadow-sm flex items-center justify-center gap-2 transition cursor-pointer';
 const TAB_INACTIVE_CLASS =
-  'flex-1 min-w-[160px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer';
+  'flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer';
 
 function switchAdminTab(tabName) {
   const tabs = [
     { name: 'news', btn: document.getElementById('admin-tab-news'), panel: document.getElementById('panel-news'), layout: 'grid', loader: loadPosts },
     { name: 'teachers', btn: document.getElementById('admin-tab-teachers'), panel: document.getElementById('panel-teachers'), layout: 'grid', loader: loadTeachersAdmin },
     { name: 'students', btn: document.getElementById('admin-tab-students'), panel: document.getElementById('panel-students'), layout: 'grid', loader: loadStudentsAdmin },
+    { name: 'announcements', btn: document.getElementById('admin-tab-announcements'), panel: document.getElementById('panel-announcements'), layout: 'grid', loader: loadAnnouncementsAdmin },
     { name: 'leads', btn: document.getElementById('admin-tab-leads'), panel: document.getElementById('panel-leads'), layout: 'block', loader: loadLeadsAdmin }
   ];
 
@@ -77,6 +79,7 @@ function initAdminApp() {
   initNewsEventsManager({ onDataChanged: loadSystemStats });
   initTeacherManager({ onDataChanged: loadSystemStats });
   initStudentManager({ onDataChanged: loadSystemStats });
+  initAnnouncementManager({ onDataChanged: loadSystemStats });
   initLeadsManager({ onLeadsChanged: loadSystemStats });
   initAuthMfa({
     onAuthenticated: async () => {
@@ -85,6 +88,7 @@ function initAdminApp() {
         loadPosts(),
         loadTeachersAdmin(),
         loadStudentsAdmin(),
+        loadAnnouncementsAdmin(),
         loadLeadsAdmin()
       ]);
     }

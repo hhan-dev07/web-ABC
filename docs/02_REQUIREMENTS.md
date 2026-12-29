@@ -7,9 +7,9 @@
 | Name | Yêu cầu và tiêu chí nghiệm thu (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-24T22:00+07:00 |
+| Last updated | 2026-12-29T08:45+07:00 |
 | Updated by | HoangDang |
-| Phạm vi | Đặc tả chức năng (`FR-001`–`FR-014`), phi chức năng (NFR) và tiêu chí nghiệm thu (`AC-001`–`AC-010`) cho kiến trúc Vite MPA + Supabase (`DRAFT`) |
+| Phạm vi | Đặc tả chức năng (`FR-001`–`FR-015`), phi chức năng (NFR) và tiêu chí nghiệm thu (`AC-001`–`AC-011`) cho kiến trúc Vite MPA + Supabase (`DRAFT`) |
 
 ## Danh sách yêu cầu chức năng (Functional Requirements)
 
@@ -24,7 +24,7 @@
 
 ### FR-003 — Danh sách đội ngũ giáo viên & cơ sở vật chất
 - Người sử dụng: Phụ huynh / học sinh.
-- Mô tả: Tải danh sách giáo viên từ Supabase (`teachers`, sắp xếp theo `sort_order` tăng dần, `created_at` giảm dần), ghép lên trước danh sách mẫu dự phòng; hiển thị **skeleton loading** khi chờ dữ liệu; hỗ trợ lọc nhóm (`all`, `chu-dep`, `van-hoa`, `nang-khieu`), carousel ngang, modal chi tiết giáo viên và lightbox ảnh cơ sở vật chất.
+- Mô tả: Tải danh sách giáo viên từ Supabase (`teachers`, ưu tiên **`is_pinned` giảm dần**, sau đó `sort_order` tăng dần, `created_at` giảm dần — tự fallback bỏ `is_pinned` nếu DB chưa migrate), ghép lên trước danh sách mẫu dự phòng; hiển thị **skeleton loading** khi chờ dữ liệu; hỗ trợ lọc nhóm (`all`, `chu-dep`, `van-hoa`, `nang-khieu`), carousel ngang, modal chi tiết giáo viên (hiển thị **`quote`** và **`highlights`** nếu có) và lightbox ảnh cơ sở vật chất.
 - Trường hợp lỗi: Mất kết nối Supabase vẫn hiển thị danh sách tĩnh dự phòng.
 
 ### FR-004 — Tin tức & Sự kiện đa phương tiện (hỗ trợ trạng thái & ghim)
@@ -32,9 +32,9 @@
 - Mô tả: Tải bài viết & sự kiện từ Supabase (`news_posts`), **chỉ hiển thị bản ghi có `status IN ('published', 'ended')`** (ẩn `draft`), ưu tiên bài `is_featured = true` lên đầu rồi mới tới bài mới nhất (`event_date` / `created_at`); ghép lên trước dữ liệu mẫu dự phòng. Hiển thị **skeleton loading**, ngày giờ diễn ra (`event_date`), địa điểm (`location`), tự động gắn badge *"Sắp diễn ra"* (khi `status = 'published'` và `event_date` ≥ hiện tại) hoặc *"Đã kết thúc"* (khi `status = 'ended'` hoặc quá `event_date`). Lọc theo danh mục (`all`, `su-kien`, `khai-giang`, `chia-se`); hỗ trợ ảnh/WebP, video Cloudinary/MP4, YouTube embed, Google Drive preview và modal đọc chi tiết.
 - Trường hợp lỗi: Mất kết nối Supabase vẫn hiển thị dữ liệu mẫu; ảnh lỗi dùng ảnh fallback.
 
-### FR-005 — Chatbox tư vấn "Thầy Minh" (10 FAQ + form inline)
+### FR-005 — Chatbox tư vấn "Thầy Minh" (9 FAQ + form inline)
 - Người sử dụng: Phụ huynh / học sinh.
-- Mô tả: Mở/thu nhỏ/làm mới chatbox, trả lời theo 10 FAQ hoặc khớp từ khóa, hiển thị form đăng ký inline ngay trong khung chat. Toàn bộ text nhập/hiển thị phải qua `escapeHtml()`.
+- Mô tả: Mở/thu nhỏ/làm mới chatbox, trả lời theo 9 FAQ (bỏ mục công khai học phí) hoặc khớp từ khóa, hiển thị form đăng ký inline ngay trong khung chat. Toàn bộ text nhập/hiển thị phải qua `escapeHtml()`.
 
 ### FR-006 — Chuẩn hóa SĐT Việt Nam & lưu lead vào Supabase `leads`
 - Người sử dụng: Phụ huynh / học sinh.
@@ -53,13 +53,13 @@
 - Người sử dụng: Quản trị viên.
 - Mô tả: Thêm, sửa, xóa, lọc `news_posts` với đầy đủ trường: `category`, `title`, `summary`, `content`, `author`, **`status` (`draft` / `published` / `ended`)**, **`event_date`** (ngày giờ sự kiện/khai giảng, tùy chọn), **`location`** (địa điểm, tùy chọn), **`is_featured`** (ghim nổi bật). Hỗ trợ nén ảnh WebP (`maxWidth=1200, quality=0.82`) lên Supabase Storage (`news-media`), upload video ≤100 MB lên Cloudinary có thanh tiến độ, hoặc link YouTube/Drive. Tự xóa file cũ trên Supabase khi thay thế/xóa. Có modal xem trước trước khi lưu/xuất bản.
 
-### FR-010 — Quản lý đội ngũ giáo viên (CRUD + nén ảnh WebP + preview)
+### FR-010 — Quản lý đội ngũ giáo viên (CRUD + nén ảnh WebP + ghim & hồ sơ nâng cao)
 - Người sử dụng: Quản trị viên.
-- Mô tả: Thêm, sửa, xóa, lọc hồ sơ `teachers` (nhóm, `sort_order`, họ tên, bộ môn, nhãn, bằng cấp, tóm tắt, tiểu sử, ảnh đại diện nén WebP `maxWidth=900, quality=0.85`). Tự xóa ảnh cũ khi thay/xóa. Có modal xem trước hồ sơ.
+- Mô tả: Thêm, sửa, xóa, lọc hồ sơ `teachers` (nhóm, `sort_order`, **`is_pinned`**, họ tên, bộ môn, nhãn, bằng cấp, tóm tắt, tiểu sử, **`quote`**, **`highlights`**, ảnh đại diện nén WebP `maxWidth=900, quality=0.85`). Tự fallback bỏ 3 cột mới nếu DB chưa migrate. Tự xóa ảnh cũ khi thay/xóa. Có modal xem trước hồ sơ.
 
 ### FR-011 — Sao lưu dữ liệu JSON
 - Người sử dụng: Quản trị viên.
-- Mô tả: Tải toàn bộ `news_posts`, `teachers`, `leads` và `top_students` (nếu đã migrate) qua API, xuất file `backup-trungtam-abc-YYYY-MM-DD.json`.
+- Mô tả: Tải toàn bộ `news_posts`, `teachers`, `leads`, `top_students` và `announcements` (nếu đã migrate) qua API, xuất file `backup-trungtam-abc-YYYY-MM-DD.json`.
 
 ### FR-012 — Quản lý Leads đăng ký học (CRM gọn trong `/admin`)
 - Người sử dụng: Quản trị viên (`aal2`).
@@ -74,6 +74,11 @@
 - Mô tả (Công khai `/`): Hiển thị khối **Gương mặt học sinh thành tích cao** theo phong cách Warm Academic Editorial, lọc theo khối (`all`, `tieu-hoc`, `thcs`, `thpt`), thẻ ảnh kèm ruy-băng điểm, modal xem chi tiết thành tích, tải dữ liệu từ Supabase `top_students` và tự fallback về 3 hồ sơ mẫu nếu bảng chưa migrate hoặc trống.
 - Mô tả (Quản trị `/admin`): Tab **Bảng Vàng học sinh** cho phép thêm/sửa/xóa/lọc học sinh theo khối (`level`, `sort_order`, `name`, `school`, `score`, `score_label`, `achievement`), tải ảnh nén WebP lên `news-media` (`students/`), xóa DB trước Storage; dữ liệu `top_students` được đếm ở thống kê và gộp vào sao lưu JSON (`FR-008`, `FR-011`).
 
+### FR-015 — Chuông thông báo sự kiện & Modal ưu đãi (`announcements`)
+- Người sử dụng: Phụ huynh / học sinh (`/`) và Quản trị viên (`/admin`).
+- Mô tả (Công khai `/`): Nút chuông thông báo trên navbar kèm badge số lượng thông báo đang bật (`is_active = true`); nếu chỉ có đúng 1 thông báo sẽ mở thẳng modal chi tiết, ngược lại mở dropdown danh sách. Chống XSS/URL độc hại (`normalizeAnnouncementRow`), fallback trạng thái rỗng khi bảng chưa migrate.
+- Mô tả (Quản trị `/admin`): Tab **Thông báo sự kiện** cho phép thêm/sửa/xóa/bật-tắt hiển thị (`badge`, `sort_order`, `is_active`, `title`, `event_time`, `summary`, `content`, `cta_label`, `cta_link`, ảnh nén WebP lưu tại `announcements/`), xóa DB trước Storage; dữ liệu `announcements` được gộp vào Backup JSON (`FR-011`).
+
 ## Tiêu chí nghiệm thu
 | Mã | Điều kiện ban đầu | Thao tác | Kết quả mong đợi |
 | --- | --- | --- | --- |
@@ -87,6 +92,7 @@
 | AC-008 | Đã đăng nhập `aal2` | Mở tab Leads, lọc theo `status`, đổi `new` → `contacted`, thêm ghi chú, bấm Xuất CSV | Cập nhật lưu bền vững trên Supabase; file CSV mở bằng Excel hiển thị đúng tiếng Việt có dấu |
 | AC-009 | Chạy `npm run build` và mở bản production | Kiểm tra bundle `/`, console, animation & `prefers-reduced-motion`, `og:*` tags, `check_provenance.py`, `check_docs.py` | 2 bundle tách biệt (`/` không chứa code `/admin`), không lỗi console, tắt animation khi bật `prefers-reduced-motion`, đủ thẻ OG, cả 2 check scripts exit 0 |
 | AC-010 | Mở `/` (có/chưa migrate `top_students`) hoặc `/admin` (`aal2`) | Lọc khối `all`/`tieu-hoc`/`thcs`/`thpt`, bấm thẻ mở modal chi tiết; Admin CRUD `top_students` & xuất Backup JSON | Trang `/` hiển thị 3 thẻ mẫu (hoặc dữ liệu DB), lọc đúng, modal mở/đóng sạch; Admin lưu/xóa DB trước Storage & backup gồm `top_students` |
+| AC-011 | Mở `/` (có/chưa migrate `announcements`) hoặc `/admin` (`aal2`) | Bấm chuông thông báo trên navbar, kiểm tra chatbox 9 FAQ không hiện học phí, kiểm tra tab THCS/THPT dùng ảnh thật; Admin CRUD `announcements` & ghim giáo viên | Chuông mở dropdown/modal sạch, không lỗi JS khi chưa migrate; chatbox còn 9 FAQ (bỏ `faq_2`); ảnh `THCS.jpg`/`THPT.jpg` hiển thị đủ; Admin có tab Thông báo sự kiện & ô ghim/quote/highlights giáo viên |
 
 ## Yêu cầu chất lượng (NFR)
 - **Bảo mật & phân quyền:** Không lưu mật khẩu/key bí mật (`service_role`) trong repo; RLS `aal2` khóa ghi/xóa `news_posts`, `teachers`, Storage `news-media` và khóa đọc/sửa/xóa `leads`; `news_posts` công khai chỉ trả `status IN ('published', 'ended')`; toàn bộ text render HTML qua `escapeHtml()`; bỏ inline `onclick` nối chuỗi; khóa restriction trên Cloudinary upload preset.
@@ -111,6 +117,7 @@
 | FR-012 / AC-008 | `03_DESIGN` §Admin & DB | TASK-001, TASK-004 | `src/shared/api/leads.api.js`, `src/admin/leads-manager.js` | VERIFY-004 | `tests/leads-csv.test.js` (UTF-8 BOM + formula injection) PASS; chờ test Excel/DB thật |
 | FR-013 / AC-009 | `03_DESIGN` §Public | TASK-002, TASK-003 | `index.html`, `src/shared/styles/main.css`, `src/public/animations.js` | VERIFY-005 | Playwright `scroll()` (`0 → 0.0938`), counter `10.000+`, `reducedMotion`, OG tags PASS |
 | FR-014 / AC-010 | `03_DESIGN` §Shared, Public, Admin & DB | TASK-007 | `src/shared/api/students.api.js`, `src/shared/data/fallback-students.data.js`, `src/public/students.js`, `src/admin/student-manager.js`, `backend/schema.sql` | VERIFY-006 | `tests/students.test.js` (4/4), Playwright `/` & `/admin.html` PASS (chờ migrate `top_students` thật) |
+| FR-015 / AC-011 | `03_DESIGN` §Shared, Public, Admin & DB | TASK-008 | `src/shared/data/announcements.data.js`, `src/shared/api/announcements.api.js`, `src/public/announcements.js`, `src/admin/announcement-manager.js`, `backend/schema.sql` | VERIFY-007 | `tests/huuandev-port.test.js` (5/5), Playwright `/` & `/admin.html` PASS (mobile header overflow đã sửa) |
 | NFR / AC-009 | `03_DESIGN` §Ranh giới | TASK-005, TASK-006 | `vite.config.js`, `index.html`, `admin.html`, `src/**`, `backend/schema.sql`, `tests/**` | VERIFY-005 | `npm test` (32/32), `npm run build` (`972ms`, 0 leak admin), `check_provenance.py` (`PASS — 0 lỗi`), `check_docs.py` (`sạch`) |
 
 *Ghi chú: Chi tiết bằng chứng thực thi xem [06_VERIFICATION.md](06_VERIFICATION.md) và [../runs/2026-12-23/02_vite_mpa_build/EXEC.md](../runs/2026-12-23/02_vite_mpa_build/EXEC.md).*
@@ -119,4 +126,5 @@
 - **Đặc tả gốc (suy ngược từ mã nguồn hiện hữu):** `index.html`, `admin.html`, `js/api/*.js`, `js/pages/home.page.js`, `js/pages/admin.page.js`.
 - **Quyết định bổ sung (2026-12-23):** Thêm yêu cầu `FR-012` (Leads CRM), `FR-013` (UI Animation + SEO/OG), mở rộng `FR-004`/`FR-009` (quản lý bài viết & sự kiện) và nâng cấp `FR-006` (Supabase `leads` thay `no-cors`).
 - **Quyết định bổ sung (2026-12-24):** Port `FR-014` (Bảng Vàng học sinh thành tích cao `top_students`) và đồng bộ cấu trúc Supabase thật (`bigint`, whitelist email admin) từ nhánh `origin/huuan`.
+- **Quyết định bổ sung (2026-12-29):** Port `FR-015` (chuông thông báo & modal ưu đãi `announcements`), ghim giáo viên (`is_pinned`, `quote`, `highlights`), ảnh `THCS.jpg`/`THPT.jpg`, bỏ thông tin học phí khỏi chatbox/FAQ và thêm `robots.txt` từ nhánh `origin/huuandev`.
 - **Trạng thái:** `DRAFT` — chờ HoangDang duyệt.

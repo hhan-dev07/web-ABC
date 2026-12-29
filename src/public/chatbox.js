@@ -163,7 +163,7 @@ export function toggleChatbox() {
 export function showAllFaqMenu() {
   openChatbox();
   appendBotMessage(
-    'Dưới đây là <strong>10 câu hỏi Ba/Mẹ quan tâm nhất</strong> tại Trung Tâm ABC, Ba/Mẹ bấm chọn để xem giải đáp ngay nhé:',
+    'Dưới đây là <strong>các câu hỏi Ba/Mẹ quan tâm nhất</strong> tại Trung Tâm ABC, Ba/Mẹ bấm chọn để xem giải đáp ngay nhé:',
     faqKnowledgeBase.map((item) => ({
       action: item.id,
       label: item.shortLabel
@@ -178,9 +178,9 @@ export function resetChat() {
     'Chào Ba/Mẹ! Thầy là <strong>Thầy Minh</strong> phụ trách tư vấn tuyển sinh tại <strong>Trung Tâm Luyện Chữ Đẹp &amp; Bồi Dưỡng Văn Hóa ABC</strong>. Ba/Mẹ đang quan tâm chương trình nào cho bé hôm nay ạ?',
     [
       { action: 'faq_1', label: 'Các môn đào tạo tại ABC' },
-      { action: 'faq_2', label: 'Hỏi học phí & Ưu đãi 15%' },
       { action: 'faq_3', label: 'Kiểm tra năng lực đầu vào' },
-      { action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' }
+      { action: 'faq_4', label: 'Lịch học & Lớp cuối tuần' },
+      { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
     ]
   );
 }
@@ -195,7 +195,7 @@ function handleChatAction(action, label) {
     }
 
     if (action === 'open_lead_form') {
-      appendBotMessage('Ba/Mẹ để lại Tên và Số điện thoại/Zalo bên dưới để Thầy Minh gửi bảng học phí ưu đãi và xếp lịch học phù hợp cho bé nhé!');
+      appendBotMessage('Ba/Mẹ để lại Tên và Số điện thoại/Zalo bên dưới để Thầy Minh gửi lịch học và tư vấn lộ trình phù hợp cho bé nhé!');
       appendInlineLeadForm('Đăng ký học');
       return;
     }
@@ -206,10 +206,10 @@ function handleChatAction(action, label) {
         `${matchedFaq.answer}<br><br><span class="text-xs text-slate-500">Ba/Mẹ có thể để lại SĐT/Zalo bên dưới hoặc nhắn trực tiếp Zalo trung tâm để được tư vấn nhanh ạ!</span>`,
         [
           { action: 'open_lead_form', label: 'Đăng ký học ngay' },
-          { action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' }
+          { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
         ]
       );
-      if (action === 'faq_2' || action === 'faq_3') {
+      if (action === 'faq_3') {
         appendInlineLeadForm(matchedFaq.shortLabel);
       }
     }
@@ -222,7 +222,7 @@ export function openChatForProgram(programLabel) {
   appendUserMessage(`Tôi muốn đăng ký học lộ trình ${safeLabel}`);
   window.setTimeout(() => {
     appendBotMessage(
-      `Dạ vâng ạ! Chương trình <strong>${escapeHtml(safeLabel)}</strong> tại <strong>Trung Tâm ABC</strong> đang tuyển sinh khóa mới với sĩ số nhỏ 8–12 học viên/lớp. Ba/Mẹ để lại thông tin bên dưới để Thầy Minh gửi lịch học chi tiết và ưu đãi học phí nhé!`
+      `Dạ vâng ạ! Chương trình <strong>${escapeHtml(safeLabel)}</strong> tại <strong>Trung Tâm ABC</strong> đang tuyển sinh khóa mới với sĩ số nhỏ 8–12 học viên/lớp. Ba/Mẹ để lại thông tin bên dưới để Thầy Minh gửi lịch học chi tiết và tư vấn lộ trình phù hợp cho bé nhé!`
     );
     appendInlineLeadForm(safeLabel);
   }, 260);
@@ -268,7 +268,7 @@ function handleTextSubmission(text) {
     window.setTimeout(() => {
       appendBotMessage(
         `Cảm ơn Ba/Mẹ đã để lại số <strong>${escapeHtml(normalizedPhone)}</strong>! Ba/Mẹ điền thêm Tên bên dưới để hệ thống lưu phiếu tư vấn chính thức cho Thầy Minh nhé:`,
-        [{ action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' }]
+        [{ action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }]
       );
       appendInlineLeadForm(`SĐT ${normalizedPhone}`);
       const forms = chatMessagesEl?.querySelectorAll('form');
@@ -288,7 +288,7 @@ function handleTextSubmission(text) {
     window.setTimeout(() => {
       appendBotMessage(foundFaq.answer, [
         { action: 'open_lead_form', label: 'Đăng ký học ngay' },
-        { action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' }
+        { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' }
       ]);
     }, 260);
     return;
@@ -306,9 +306,9 @@ function handleTextSubmission(text) {
 
   window.setTimeout(() => {
     appendBotMessage(
-      'Dạ Thầy đã nhận được câu hỏi của Ba/Mẹ! Để tư vấn chính xác nhất cho bé, Ba/Mẹ có thể chọn nhanh trong danh sách <strong>10 câu hỏi thường gặp</strong> bên dưới hoặc để lại <strong>Số điện thoại/Zalo</strong> để Thầy Minh hỗ trợ trực tiếp nhé:',
+      'Dạ Thầy đã nhận được câu hỏi của Ba/Mẹ! Để tư vấn chính xác nhất cho bé, Ba/Mẹ có thể chọn nhanh trong danh sách <strong>các câu hỏi thường gặp</strong> bên dưới hoặc để lại <strong>Số điện thoại/Zalo</strong> để Thầy Minh hỗ trợ trực tiếp nhé:',
       [
-        { action: 'show_all_10', label: 'Xem 10 câu hỏi thường gặp' },
+        { action: 'show_all_10', label: 'Xem các câu hỏi thường gặp' },
         { action: 'open_lead_form', label: 'Đăng ký học ngay' }
       ]
     );

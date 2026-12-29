@@ -6,37 +6,37 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-007"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-010"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-011"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227"
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403"
         }
       ],
       "method": "ai-assisted",
@@ -83,6 +83,33 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -91,11 +118,11 @@
       "sources": [
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce"
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-004"
         }
       ],
@@ -128,6 +155,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/database/schema.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -136,12 +180,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-001"
         },
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc"
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e"
         }
       ],
       "method": "ai-assisted",
@@ -174,6 +218,57 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/home-modules.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/announcement-manager.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "section": "FR-015"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "section": "8-bảng-announcements"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T08:37:53+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -182,12 +277,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-007"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -220,6 +315,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -228,12 +340,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-011"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -266,6 +378,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -274,17 +403,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "3-bảng-leads"
         }
       ],
@@ -318,6 +447,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -326,37 +473,37 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-007"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-010"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-011"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -404,6 +551,33 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -412,17 +586,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-009"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -456,6 +630,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -464,17 +656,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-010"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "3-lỗi--trùng-lặp-sẽ-xử-lý-ở-task-004"
         }
       ],
@@ -510,6 +702,25 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -518,12 +729,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-008"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -556,6 +767,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -564,17 +792,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-014"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "7-bảng-top_students"
         }
       ],
@@ -590,6 +818,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -598,17 +844,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-010"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "282046a06b853dd358496da4b702bc947809959e28d9663a470fd6ed3c70d227",
+          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "2-bảng-teachers"
         }
       ],
@@ -642,6 +888,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -650,12 +914,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-013"
         }
       ],
@@ -689,6 +953,52 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/announcements.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "section": "1-danh-sách-module-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "section": "FR-015"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T08:37:53+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -697,12 +1007,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-005"
         }
       ],
@@ -736,6 +1046,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -744,12 +1071,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-006"
         }
       ],
@@ -783,6 +1110,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -791,12 +1135,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-003"
         }
       ],
@@ -830,6 +1174,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -838,17 +1199,17 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-001"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-013"
         }
       ],
@@ -885,6 +1246,25 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -893,12 +1273,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-001"
         }
       ],
@@ -932,6 +1312,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -940,12 +1337,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-004"
         }
       ],
@@ -979,6 +1376,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -987,12 +1401,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-002"
         }
       ],
@@ -1026,6 +1440,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1034,12 +1465,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-014"
         }
       ],
@@ -1055,6 +1486,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1063,12 +1511,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "31de829a8a5a347654805eabd8714b398f67a3873176d78a46c642f93b0399fc",
+          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-003"
         }
       ],
@@ -1102,6 +1550,57 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/shared/api/announcements.api.js",
+      "sources": [
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "section": "8-bảng-announcements"
+        },
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "section": "FR-015"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T08:37:53+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1110,7 +1609,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         }
       ],
@@ -1126,6 +1625,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1134,12 +1641,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "3-bảng-leads"
         }
       ],
@@ -1156,6 +1663,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1164,12 +1680,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "4-storage-bucket-news-media"
         }
       ],
@@ -1186,6 +1702,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1194,12 +1719,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -1216,6 +1741,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1224,17 +1758,17 @@
       "sources": [
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "7-bảng-top_students"
         },
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-014"
         }
       ],
@@ -1250,6 +1784,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/database/schema.md",
+            "docs/architecture/shared-core.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1258,7 +1810,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         }
       ],
@@ -1274,6 +1826,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1282,12 +1842,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "2-bảng-teachers"
         }
       ],
@@ -1304,6 +1864,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1312,7 +1881,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "1-srcsharedconfigenvjs"
         }
       ],
@@ -1328,6 +1897,43 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        }
+      ]
+    },
+    {
+      "path": "src/shared/data/announcements.data.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "section": "FR-015"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T08:37:52+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1336,12 +1942,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -1358,6 +1964,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1366,12 +1981,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-014"
         }
       ],
@@ -1387,6 +2002,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1395,7 +2027,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -1411,6 +2043,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1419,7 +2059,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -1435,6 +2075,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1443,7 +2091,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -1459,6 +2107,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1467,7 +2123,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "5-srcsharedstylesmaincss"
         },
         {
@@ -1488,6 +2144,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1496,12 +2160,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -1518,6 +2182,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1526,7 +2199,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         }
       ],
@@ -1542,6 +2215,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1550,7 +2231,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
@@ -1571,6 +2252,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1579,7 +2268,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
@@ -1600,6 +2289,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1608,12 +2305,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "3d6e9ed30c56115ab5bdfb02d2f3abc69dadc1aa5678117c67e5722e49e53933",
+          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "3-bảng-leads"
         }
       ],
@@ -1630,6 +2327,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for Hall of Fame (top_students) and live schema from origin/huuan"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
         }
       ]
     },
@@ -1638,12 +2344,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "AC-004"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-004"
         }
       ],
@@ -1678,6 +2384,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1686,17 +2410,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-004"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-005"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "AC-003"
         }
       ],
@@ -1734,6 +2458,61 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
+        }
+      ]
+    },
+    {
+      "path": "tests/huuandev-port.test.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "section": "FR-015"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "section": "FR-005"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "section": "8-bảng-announcements"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T08:37:53+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1742,12 +2521,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "AC-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-012"
         }
       ],
@@ -1782,6 +2561,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1790,12 +2587,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "AC-005"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-006"
         }
       ],
@@ -1830,6 +2627,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },
@@ -1838,12 +2653,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "6bf9b62a093486d6a2cf4eabde545825e21179528f7b1c171db1f266b49de427",
+          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
           "section": "FR-014"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c49fb3487b3ed89733be42e3aea8c1dcaafe86ea7e324e8e6d99482ff4af2ce",
+          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
           "section": "7-bảng-top_students"
         }
       ],
@@ -1859,6 +2674,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-006 evidence in 02_REQUIREMENTS.md"
+        },
+        {
+          "at": "2026-12-29T08:37:53+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T08:40:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-007 evidence"
         }
       ]
     },

@@ -41,6 +41,10 @@ function copyStaticMediaPlugin() {
           path.join(outDir, folder)
         );
       }
+      const robotsSrc = path.resolve(__dirname, 'robots.txt');
+      if (fs.existsSync(robotsSrc)) {
+        fs.copyFileSync(robotsSrc, path.join(outDir, 'robots.txt'));
+      }
     }
   };
 }

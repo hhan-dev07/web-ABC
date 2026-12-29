@@ -26,10 +26,10 @@
   <!-- ==================== STICKY EDITORIAL NAVBAR ==================== -->
   <header class="sticky top-0 z-40 bg-[#FAF8F4]/90 backdrop-blur-xl border-b border-[#E7DFD3]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-[72px] md:h-20 gap-4">
+      <div class="flex justify-between items-center h-[72px] md:h-20 gap-2 sm:gap-4">
         <!-- Brand Lockup -->
-        <a href="#" class="flex items-center gap-3 group shrink-0">
-          <div class="w-11 h-11 md:w-12 md:h-12 rounded-xl border border-[#E7DFD3] bg-white p-1 transition-transform duration-300 group-hover:scale-105 shrink-0 flex items-center justify-center overflow-hidden">
+        <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 flex-1 xl:flex-initial xl:shrink-0">
+          <div class="w-10 h-10 md:w-12 md:h-12 rounded-xl border border-[#E7DFD3] bg-white p-1 transition-transform duration-300 group-hover:scale-105 shrink-0 flex items-center justify-center overflow-hidden">
             <img
               src="images/logo.jpg"
               alt="Logo Trung Tâm ABC"
@@ -38,9 +38,9 @@
             />
             <span class="hidden font-serif font-bold text-[#1F1610] text-sm tracking-tight">ABC</span>
           </div>
-          <div class="whitespace-nowrap">
-            <span class="block font-serif font-bold text-[#1F1610] text-lg md:text-[21px] leading-none tracking-[-0.01em]">Trung Tâm ABC</span>
-            <span class="block text-[9.5px] sm:text-[10px] font-semibold text-[#8C7F72] tracking-[0.18em] uppercase mt-1.5">Dạy Thành Tâm · Học Thành Tài</span>
+          <div class="min-w-0 xl:whitespace-nowrap">
+            <span class="block font-serif font-bold text-[#1F1610] text-base sm:text-lg md:text-[21px] leading-none tracking-[-0.01em] truncate">Trung Tâm ABC</span>
+            <span class="block text-[9px] sm:text-[10px] font-semibold text-[#8C7F72] tracking-[0.12em] sm:tracking-[0.18em] uppercase mt-1 sm:mt-1.5 truncate">Dạy Thành Tâm · Học Thành Tài</span>
           </div>
         </a>
 
@@ -54,25 +54,47 @@
           <a href="#co-so" class="hover:text-[#1F1610] transition-colors">Liên hệ</a>
         </nav>
 
-        <!-- Action Buttons -->
-        <div class="hidden md:flex items-center gap-2.5 shrink-0 whitespace-nowrap">
-          <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#1F1610] bg-white hover:bg-[#F3EDE2] border border-[#E7DFD3] px-3.5 py-2.5 rounded-full inline-flex items-center gap-2 transition-colors whitespace-nowrap">
-            <span class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-bold flex items-center justify-center shrink-0">Z</span>
-            <span>Zalo</span>
-          </a>
-          <button type="button" data-action="open-app-store" class="text-xs font-semibold text-[#1F1610] bg-white hover:bg-[#F3EDE2] border border-[#E7DFD3] px-3.5 py-2.5 rounded-full inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap">
-            <i id="smart-app-btn-icon" class="fa-solid fa-mobile-screen-button text-xs text-[#C2410C]"></i>
-            <span id="smart-app-btn-text">Tải App</span>
-          </button>
-          <a href="#dang-ky-form" data-motion-press class="text-xs lg:text-[13px] font-semibold text-white bg-[#1F1610] hover:bg-[#C2410C] px-5 py-2.5 rounded-full transition-colors whitespace-nowrap">
-            Đăng ký học
-          </a>
-        </div>
+        <!-- Right Controls: Bell + Desktop Actions + Mobile Menu -->
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <!-- Notification Bell -->
+          <div id="announcement-bell-wrap" class="relative shrink-0">
+            <button id="announcement-bell-btn" type="button" data-announcement-toggle aria-label="Xem thông báo sự kiện"
+              class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white hover:bg-[#F3EDE2] border border-[#E7DFD3] hover:border-[#C2410C]/40 text-[#1F1610] hover:text-[#C2410C] flex items-center justify-center transition-colors cursor-pointer">
+              <i class="fa-regular fa-bell text-[15px]"></i>
+              <span id="announcement-bell-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#C2410C] text-white text-[10px] font-bold items-center justify-center border-2 border-[#FAF8F4]">0</span>
+            </button>
 
-        <!-- Mobile / Tablet Menu Button -->
-        <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" class="xl:hidden w-10 h-10 rounded-full text-[#1F1610] hover:bg-[#F3EDE2] border border-[#E7DFD3] flex items-center justify-center shrink-0 transition-colors cursor-pointer">
-          <i class="fa-solid fa-bars text-base"></i>
-        </button>
+            <div id="announcement-dropdown" class="hidden absolute right-0 mt-2.5 w-[320px] sm:w-[360px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-[#E7DFD3] overflow-hidden z-50">
+              <div class="px-4 py-3 bg-[#FAF8F4] border-b border-[#E7DFD3] flex items-center justify-between">
+                <span class="font-serif font-semibold text-sm text-[#1F1610]">Thông báo &amp; Sự kiện</span>
+                <span class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#C2410C]">Mới nhất</span>
+              </div>
+              <div id="announcement-dropdown-list" class="max-h-[340px] overflow-y-auto">
+                <!-- Rendered by src/public/announcements.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="hidden md:flex items-center gap-2.5 shrink-0 whitespace-nowrap">
+            <a href="https://zalo.me/0903932858" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#1F1610] bg-white hover:bg-[#F3EDE2] border border-[#E7DFD3] px-3.5 py-2.5 rounded-full inline-flex items-center gap-2 transition-colors whitespace-nowrap">
+              <span class="w-4 h-4 rounded-full bg-[#0068FF] text-white text-[9px] font-bold flex items-center justify-center shrink-0">Z</span>
+              <span>Zalo</span>
+            </a>
+            <button type="button" data-action="open-app-store" class="text-xs font-semibold text-[#1F1610] bg-white hover:bg-[#F3EDE2] border border-[#E7DFD3] px-3.5 py-2.5 rounded-full inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap">
+              <i id="smart-app-btn-icon" class="fa-solid fa-mobile-screen-button text-xs text-[#C2410C]"></i>
+              <span id="smart-app-btn-text">Tải App</span>
+            </button>
+            <a href="#dang-ky-form" data-motion-press class="text-xs lg:text-[13px] font-semibold text-white bg-[#1F1610] hover:bg-[#C2410C] px-5 py-2.5 rounded-full transition-colors whitespace-nowrap">
+              Đăng ký học
+            </a>
+          </div>
+
+          <!-- Mobile / Tablet Menu Button -->
+          <button id="mobile-menu-btn" type="button" aria-label="Mở menu điều hướng" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-full text-[#1F1610] hover:bg-[#F3EDE2] border border-[#E7DFD3] flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+            <i class="fa-solid fa-bars text-base"></i>
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1072,8 +1094,8 @@
           </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
-          <button type="button" data-chat-action="faq-menu" title="Xem 10 câu hỏi thường gặp" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 rounded-full text-[#FAF8F4] transition-colors text-[10.5px] font-semibold cursor-pointer">
-            10 Hỏi-Đáp
+          <button type="button" data-chat-action="faq-menu" title="Xem các câu hỏi thường gặp" class="px-2.5 py-1.5 bg-white/10 hover:bg-white/20 rounded-full text-[#FAF8F4] transition-colors text-[10.5px] font-semibold cursor-pointer">
+            Hỏi-Đáp
           </button>
           <button type="button" data-chat-action="reset" title="Làm mới hội thoại" class="p-2 hover:bg-white/10 rounded-full text-[#D6CBB8] transition-colors text-xs cursor-pointer">
             <i class="fa-solid fa-rotate-right"></i>
@@ -1124,6 +1146,16 @@
           <span id="chat-unread-dot" class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#C2410C] text-white text-[10px] font-bold flex items-center justify-center border-2 border-white">1</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL THÔNG BÁO SỰ KIỆN / ƯU ĐÃI ==================== -->
+  <div id="announcement-modal" class="fixed inset-0 z-[93] hidden items-center justify-center bg-[#16100C]/65 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto shadow-2xl border border-[#E7DFD3] relative">
+      <button type="button" data-action="close-announcement-modal" aria-label="Đóng thông báo" class="sticky top-4 float-right mr-4 mt-4 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-[#1F1610] text-[#1F1610] hover:text-white shadow-md border border-[#E7DFD3] flex items-center justify-center transition-colors cursor-pointer">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+      <div id="announcement-modal-body" class="clear-both"></div>
     </div>
   </div>
 
