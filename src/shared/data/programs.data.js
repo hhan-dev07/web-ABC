@@ -54,6 +54,7 @@ export const programData = {
     schedule: 'Tất cả các ngày trong tuần',
     image: 'images/THCS.jpg',
     fallbackImg: 'https://placehold.co/700x500/1A73E8/FFFFFF?text=Boi+Duong+THCS+6-9',
+    fullFrame: true,
     chatTag: 'Văn hóa THCS (Lớp 6 – 9)'
   },
 
@@ -73,6 +74,7 @@ export const programData = {
     schedule: 'Tất cả các ngày trong tuần',
     image: 'images/THPT.jpg',
     fallbackImg: 'https://placehold.co/700x500/EA580C/FFFFFF?text=Luyen+Thi+THPT+10-12',
+    fullFrame: true,
     chatTag: 'Luyện thi THPT 10 – 12'
   },
 

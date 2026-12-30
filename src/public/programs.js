@@ -1,4 +1,4 @@
-// Sources: docs/architecture/home-modules.md#1-danh-sách-module-dự-kiến-srcpublic; docs/02_REQUIREMENTS.md#FR-002
+// Sources: docs/architecture/home-modules.md#1-danh-sách-module-dự-kiến-srcpublic; docs/02_REQUIREMENTS.md#FR-002; origin/huuandev:js/pages/home.page.js
 import { programData } from '../shared/data/programs.data.js';
 import { escapeAttr, escapeHtml } from '../shared/utils/dom.js';
 import { isSafeUrl } from '../shared/utils/media-url.js';
@@ -6,93 +6,236 @@ import { animateActivePill, animateTabSwap } from './animations.js';
 import { openChatForProgram } from './chatbox.js';
 
 const ACTIVE_TAB_CLASS =
-  'tab-btn px-4 py-3 rounded-full font-medium text-xs sm:text-[13px] transition-colors bg-[#1F1610] text-white shadow-sm flex items-center justify-center gap-2 text-center cursor-pointer';
+  'tab-btn tab-btn-active whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-bold text-xs sm:text-sm bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all flex items-center justify-center gap-1.5 cursor-pointer';
 const INACTIVE_TAB_CLASS =
-  'tab-btn px-4 py-3 rounded-full font-medium text-xs sm:text-[13px] transition-colors bg-white text-[#5C5147] hover:text-[#1F1610] border border-[#E7DFD3] flex items-center justify-center gap-2 text-center cursor-pointer';
+  'tab-btn whitespace-nowrap px-3 sm:px-4 xl:px-3 py-2 sm:py-2.5 rounded-xl xl:rounded-full font-sans font-semibold text-xs sm:text-sm text-slate-500 hover:text-[#451A03] border border-transparent transition-all flex items-center justify-center gap-1.5 cursor-pointer';
 
-function formatMultilineSafe(text) {
-  return String(text || '')
+let activePrograms = programData;
+let currentProgramKey = 'luyen-chu';
+let currentTalentSubKey = 'co-vua';
+
+export function applyProgramsData(mergedPrograms) {
+  if (!mergedPrograms || typeof mergedPrograms !== 'object') return;
+  activePrograms = mergedPrograms;
+  switchProgramTab(currentProgramKey, currentTalentSubKey);
+}
+
+function formatProgramDurationHTML(durationRaw) {
+  const parts = String(durationRaw || '')
     .split(/<br\s*\/?>/i)
-    .map((line) => escapeHtml(line))
-    .join('<br>');
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (parts.length <= 1) {
+    const text = parts[0] || '';
+    const formatted = text ? text.charAt(0).toUpperCase() + text.slice(1) : '';
+    return `<p class="text-sm font-semibold text-slate-800 mt-1.5 leading-snug">${escapeHtml(formatted)}</p>`;
+  }
+
+  return `
+    <div class="mt-2 space-y-1.5">
+      ${parts
+        .map((line) => {
+          const colonIdx = line.indexOf(':');
+          if (colonIdx > 0) {
+            const dayLabel = escapeHtml(line.slice(0, colonIdx).trim());
+            const timeVal = escapeHtml(line.slice(colonIdx + 1).trim());
+            return `
+              <div class="flex items-start justify-between gap-2 bg-white/90 border border-[#FDE68A]/80 rounded-lg px-2.5 py-1.5 text-[11px] sm:text-xs">
+                <span class="font-extrabold text-[#451A03] shrink-0">${dayLabel}</span>
+                <span class="font-semibold text-slate-700 text-right">${timeVal}</span>
+              </div>
+            `;
+          }
+          return `<p class="text-xs font-semibold text-slate-700">${escapeHtml(line)}</p>`;
+        })
+        .join('')}
+    </div>
+  `;
+}
+
+function renderProgramOutcomesHTML(outcomes) {
+  if (!Array.isArray(outcomes) || outcomes.length === 0) return '';
+  const isOdd = outcomes.length % 2 === 1;
+
+  return `
+    <div class="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-2.5 pb-1 -mx-1 px-1 no-scrollbar sm:mx-0 sm:px-0 sm:pb-0 sm:grid sm:grid-cols-2 sm:overflow-visible">
+      ${outcomes
+        .map((item, idx) => {
+          const raw = String(item || '').trim();
+          const colonIdx = raw.indexOf(':');
+          const spanClass = isOdd && idx === outcomes.length - 1 ? 'sm:col-span-2' : '';
+
+          if (colonIdx > 0 && colonIdx <= 36) {
+            const heading = escapeHtml(raw.slice(0, colonIdx).trim());
+            const detail = escapeHtml(raw.slice(colonIdx + 1).trim());
+            return `
+              <div class="shrink-0 snap-start w-[78%] sm:w-auto ${spanClass} bg-slate-50/90 hover:bg-amber-50/50 border border-slate-200/80 hover:border-[#FDE68A] rounded-2xl p-3 sm:p-3.5 transition-colors flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-[#43A047] flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
+                  <i class="fa-solid fa-check"></i>
+                </span>
+                <div class="min-w-0">
+                  <p class="font-display font-extrabold text-[13px] text-[#451A03] leading-snug">${heading}</p>
+                  <p class="text-xs text-slate-600 mt-0.5 leading-relaxed">${detail}</p>
+                </div>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="shrink-0 snap-start w-[78%] sm:w-auto ${spanClass} bg-slate-50/90 hover:bg-amber-50/50 border border-slate-200/80 hover:border-[#FDE68A] rounded-2xl p-3 sm:p-3.5 transition-colors flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-[#43A047] flex items-center justify-center shrink-0 mt-0.5 text-[10px]">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <p class="text-xs sm:text-[13px] text-slate-700 leading-relaxed min-w-0">${escapeHtml(raw)}</p>
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
+  `;
 }
 
 function renderProgramCardHTML(data, subTabsHtml = '') {
   const safeFallback = isSafeUrl(data.fallbackImg) ? data.fallbackImg : '';
   const safeImage = isSafeUrl(data.image) ? data.image : safeFallback;
   const fallbackAttr = safeFallback ? ` data-fallback-src="${escapeAttr(safeFallback)}"` : '';
-  const scheduleHtml = data.schedule
-    ? `<span class="text-xs text-slate-600">${escapeHtml(data.schedule)}</span>`
-    : '';
-  const outcomesHtml = (data.outcomes || [])
-    .map((item) => `
-      <li class="flex items-start gap-3 text-sm text-[#5C5147] leading-relaxed">
-        <span class="w-1.5 h-1.5 rounded-full bg-[#C2410C] mt-2 shrink-0"></span>
-        <span>${escapeHtml(item)}</span>
-      </li>
-    `)
-    .join('');
+  const safeTitle = escapeHtml(data.title);
+  const badgeClass = data.badgeClass || 'bg-emerald-50 text-[#43A047] border-emerald-200';
+  const badgeText = escapeHtml(data.badge || 'Chương trình Trung Tâm ABC');
+  const isFullFrame = Boolean(data.fullFrame);
+
+  const mobileMediaHtml = isFullFrame
+    ? `
+      <div class="lg:hidden space-y-3">
+        <div class="w-full rounded-2xl overflow-hidden bg-amber-50/70 border border-amber-200/80 shadow-sm">
+          <img src="${escapeAttr(safeImage)}"${fallbackAttr} alt="${safeTitle}" class="w-full h-auto object-contain" />
+        </div>
+        <div class="space-y-1.5">
+          <span class="inline-block px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border text-[11px] sm:text-xs font-bold leading-snug ${badgeClass}">
+            ${badgeText}
+          </span>
+          <h3 class="font-display font-extrabold text-lg sm:text-2xl text-[#451A03] leading-snug">${safeTitle}</h3>
+        </div>
+      </div>
+      <div class="hidden lg:block space-y-2.5">
+        <span class="inline-block px-3 py-1 rounded-full border text-xs font-bold leading-snug ${badgeClass}">
+          ${badgeText}
+        </span>
+        <h3 class="font-display font-extrabold text-3xl text-[#451A03] leading-snug">${safeTitle}</h3>
+      </div>
+    `
+    : `
+      <div class="flex items-start gap-3.5 sm:gap-4 lg:block space-y-0 lg:space-y-2.5">
+        <div class="lg:hidden relative w-28 h-28 sm:w-36 sm:h-28 shrink-0 rounded-2xl overflow-hidden bg-amber-50 border border-amber-200/80 shadow-sm">
+          <img src="${escapeAttr(safeImage)}"${fallbackAttr} alt="${safeTitle}" class="w-full h-full object-cover object-top" />
+        </div>
+        <div class="min-w-0 flex-1 space-y-1.5 sm:space-y-2">
+          <span class="inline-block px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full border text-[11px] sm:text-xs font-bold leading-snug ${badgeClass}">
+            ${badgeText}
+          </span>
+          <h3 class="font-display font-extrabold text-lg sm:text-2xl lg:text-3xl text-[#451A03] leading-snug">${safeTitle}</h3>
+        </div>
+      </div>
+    `;
+
+  const desktopMediaHtml = isFullFrame
+    ? `
+      <div class="hidden lg:flex lg:col-span-5 min-w-0 bg-gradient-to-br from-[#FFFBEB] via-amber-50/70 to-orange-50/40 p-5 flex-col justify-between gap-4 border-l border-amber-100">
+        <div class="flex-1 flex items-center justify-center">
+          <img src="${escapeAttr(safeImage)}"${fallbackAttr} alt="${safeTitle}" class="w-full h-auto max-h-[420px] object-contain rounded-2xl shadow-md border border-amber-200/80 bg-white" />
+        </div>
+        <div class="bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-amber-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#F97316] flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+            </div>
+            <div>
+              <p class="font-bold text-xs text-[#451A03]">Đồng bộ tiến độ trên App ABC Learning Hub</p>
+              <p class="text-[11px] text-slate-500">Cập nhật điểm danh, bài viết mẫu &amp; nhận xét của giáo viên sau mỗi tháng</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+    : `
+      <div class="hidden lg:block lg:col-span-5 min-w-0 bg-amber-50 relative min-h-[280px]">
+        <img src="${escapeAttr(safeImage)}"${fallbackAttr} alt="${safeTitle}" class="w-full h-full object-cover" />
+        <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-amber-100">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-orange-100 text-[#F97316] flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+            </div>
+            <div>
+              <p class="font-bold text-xs text-[#451A03]">Đồng bộ tiến độ trên App ABC Learning Hub</p>
+              <p class="text-[11px] text-slate-500">Cập nhật điểm danh, bài viết mẫu &amp; nhận xét của giáo viên sau mỗi tháng</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
 
   return `
     <div class="grid grid-cols-1 lg:grid-cols-12">
-      <div class="lg:col-span-7 p-7 sm:p-10 lg:p-11 space-y-6">
+      <div class="lg:col-span-7 min-w-0 p-4 sm:p-7 lg:p-9 space-y-4 sm:space-y-5">
         ${subTabsHtml}
-        <div>
-          <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C2410C] mb-2.5">
-            ${escapeHtml(data.badge || 'Chương trình Trung Tâm ABC')}
-          </p>
-          <h3 class="font-serif font-semibold text-2xl sm:text-[32px] text-[#1F1610] leading-tight tracking-[-0.015em]">${escapeHtml(data.title)}</h3>
-          <p class="text-[#5C5147] text-[15px] mt-3 leading-[1.7]">${escapeHtml(data.description)}</p>
-        </div>
+        ${mobileMediaHtml}
 
-        <div class="space-y-3 pt-1">
-          <h4 class="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#8C7F72]">Mục tiêu đầu ra</h4>
-          <ul class="space-y-2.5">${outcomesHtml}</ul>
-        </div>
+        <p class="text-slate-700 text-xs sm:text-[15px] leading-relaxed bg-red-50/45 border-l-4 border-[#DC2626] rounded-r-xl px-3.5 py-2 sm:px-4 sm:py-2.5">${escapeHtml(data.description)}</p>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-[#E7DFD3]">
-          <div class="bg-[#FAF8F4] p-4 rounded-xl border border-[#E7DFD3]">
-            <p class="text-[10.5px] font-semibold text-[#8C7F72] uppercase tracking-[0.14em]"><i class="fa-regular fa-clock text-[#C2410C] mr-1.5"></i>Lịch học</p>
-            <p class="text-[13.5px] font-medium text-[#1F1610] mt-1.5 leading-relaxed">${formatMultilineSafe(data.duration)}</p>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#43A047]"></span>
+              <h4 class="font-display font-extrabold text-xs uppercase tracking-wider text-[#451A03]">Mục tiêu đầu ra cam kết</h4>
+            </div>
+            <span class="sm:hidden text-[11px] text-slate-400 font-medium">Vuốt ngang <i class="fa-solid fa-arrow-right text-[10px]"></i></span>
           </div>
-          <div class="bg-[#FAF8F4] p-4 rounded-xl border border-[#E7DFD3]">
-            <p class="text-[10.5px] font-semibold text-[#8C7F72] uppercase tracking-[0.14em]"><i class="fa-solid fa-book-open text-[#C2410C] mr-1.5"></i>Giáo trình &amp; Học liệu</p>
-            <p class="text-[13.5px] font-medium text-[#1F1610] mt-1.5 leading-relaxed">${escapeHtml(data.curriculum)}</p>
+          ${renderProgramOutcomesHTML(data.outcomes)}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-0.5">
+          <div class="bg-[#FFFDF7] p-3 sm:p-4 rounded-2xl border border-[#F3E8D2]">
+            <p class="text-[11px] font-bold text-[#78350F] uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-regular fa-clock text-[#EA580C]"></i>
+              <span>Lịch học</span>
+            </p>
+            ${formatProgramDurationHTML(data.duration)}
+          </div>
+          <div class="bg-[#FFFDF7] p-3 sm:p-4 rounded-2xl border border-[#F3E8D2] flex flex-col">
+            <p class="text-[11px] font-bold text-[#78350F] uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-book text-[#EA580C]"></i>
+              <span>Giáo trình &amp; Học liệu</span>
+            </p>
+            <p class="text-xs sm:text-sm font-medium text-[#475569] mt-1.5 leading-snug">${escapeHtml(data.curriculum)}</p>
           </div>
         </div>
 
-        <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#E7DFD3]">
-          <div class="text-xs text-[#8C7F72]">${scheduleHtml}</div>
-          <button type="button" data-consult-program="${escapeAttr(data.chatTag)}" class="shrink-0 bg-[#C2410C] hover:bg-[#EA580C] text-white font-semibold text-sm px-6 py-3 rounded-full transition-colors flex items-center justify-center gap-2 cursor-pointer">
-            <span>Đăng ký lộ trình này</span>
-            <i class="fa-solid fa-arrow-right text-xs"></i>
+        <div class="pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100">
+          <div class="min-w-0">
+            ${
+              data.schedule
+                ? `<p class="inline-flex items-start gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 leading-snug"><i class="fa-regular fa-calendar-check text-[#F97316] mt-0.5 shrink-0"></i><span>${escapeHtml(data.schedule)}</span></p>`
+                : ''
+            }
+          </div>
+          <button type="button" data-consult-program="${escapeAttr(data.chatTag)}" class="shrink-0 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md shadow-orange-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-comments"></i>
+            <span>Đăng ký học lộ trình này</span>
           </button>
         </div>
       </div>
 
-      <div class="lg:col-span-5 bg-[#F3EDE2] relative min-h-[300px]">
-        <img src="${escapeAttr(safeImage)}"${fallbackAttr} alt="${escapeAttr(data.title)}" class="w-full h-full object-cover" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#16100C]/60 via-transparent to-transparent pointer-events-none"></div>
-        <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md p-4 rounded-xl border border-[#E7DFD3]">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-[#FAF8F4] border border-[#E7DFD3] text-[#C2410C] flex items-center justify-center shrink-0">
-              <i class="fa-solid fa-mobile-screen-button text-sm"></i>
-            </div>
-            <div>
-              <p class="font-semibold text-xs text-[#1F1610]">Đồng bộ qua App ABC Learning Hub</p>
-              <p class="text-[11px] text-[#8C7F72] mt-0.5">Điểm danh, bài viết mẫu &amp; nhận xét mỗi buổi</p>
-            </div>
-          </div>
-        </div>
-      </div>
+      ${desktopMediaHtml}
     </div>
   `;
 }
 
 export function switchTalentSubTab(subKey) {
-  const parentData = programData['nang-khieu-ic3'];
+  const parentData = activePrograms['nang-khieu-ic3'];
   const container = document.getElementById('program-content-card');
   if (!parentData?.subPrograms?.[subKey] || !container) return;
+  currentTalentSubKey = subKey;
 
   const subData = {
     ...parentData.subPrograms[subKey],
@@ -101,23 +244,25 @@ export function switchTalentSubTab(subKey) {
   };
 
   const subTabsHtml = `
-    <div class="pb-4 border-b border-[#E7DFD3]">
-      <p class="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#8C7F72] mb-2.5">Chọn bộ môn năng khiếu:</p>
-        <div class="flex flex-wrap gap-2">
-          ${Object.entries(parentData.subPrograms)
-          .map(([key, item]) => `
+    <div class="pb-3 border-b border-slate-100">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Chọn bộ môn năng khiếu:</p>
+      <div class="w-full sm:w-auto flex sm:inline-flex flex-wrap items-center gap-1 p-1.5 sm:p-1 rounded-2xl sm:rounded-full bg-slate-50 border border-slate-200/90 shadow-sm" role="tablist" aria-label="Chọn bộ môn năng khiếu">
+        ${Object.entries(parentData.subPrograms)
+          .map(
+            ([key, item]) => `
             <button
               type="button"
               data-talent-subtab="${escapeAttr(key)}"
-              class="px-3.5 py-2 rounded-full text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
+              class="whitespace-nowrap px-3 sm:px-4 py-1.5 rounded-xl sm:rounded-full text-xs sm:text-[13px] transition-all cursor-pointer ${
                 key === subKey
-                  ? 'bg-[#C2410C] text-white'
-                  : 'bg-[#FAF8F4] text-[#5C5147] border border-[#E7DFD3] hover:text-[#1F1610]'
+                  ? 'font-bold bg-white text-[#DC2626] shadow-sm border border-slate-200/80'
+                  : 'font-semibold text-slate-500 hover:text-[#451A03] border border-transparent'
               }"
             >
               ${escapeHtml(item.tabLabel)}
             </button>
-          `)
+          `
+          )
           .join('')}
       </div>
     </div>
@@ -129,10 +274,11 @@ export function switchTalentSubTab(subKey) {
   if (activeSubBtn) animateActivePill(activeSubBtn);
 }
 
-export function switchProgramTab(tabKey) {
-  const data = programData[tabKey];
+export function switchProgramTab(tabKey, preferredSubKey = null) {
+  const data = activePrograms[tabKey];
   const container = document.getElementById('program-content-card');
   if (!data || !container) return;
+  currentProgramKey = tabKey;
 
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.className = INACTIVE_TAB_CLASS;
@@ -147,7 +293,7 @@ export function switchProgramTab(tabKey) {
   }
 
   if (data.subPrograms) {
-    switchTalentSubTab(data.defaultSubKey || 'co-vua');
+    switchTalentSubTab(preferredSubKey || currentTalentSubKey || data.defaultSubKey || 'co-vua');
     return;
   }
 

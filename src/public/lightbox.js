@@ -17,15 +17,24 @@ export function openFacilityLightbox(src, title, desc) {
   if (titleEl) titleEl.textContent = title || '';
   if (descEl) descEl.textContent = desc || '';
 
-  openModal(lightboxEl);
-  document.body.classList.add('overflow-hidden');
+  openModal(lightboxEl, { lockScroll: true });
   animateModalOpen(lightboxEl);
 }
 
 export function closeFacilityLightbox() {
   if (!lightboxEl || lightboxEl.classList.contains('hidden')) return;
-  closeModal(lightboxEl);
-  document.body.classList.remove('overflow-hidden');
+  closeModal(lightboxEl, { unlockScroll: true });
+}
+
+export function scrollHorizontalCarousel(targetId) {
+  const el = document.getElementById(targetId);
+  if (!el) return;
+  const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 8;
+  if (atEnd) {
+    el.scrollTo({ left: 0, behavior: 'smooth' });
+  } else {
+    el.scrollBy({ left: Math.max(el.clientWidth * 0.85, 240), behavior: 'smooth' });
+  }
 }
 
 export function scrollSolutionsCarousel(direction) {
@@ -61,6 +70,12 @@ export function initLightbox() {
     const scrollBtn = event.target.closest('[data-solutions-scroll]');
     if (scrollBtn) {
       scrollSolutionsCarousel(scrollBtn.dataset.solutionsScroll);
+      return;
+    }
+
+    const carouselBtn = event.target.closest('[data-scroll-carousel]');
+    if (carouselBtn) {
+      scrollHorizontalCarousel(carouselBtn.dataset.scrollCarousel);
       return;
     }
 

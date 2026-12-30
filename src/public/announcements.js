@@ -10,6 +10,7 @@ let announcementModalEl = null;
 
 function renderAnnouncementBellUI() {
   const badge = document.getElementById('announcement-bell-badge');
+  const icon = document.getElementById('announcement-bell-icon');
   const listEl = document.getElementById('announcement-dropdown-list');
   const count = activeAnnouncements.length;
 
@@ -24,12 +25,16 @@ function renderAnnouncementBellUI() {
     }
   }
 
+  if (icon) {
+    icon.classList.toggle('bell-ring-anim', count > 0);
+  }
+
   if (!listEl) return;
   if (count === 0) {
     listEl.innerHTML = `
       <div class="p-6 text-center space-y-1.5">
-        <i class="fa-regular fa-bell-slash text-2xl text-[#D6CBB8]"></i>
-        <p class="text-xs font-medium text-[#5C5147]">Hiện chưa có thông báo sự kiện sắp diễn ra.</p>
+        <i class="fa-regular fa-bell-slash text-2xl text-amber-300"></i>
+        <p class="text-xs font-medium text-slate-500">Hiện chưa có thông báo sự kiện sắp diễn ra.</p>
       </div>
     `;
     return;
@@ -38,22 +43,22 @@ function renderAnnouncementBellUI() {
   listEl.innerHTML = activeAnnouncements
     .map((item) => `
       <button type="button" data-announcement-id="${escapeAttr(item.id)}"
-        class="w-full text-left p-3.5 hover:bg-[#FAF8F4] transition-colors flex items-start gap-3 border-b border-[#E7DFD3] last:border-b-0 cursor-pointer">
-        <div class="w-14 h-14 rounded-xl overflow-hidden bg-[#F3EDE2] border border-[#E7DFD3] shrink-0 flex items-center justify-center">
+        class="w-full text-left p-3.5 hover:bg-amber-50/80 transition-colors flex items-start gap-3 border-b border-slate-100 last:border-b-0 cursor-pointer">
+        <div class="w-14 h-14 rounded-xl overflow-hidden bg-amber-50 border border-amber-200/70 shrink-0 flex items-center justify-center">
           ${item.imageUrl
-            ? `<img src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.title)}" data-fallback-next-sibling="true" class="w-full h-full object-cover" /><i class="hidden fa-solid fa-bullhorn text-base text-[#C2410C]"></i>`
-            : '<i class="fa-solid fa-bullhorn text-base text-[#C2410C]"></i>'
+            ? `<img src="${escapeAttr(item.imageUrl)}" alt="${escapeAttr(item.title)}" data-fallback-next-sibling="true" class="w-full h-full object-cover" /><i class="hidden fa-solid fa-bullhorn text-base text-[#F97316]"></i>`
+            : '<i class="fa-solid fa-bullhorn text-base text-[#F97316]"></i>'
           }
         </div>
         <div class="flex-1 min-w-0">
-          <span class="inline-block px-2 py-0.5 rounded-full bg-[#C2410C]/10 text-[#C2410C] text-[10px] font-semibold uppercase tracking-wide mb-1">
+          <span class="inline-block px-2 py-0.5 rounded-full bg-red-100 text-[#DC2626] text-[10px] font-bold uppercase tracking-wide mb-1">
             ${escapeHtml(item.badge)}
           </span>
-          <p class="font-serif font-semibold text-[13px] text-[#1F1610] line-clamp-2 leading-snug">
+          <p class="font-display font-bold text-xs sm:text-[13px] text-[#451A03] line-clamp-2 leading-snug">
             ${escapeHtml(item.title)}
           </p>
           ${item.eventTime
-            ? `<p class="text-[11px] text-[#8C7F72] mt-1 truncate"><i class="fa-regular fa-calendar text-[#C2410C] mr-1"></i>${escapeHtml(item.eventTime)}</p>`
+            ? `<p class="text-[11px] text-slate-500 mt-1 truncate"><i class="fa-regular fa-calendar text-[#F97316] mr-1"></i>${escapeHtml(item.eventTime)}</p>`
             : ''
           }
         </div>
@@ -193,6 +198,12 @@ export function initAnnouncements() {
     const toggleBtn = event.target.closest('[data-announcement-toggle]');
     if (toggleBtn) {
       toggleAnnouncementBell();
+      return;
+    }
+
+    const closeDropdownBtn = event.target.closest('[data-announcement-close-dropdown]');
+    if (closeDropdownBtn) {
+      closeAnnouncementDropdown();
       return;
     }
 

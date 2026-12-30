@@ -1,19 +1,23 @@
-// Sources: docs/architecture/home-modules.md#1-danh-sách-module-dự-kiến-srcpublic; docs/02_REQUIREMENTS.md#FR-004
+// Sources: docs/architecture/home-modules.md#1-danh-sách-module-dự-kiến-srcpublic; docs/02_REQUIREMENTS.md#FR-004; origin/huuandev:js/modules/news.module.js
 import { NewsAPI } from '../shared/api/news.api.js';
 import { ZALO_URL } from '../shared/config/env.js';
 import { defaultStaticNewsPosts, newsCategoryMeta } from '../shared/data/fallback-news.data.js';
 import { formatEventDateTime, formatNewsDate, getEventBadge } from '../shared/utils/date.js';
 import { closeModal, escapeAttr, escapeHtml, openModal } from '../shared/utils/dom.js';
 import { buildNewsMediaHTML } from '../shared/utils/media-url.js';
-import { animateActivePill, animateCardsEntrance, animateModalOpen } from './animations.js';
+import { animateActivePill, animateModalOpen } from './animations.js';
 
 const ACTIVE_FILTER_CLASS =
-  'news-filter-btn px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-[#1F1610] text-white transition-colors cursor-pointer';
+  'news-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
 const INACTIVE_FILTER_CLASS =
-  'news-filter-btn px-4 py-2 rounded-full text-xs sm:text-[13px] font-medium bg-white text-[#5C5147] border border-[#E7DFD3] hover:text-[#1F1610] transition-colors cursor-pointer';
+  'news-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
+
+const NEWS_INITIAL_LIMIT = 3;
 
 let newsPosts = [...defaultStaticNewsPosts];
-let currentNewsFilter = 'all';
+let currentNewsFilter = 'su-kien';
+let lastSelectedNewsCategory = 'su-kien';
+let isNewsExpanded = false;
 let newsModalEl = null;
 
 function renderNewsSkeleton(count = 3) {
@@ -21,60 +25,63 @@ function renderNewsSkeleton(count = 3) {
   if (!grid) return;
 
   grid.innerHTML = Array.from({ length: count })
-    .map(() => `
-      <div class="snap-start flex-none min-w-0 w-[85vw] max-w-[360px] sm:w-[340px] md:w-auto md:max-w-none bg-white rounded-2xl overflow-hidden border border-[#E7DFD3]" aria-hidden="true">
-        <div class="aspect-[16/10] skeleton-shimmer"></div>
-        <div class="p-6 space-y-3">
-          <div class="h-3 w-32 rounded-full skeleton-shimmer"></div>
-          <div class="h-5 w-4/5 rounded-lg skeleton-shimmer"></div>
-          <div class="h-3 w-full rounded-full skeleton-shimmer"></div>
-          <div class="h-3 w-2/3 rounded-full skeleton-shimmer"></div>
-        </div>
+    .map(
+      () => `
+      <div class="flex-none min-w-0 snap-start w-[82vw] max-w-[340px] sm:w-[320px] lg:w-auto flex flex-col gap-3" aria-hidden="true">
+        <div class="aspect-[16/10] w-full rounded-2xl skeleton-shimmer"></div>
+        <div class="h-5 w-24 rounded-lg skeleton-shimmer"></div>
+        <div class="h-5 w-4/5 rounded-lg skeleton-shimmer"></div>
       </div>
-    `)
+    `
+    )
     .join('');
 }
 
 function prioritizePosts(list) {
-  return [...list].sort((a, b) => {
-    const featDiff = Number(Boolean(b.is_featured)) - Number(Boolean(a.is_featured));
-    if (featDiff !== 0) return featDiff;
-    return 0;
+  return [...list].sort((a, b) => Number(Boolean(b.is_featured)) - Number(Boolean(a.is_featured)));
+}
+
+function updateNewsMoreButton(filteredCount) {
+  const wrap = document.getElementById('news-more-wrap');
+  const label = document.getElementById('news-more-label');
+  const icon = document.getElementById('news-more-icon');
+  if (!wrap || !label || !icon) return;
+
+  const totalAll = newsPosts.filter((item) => item.status !== 'draft').length;
+  if (totalAll === 0) {
+    wrap.className = 'mt-9 text-center hidden';
+    return;
+  }
+
+  if (isNewsExpanded) {
+    wrap.className = 'mt-9 text-center block';
+    label.textContent = 'Thu gọn';
+    icon.className = 'fa-solid fa-chevron-up text-[11px] text-slate-400 transition-transform';
+    return;
+  }
+
+  const visibleCount = Math.min(filteredCount, NEWS_INITIAL_LIMIT);
+  if (totalAll > visibleCount) {
+    wrap.className = 'mt-9 text-center block';
+    label.textContent = 'Xem tất cả';
+    icon.className = 'fa-solid fa-chevron-down text-[11px] text-slate-400 transition-transform';
+  } else {
+    wrap.className = 'mt-9 text-center hidden';
+  }
+}
+
+function syncNewsFilterStyles(filterKey) {
+  document.querySelectorAll('.news-filter-btn').forEach((btn) => {
+    btn.className = INACTIVE_FILTER_CLASS;
   });
+  const activeBtn = document.getElementById(`news-filter-${filterKey}`);
+  if (activeBtn) {
+    activeBtn.className = ACTIVE_FILTER_CLASS;
+    animateActivePill(activeBtn);
+  }
 }
 
-function renderBadgesHTML(post, categoryMeta) {
-  const eventBadge = getEventBadge(post);
-  const featuredHtml = post.is_featured
-    ? `<span class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-[#1F1610] text-[#FDBA74] inline-flex items-center gap-1"><i class="fa-solid fa-star text-[9px]"></i>Nổi bật</span>`
-    : '';
-  const eventBadgeHtml = eventBadge
-    ? `<span class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-white/95 text-[#1F1610]">${escapeHtml(eventBadge.label)}</span>`
-    : '';
-
-  return `
-    <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-1.5 pointer-events-none">
-      <span class="px-3 py-1 rounded-full text-[10.5px] font-semibold bg-white/95 text-[#C2410C] shadow-sm">${escapeHtml(categoryMeta.label)}</span>
-      ${featuredHtml}
-      ${eventBadgeHtml}
-    </div>
-  `;
-}
-
-function renderEventMetaHTML(post) {
-  const formattedEventDate = formatEventDateTime(post.event_date);
-  const locationText = String(post.location || '').trim();
-  if (!formattedEventDate && !locationText) return '';
-
-  return `
-    <div class="mt-3.5 p-3 rounded-xl bg-[#FAF8F4] border border-[#E7DFD3] space-y-1 text-xs text-[#1F1610]">
-      ${formattedEventDate ? `<p class="flex items-center gap-2 font-medium"><i class="fa-regular fa-clock text-[#C2410C] shrink-0"></i><span>${escapeHtml(formattedEventDate)}</span></p>` : ''}
-      ${locationText ? `<p class="flex items-start gap-2 text-[#5C5147]"><i class="fa-solid fa-location-dot text-[#C2410C] mt-0.5 shrink-0"></i><span>${escapeHtml(locationText)}</span></p>` : ''}
-    </div>
-  `;
-}
-
-export function renderNewsCards(filterKey = 'all') {
+export function renderNewsCards(filterKey = currentNewsFilter) {
   const grid = document.getElementById('news-grid');
   if (!grid) return;
 
@@ -85,70 +92,94 @@ export function renderNewsCards(filterKey = 'all') {
 
   if (filtered.length === 0) {
     grid.innerHTML = `
-      <div class="w-full shrink-0 col-span-full text-center py-12 bg-[#FAF8F4] rounded-2xl border border-[#E7DFD3] px-6">
-        <p class="text-[#5C5147] font-medium">Hiện chưa có bài viết nào trong danh mục này.</p>
+      <div class="w-full md:col-span-2 lg:col-span-3 shrink-0 text-center py-12 bg-[#FFFBEB] rounded-3xl border border-amber-200 px-6">
+        <p class="text-slate-600 font-medium">Hiện chưa có bài viết nào trong danh mục này.</p>
       </div>
     `;
     grid.scrollLeft = 0;
+    updateNewsMoreButton(0);
     return;
   }
 
-  grid.innerHTML = filtered
+  const visiblePosts = isNewsExpanded ? filtered : filtered.slice(0, NEWS_INITIAL_LIMIT);
+
+  grid.innerHTML = visiblePosts
     .map((post) => {
       const meta = newsCategoryMeta[post.category] || newsCategoryMeta['su-kien'];
+      const eventBadge = getEventBadge(post);
+      const formattedEventDate = formatEventDateTime(post.event_date);
+      const locationText = String(post.location || '').trim();
       const mediaHtml = buildNewsMediaHTML(post.image, post.fallbackImg, post.title, false);
 
       return `
-        <article class="flex-none min-w-0 snap-start w-[85vw] max-w-[360px] sm:w-[340px] md:w-auto md:max-w-none bg-white rounded-2xl overflow-hidden border border-[#E7DFD3] flex flex-col justify-between group hover:shadow-soft transition-shadow">
-          <div>
-            <div class="relative aspect-[16/10] overflow-hidden bg-[#F3EDE2]">
-              ${mediaHtml}
-              ${renderBadgesHTML(post, meta)}
-            </div>
-            <div class="p-6 pb-3">
-              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-[#8C7F72] font-medium mb-2.5">
-                <span>${escapeHtml(post.date)}</span>
-                <span>·</span>
-                <span>${escapeHtml(post.author)}</span>
-              </div>
-              <h3 class="font-serif font-semibold text-[19px] text-[#1F1610] group-hover:text-[#C2410C] transition-colors line-clamp-2 leading-snug">
-                ${escapeHtml(post.title)}
-              </h3>
-              <p class="text-sm text-[#5C5147] mt-2.5 line-clamp-3 leading-relaxed">
-                ${escapeHtml(post.summary)}
-              </p>
-              ${renderEventMetaHTML(post)}
-            </div>
+        <article
+          data-news-detail="${escapeAttr(post.id)}"
+          role="button"
+          tabindex="0"
+          class="flex-none min-w-0 snap-start w-[82vw] max-w-[340px] sm:w-[320px] lg:w-auto flex flex-col group cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#DC2626] rounded-2xl"
+        >
+          <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-slate-100 shadow-sm group-hover:shadow-md transition-shadow duration-300">
+            ${mediaHtml}
+            ${
+              post.is_featured || eventBadge
+                ? `<div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5 pointer-events-none">
+                    ${post.is_featured ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#451A03]/90 text-[#FDE68A] inline-flex items-center gap-1"><i class="fa-solid fa-star text-[9px]"></i>Nổi bật</span>' : ''}
+                    ${eventBadge ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/95 text-[#451A03] shadow-sm">${escapeHtml(eventBadge.label)}</span>` : ''}
+                  </div>`
+                : ''
+            }
           </div>
-
-          <div class="px-6 pb-6 pt-3.5 mt-2 border-t border-[#E7DFD3] flex items-center justify-between">
-            <button type="button" data-news-detail="${escapeAttr(post.id)}" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F1610] hover:text-[#C2410C] transition-colors cursor-pointer">
-              <span>Đọc tiếp</span>
-              <i class="fa-solid fa-arrow-right text-[10px]"></i>
-            </button>
-            <a href="#dang-ky-form" class="text-xs font-medium text-[#8C7F72] hover:text-[#C2410C] transition-colors">
-              Đăng ký tham gia
-            </a>
+          <div class="pt-3.5 space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-block px-3 py-1 rounded-lg border border-slate-200/90 bg-white text-[11px] font-medium uppercase tracking-wider text-slate-600">
+                ${escapeHtml(meta.label)}
+              </span>
+              <span class="text-[11px] text-slate-400">${escapeHtml(post.date)}</span>
+            </div>
+            <h3 class="font-sans font-semibold text-[15px] sm:text-base text-slate-800 group-hover:text-[#DC2626] transition-colors line-clamp-2 leading-relaxed">
+              ${escapeHtml(post.title)}
+            </h3>
+            ${
+              formattedEventDate || locationText
+                ? `<p class="text-xs text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    ${formattedEventDate ? `<span class="inline-flex items-center gap-1"><i class="fa-regular fa-clock text-[#F97316]"></i>${escapeHtml(formattedEventDate)}</span>` : ''}
+                    ${locationText ? `<span class="inline-flex items-center gap-1 truncate max-w-full"><i class="fa-solid fa-location-dot text-[#F97316]"></i>${escapeHtml(locationText)}</span>` : ''}
+                  </p>`
+                : ''
+            }
           </div>
         </article>
       `;
     })
     .join('');
 
-  animateCardsEntrance(grid);
+  grid.scrollLeft = 0;
+  updateNewsMoreButton(filtered.length);
 }
 
 export function filterNews(filterKey) {
-  currentNewsFilter = filterKey || 'all';
-  document.querySelectorAll('.news-filter-btn').forEach((btn) => {
-    btn.className = INACTIVE_FILTER_CLASS;
-  });
-  const activeBtn = document.getElementById(`news-filter-${currentNewsFilter}`);
-  if (activeBtn) {
-    activeBtn.className = ACTIVE_FILTER_CLASS;
-    animateActivePill(activeBtn);
+  const nextFilter = filterKey || 'su-kien';
+  currentNewsFilter = nextFilter;
+  if (nextFilter !== 'all') lastSelectedNewsCategory = nextFilter;
+  isNewsExpanded = false;
+  syncNewsFilterStyles(nextFilter);
+  renderNewsCards(nextFilter);
+}
+
+export function toggleMoreNews() {
+  if (!isNewsExpanded) {
+    if (currentNewsFilter !== 'all') lastSelectedNewsCategory = currentNewsFilter;
+    currentNewsFilter = 'all';
+    isNewsExpanded = true;
+    syncNewsFilterStyles('all');
+    renderNewsCards('all');
+  } else {
+    isNewsExpanded = false;
+    currentNewsFilter = lastSelectedNewsCategory || 'su-kien';
+    syncNewsFilterStyles(currentNewsFilter);
+    renderNewsCards(currentNewsFilter);
+    document.getElementById('tin-tuc')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  renderNewsCards(currentNewsFilter);
 }
 
 export function openNewsDetail(postId) {
@@ -170,33 +201,37 @@ export function openNewsDetail(postId) {
     .join('');
 
   body.innerHTML = `
-    <div class="aspect-[16/9] w-full overflow-hidden bg-[#F3EDE2]">
+    <div class="aspect-[16/9] w-full overflow-hidden bg-amber-50">
       ${buildNewsMediaHTML(post.image, post.fallbackImg, post.title, true)}
     </div>
     <div class="p-6 sm:p-8 space-y-4">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#FAF8F4] border border-[#E7DFD3] text-[#C2410C]">${escapeHtml(meta.label)}</span>
-        ${post.is_featured ? '<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#1F1610] text-[#FDBA74]"><i class="fa-solid fa-star text-[10px] mr-1"></i>Nổi bật</span>' : ''}
-        ${eventBadge ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FAF8F4] border border-[#E7DFD3] text-[#1F1610]">${escapeHtml(eventBadge.label)}</span>` : ''}
-        <span class="text-xs text-[#8C7F72] font-medium">${escapeHtml(post.date)}</span>
-        <span class="text-xs text-[#8C7F72] font-medium">· ${escapeHtml(post.author)}</span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 border border-amber-200 text-[#DC2626]">${escapeHtml(meta.label)}</span>
+        ${post.is_featured ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#451A03] text-[#FDE68A]"><i class="fa-solid fa-star text-[10px] mr-1"></i>Nổi bật</span>' : ''}
+        ${eventBadge ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${escapeHtml(eventBadge.label)}</span>` : ''}
+        <span class="text-xs text-slate-500 font-medium">${escapeHtml(post.date)}</span>
+        <span class="text-xs text-slate-500 font-medium">· ${escapeHtml(post.author)}</span>
       </div>
-      <h3 class="font-serif font-semibold text-xl sm:text-2xl text-[#1F1610] leading-snug">${escapeHtml(post.title)}</h3>
-      ${(formattedEventDate || locationText) ? `
-        <div class="p-4 rounded-xl bg-[#FAF8F4] border border-[#E7DFD3] space-y-1.5 text-sm text-[#1F1610]">
-          ${formattedEventDate ? `<p class="flex items-center gap-2 font-medium"><i class="fa-regular fa-clock text-[#C2410C]"></i><span>Thời gian: ${escapeHtml(formattedEventDate)}</span></p>` : ''}
-          ${locationText ? `<p class="flex items-start gap-2 text-[#5C5147]"><i class="fa-solid fa-location-dot text-[#C2410C] mt-0.5"></i><span>Địa điểm: ${escapeHtml(locationText)}</span></p>` : ''}
+      <h3 class="font-display font-extrabold text-xl sm:text-2xl text-[#451A03] leading-snug">${escapeHtml(post.title)}</h3>
+      ${
+        formattedEventDate || locationText
+          ? `
+        <div class="p-4 rounded-2xl bg-[#FFFBEB] border border-amber-200/80 space-y-1.5 text-sm text-[#451A03]">
+          ${formattedEventDate ? `<p class="flex items-center gap-2 font-semibold"><i class="fa-regular fa-clock text-[#F97316]"></i><span>Thời gian: ${escapeHtml(formattedEventDate)}</span></p>` : ''}
+          ${locationText ? `<p class="flex items-start gap-2 text-slate-700"><i class="fa-solid fa-location-dot text-[#F97316] mt-0.5"></i><span>Địa điểm: ${escapeHtml(locationText)}</span></p>` : ''}
         </div>
-      ` : ''}
-      <div class="space-y-3 pt-2 border-t border-[#E7DFD3]">
+      `
+          : ''
+      }
+      <div class="space-y-3 pt-2 border-t border-slate-100">
         ${paragraphs}
       </div>
-      <div class="pt-4 mt-4 border-t border-[#E7DFD3] flex flex-wrap items-center justify-between gap-3">
-        <a href="${escapeAttr(ZALO_URL)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0054CC] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition-colors">
+      <div class="pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <a href="${escapeAttr(ZALO_URL)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0054CC] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
           <span class="w-4 h-4 rounded-full bg-white text-[#0068FF] text-[9px] font-bold flex items-center justify-center">Z</span>
           <span>Hỏi thêm qua Zalo</span>
         </a>
-        <a href="#dang-ky-form" data-action="close-news-modal" class="inline-flex items-center gap-2 bg-[#C2410C] hover:bg-[#EA580C] text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-colors">
+        <a href="#dang-ky-form" data-action="close-news-modal" class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors">
           <span>Đăng ký học ngay</span>
           <i class="fa-solid fa-arrow-right text-xs"></i>
         </a>
@@ -266,6 +301,12 @@ export function initNewsEvents() {
       return;
     }
 
+    const moreBtn = event.target.closest('[data-news-action="toggle-more"]');
+    if (moreBtn) {
+      toggleMoreNews();
+      return;
+    }
+
     const detailBtn = event.target.closest('[data-news-detail]');
     if (detailBtn) {
       openNewsDetail(detailBtn.dataset.newsDetail);
@@ -280,6 +321,15 @@ export function initNewsEvents() {
 
     if (newsModalEl && event.target === newsModalEl) {
       closeNewsDetailModal();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const detailBtn = event.target.closest?.('[data-news-detail]');
+    if (detailBtn && detailBtn.getAttribute('role') === 'button') {
+      event.preventDefault();
+      openNewsDetail(detailBtn.dataset.newsDetail);
     }
   });
 

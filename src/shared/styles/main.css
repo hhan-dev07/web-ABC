@@ -1,24 +1,12 @@
-/* Sources: docs/architecture/shared-core.md#5-srcsharedstylesmaincss; docs/03_DESIGN.md#DEC-001 */
+/* Sources: docs/architecture/shared-core.md#5-srcsharedstylesmaincss; docs/03_DESIGN.md#DEC-001; origin/huuandev:index.html */
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
-  --font-display: "Lora", Georgia, "Times New Roman", serif;
 
-  /* Warm Academic Editorial palette (Public landing page) */
-  --color-paper: #FAF8F4;
-  --color-paper-warm: #F3EDE2;
-  --color-ink: #1F1610;
-  --color-ink-muted: #5C5147;
-  --color-ink-subtle: #8C7F72;
-  --color-terracotta: #C2410C;
-  --color-terracotta-bright: #EA580C;
-  --color-espresso: #1E1510;
-  --color-espresso-deep: #16100C;
-  --color-hairline: #E7DFD3;
-
-  /* Legacy brand tokens preserved for admin.html */
+  /* Warm brand palette (aligned with huuandev UI & admin.html) */
   --color-brandBrown-950: #451A03;
   --color-brandBrown-900: #78350F;
   --color-brandBrown-800: #92400E;
@@ -54,55 +42,66 @@
   --color-brand-blue: #1A73E8;
   --color-brand-green: #43A047;
 
-  --shadow-soft: 0 18px 42px -18px rgba(31, 22, 16, 0.12), 0 4px 14px -6px rgba(31, 22, 16, 0.05);
-  --shadow-soft-hover: 0 26px 56px -20px rgba(31, 22, 16, 0.16), 0 8px 22px -8px rgba(194, 65, 12, 0.08);
-  --shadow-card: 0 6px 24px -12px rgba(31, 22, 16, 0.08);
+  --shadow-soft: 0 10px 30px -10px rgba(120, 53, 15, 0.12), 0 4px 12px -4px rgba(120, 53, 15, 0.06);
+  --shadow-soft-hover: 0 20px 40px -12px rgba(249, 115, 22, 0.22), 0 8px 18px -6px rgba(120, 53, 15, 0.08);
+  --shadow-card: 0 4px 20px -6px rgba(120, 53, 15, 0.08);
 }
 
-/* Preserve camelCase shadow utility alias used in legacy markup */
+/* Preserve camelCase shadow utility alias used in huuandev & legacy markup */
 .shadow-softHover {
   box-shadow: var(--shadow-soft-hover);
 }
 
-/* Editorial hairline divider & subtle paper texture */
-.editorial-hairline {
-  border-color: rgba(31, 22, 16, 0.09);
-}
-
-.paper-grain {
-  background-image:
-    radial-gradient(rgba(194, 65, 12, 0.04) 1px, transparent 0),
-    radial-gradient(rgba(31, 22, 16, 0.025) 1px, transparent 0);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
-}
-
-/* Subtle typographic polish */
+html,
 body {
-  font-feature-settings: "kern" 1, "liga" 1;
+  overflow-x: clip;
+  max-width: 100%;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  color: #475569;
+}
+
+/* Balanced 100% desktop scale (~90% zoom feel on laptops/desktops) */
+@media (min-width: 1024px) {
+  html {
+    font-size: 14.4px;
+  }
+}
+
+@media (min-width: 1536px) {
+  html {
+    font-size: 15.2px;
+  }
+}
+
+h1, h2 {
+  letter-spacing: -0.02em;
+}
+
+h3, h4 {
+  letter-spacing: -0.01em;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom smooth scrollbar */
+/* Warm custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8F4;
+  background: #FFFBEB;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D6CBB8;
+  background: #FCD34D;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C2410C;
+  background: #F59E0B;
 }
 
 /* Hide horizontal scrollbar for mobile carousels while keeping smooth scroll */
@@ -115,11 +114,81 @@ body {
   scrollbar-width: none;
 }
 
-/* Subtle pulse ring for floating Chatbox button */
+.tab-btn-active i {
+  color: #DC2626 !important;
+}
+
+/* Teacher card highlight overlay: hover on desktop, tap/scroll on mobile & tablet */
+@media (hover: hover) and (pointer: fine) {
+  .teacher-card:hover .teacher-card-overlay {
+    opacity: 1;
+  }
+
+  .teacher-card:hover .teacher-card-highlights {
+    transform: translateY(0);
+  }
+
+  .teacher-card:hover .teacher-card-badge {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  .teacher-card:hover .teacher-card-img {
+    transform: scale(1.05);
+  }
+
+  .teacher-card:hover .teacher-card-name {
+    color: #DC2626;
+  }
+
+  .teacher-card:hover .teacher-card-frame {
+    box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+    transform: translateY(-0.25rem);
+  }
+}
+
+.teacher-card.is-active .teacher-card-overlay {
+  opacity: 1;
+}
+
+.teacher-card.is-active .teacher-card-highlights {
+  transform: translateY(0);
+}
+
+.teacher-card.is-active .teacher-card-badge {
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+
+.teacher-card.is-active .teacher-card-img {
+  transform: scale(1.05);
+}
+
+.teacher-card.is-active .teacher-card-name {
+  color: #DC2626;
+}
+
+.teacher-card.is-active .teacher-card-frame {
+  box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.25);
+  transform: translateY(-0.25rem);
+}
+
+/* Pulse ring for floating Chatbox button */
 @keyframes pulseRing {
-  0% { transform: scale(0.95); opacity: 0.55; }
-  70% { transform: scale(1.26); opacity: 0; }
-  100% { transform: scale(1.26); opacity: 0; }
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
 }
 
 .chat-pulse::before {
@@ -127,29 +196,300 @@ body {
   position: absolute;
   inset: -4px;
   border-radius: 9999px;
-  background-color: #C2410C;
+  background-color: #F97316;
   z-index: -1;
-  animation: pulseRing 2.4s infinite;
+  animation: pulseRing 2s infinite;
 }
 
 /* Smooth fade-slide transition */
 @keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-up {
   animation: fadeSlideUp 0.35s ease-out forwards;
 }
 
-/* Skeleton loading shimmer (warm stone tones) */
+/* Rotating Dong Son drum & floating traditional clouds */
+@keyframes trongDongSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes cloudFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.hero-trong-dong {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  animation: trongDongSpin 110s linear infinite;
+  will-change: transform;
+  mix-blend-mode: multiply;
+}
+
+.hero-cloud {
+  animation: cloudFloat 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-cloud-slow {
+  animation: cloudFloat 12s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+/* 10-photo counter-clockwise Hero wheel */
+@keyframes heroWheelCCW {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+.hero-photo-wheel {
+  --ring-r: 17.5rem;
+  position: absolute;
+  left: 50%;
+  top: 26rem;
+  width: calc(var(--ring-r) * 2);
+  height: calc(var(--ring-r) * 2);
+  border-radius: 9999px;
+  animation: heroWheelCCW 56s linear infinite;
+  will-change: transform;
+}
+
+.hero-photo-wheel::before {
+  content: '';
+  position: absolute;
+  inset: -1.1rem;
+  border-radius: 9999px;
+  border: 2px dashed rgba(212, 164, 76, 0.34);
+  pointer-events: none;
+}
+
+.hero-photo-wheel::after {
+  content: '';
+  position: absolute;
+  inset: 1.1rem;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(212, 164, 76, 0.24);
+  pointer-events: none;
+}
+
+.hero-photo-tile {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6rem;
+  height: 4.8rem;
+  margin-left: -3rem;
+  margin-top: -2.4rem;
+  transform: rotate(calc(var(--i) * 36deg)) translateY(calc(-1 * var(--ring-r)));
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+  border: 3px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 12px 28px -10px rgba(120, 53, 15, 0.24), 0 4px 10px -4px rgba(15, 23, 42, 0.12);
+}
+
+@media (min-width: 768px) {
+  .hero-photo-wheel {
+    --ring-r: 27rem;
+    top: 35rem;
+  }
+
+  .hero-photo-tile {
+    width: 9rem;
+    height: 7.2rem;
+    margin-left: -4.5rem;
+    margin-top: -3.6rem;
+    border-radius: 1.25rem;
+    border-width: 4px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-photo-wheel {
+    --ring-r: 38.5rem;
+    top: 47.5rem;
+  }
+
+  .hero-photo-tile {
+    width: 11.75rem;
+    height: 9.25rem;
+    margin-left: -5.875rem;
+    margin-top: -4.625rem;
+    border-radius: 1.4rem;
+    border-width: 4px;
+  }
+}
+
+/* Hall of Fame staggered card reveal + ribbon drop */
+.student-card-reveal {
+  opacity: 0;
+  transform: translateY(18px) scale(0.96);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+    box-shadow 0.25s ease;
+}
+
+.ribbons-revealed .student-card-reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.ribbons-revealed .student-card-reveal:hover {
+  transform: translateY(-4px) scale(1);
+  transition-delay: 0ms;
+}
+
+.student-ribbon {
+  transform-origin: top center;
+  transform: translateY(-115%);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--stagger, 0ms) + 60ms),
+    opacity 0.28s ease-out calc(var(--stagger, 0ms) + 60ms);
+}
+
+.ribbons-revealed .student-ribbon,
+.student-ribbon.is-revealed {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Notification bell ring */
+@keyframes bellRing {
+  0%, 76%, 100% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(14deg);
+  }
+  84% {
+    transform: rotate(-12deg);
+  }
+  88% {
+    transform: rotate(9deg);
+  }
+  92% {
+    transform: rotate(-6deg);
+  }
+  96% {
+    transform: rotate(3deg);
+  }
+}
+
+.bell-ring-anim {
+  display: inline-block;
+  transform-origin: top center;
+  animation: bellRing 4.5s ease-in-out infinite;
+}
+
+/* Honor Book ("Sổ Vàng") page-flip & hand tap animations */
+@keyframes bookHandTap {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-3px, -4px) scale(0.92);
+  }
+}
+
+@keyframes bookPageFlipIn {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-14deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(0deg) scale(1);
+  }
+}
+
+.book-hand-tap {
+  animation: bookHandTap 1.8s ease-in-out infinite;
+}
+
+.book-page-flip {
+  transform-origin: left center;
+  animation: bookPageFlipIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Mobile & tablet mini polaroid peek behind Honor Book FAB */
+@keyframes miniPolaroidPopLeft {
+  0%, 58%, 100% {
+    transform: translate(0, 0) rotate(-12deg);
+  }
+  72%, 82% {
+    transform: translate(-8px, -14px) rotate(-22deg);
+  }
+}
+
+@keyframes miniPolaroidPopCenter {
+  0%, 60%, 100% {
+    transform: translate(-50%, 0) rotate(3deg);
+  }
+  74%, 84% {
+    transform: translate(-50%, -18px) rotate(7deg);
+  }
+}
+
+@keyframes miniPolaroidPopRight {
+  0%, 62%, 100% {
+    transform: translate(0, 0) rotate(12deg);
+  }
+  76%, 86% {
+    transform: translate(8px, -13px) rotate(24deg);
+  }
+}
+
+@media (hover: none), (max-width: 1023px) {
+  .mini-book-photo-1 {
+    animation: miniPolaroidPopLeft 3.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+  .mini-book-photo-2 {
+    animation: miniPolaroidPopCenter 3.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+  .mini-book-photo-3 {
+    animation: miniPolaroidPopRight 3.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+  }
+}
+
+/* Skeleton loading shimmer */
 @keyframes skeletonShimmer {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
 }
 
 .skeleton-shimmer {
-  background: linear-gradient(90deg, #EFE9DF 25%, #F8F4ED 50%, #EFE9DF 75%);
+  background: linear-gradient(90deg, #FEF3C7 25%, #FFFBEB 50%, #FEF3C7 75%);
   background-size: 200% 100%;
   animation: skeletonShimmer 1.4s ease-in-out infinite;
 }
@@ -161,7 +501,7 @@ body {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, #D97706, #C2410C);
+  background: linear-gradient(90deg, #F59E0B, #EA580C, #DC2626);
   transform-origin: 0% 50%;
   transform: scaleX(0);
   pointer-events: none;
@@ -179,6 +519,25 @@ body {
   .chat-pulse::before {
     animation: none;
     opacity: 0;
+  }
+
+  .hero-photo-wheel,
+  .hero-trong-dong,
+  .hero-cloud,
+  .hero-cloud-slow,
+  .bell-ring-anim,
+  .book-hand-tap,
+  .mini-book-photo-1,
+  .mini-book-photo-2,
+  .mini-book-photo-3 {
+    animation: none;
+  }
+
+  .student-card-reveal,
+  .student-ribbon {
+    transform: none;
+    opacity: 1;
+    transition: none;
   }
 
   .scroll-progress-bar {
