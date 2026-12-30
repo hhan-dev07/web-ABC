@@ -11,8 +11,9 @@ export const programData = {
       'Toán học: Vững cộng – trừ – nhân – chia, giải toán có lời văn & trình bày rõ ràng.',
       'Rèn nề nếp: Hình thành tính kiên trì, cẩn thận và chủ động khi làm bài.'
     ],
-    duration: 'T2–T6: 08:00–10:00, 15:00–17:00<br>T2–T4–T6: 18:00–19:30, 19:30–21:00<br>T3–T5–T7: 18:00–19:30, 19:30–21:00<br>T7–CN: 08:00–10:00, 15:00–17:00',
+    duration: 'Tất cả các ngày trong tuần',
     curriculum: 'Bộ vở luyện nét chuẩn Sư phạm ABC & Bút máy ngòi mài thanh đậm',
+    schedule: 'Tất cả các ngày trong tuần',
     image: 'images/ren-chu.jpg',
     fallbackImg: 'https://placehold.co/700x500/78350F/FFFFFF?text=Luyen+Chu+Dep+ABC',
     chatTag: 'Luyện chữ đẹp & Tiền Tiểu học'
