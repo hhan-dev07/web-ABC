@@ -1,7 +1,7 @@
 // Sources: origin/huuandev:js/pages/teacher.page.js; docs/02_REQUIREMENTS.md#FR-003
 import '../shared/styles/main.css';
 import { TeachersAPI } from '../shared/api/teachers.api.js';
-import { mapTeacherTheme, parseTeacherHighlights } from '../shared/data/fallback-teachers.data.js';
+import { defaultStaticTeachers, mapTeacherTheme, parseTeacherHighlights } from '../shared/data/fallback-teachers.data.js';
 import { bindEscapeToClose, closeModal, escapeAttr, escapeHtml, openModal } from '../shared/utils/dom.js';
 import { isSafeUrl } from '../shared/utils/media-url.js';
 
@@ -263,6 +263,7 @@ async function initTeacherProfilePage() {
   } catch (err) {
     console.warn('[teacher-profile] Không tải được giáo viên từ Supabase:', err);
   }
+  allTeachers = [...allTeachers, ...defaultStaticTeachers];
 
   let found = null;
   if (requestedId === 'gv-leader') {

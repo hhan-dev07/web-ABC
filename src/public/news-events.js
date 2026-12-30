@@ -183,64 +183,8 @@ export function toggleMoreNews() {
 }
 
 export function openNewsDetail(postId) {
-  const post = newsPosts.find((item) => item.id === postId);
-  if (!post || !newsModalEl) return;
-
-  const body = document.getElementById('news-detail-body');
-  if (!body) return;
-
-  const meta = newsCategoryMeta[post.category] || newsCategoryMeta['su-kien'];
-  const eventBadge = getEventBadge(post);
-  const formattedEventDate = formatEventDateTime(post.event_date);
-  const locationText = String(post.location || '').trim();
-
-  const paragraphs = String(post.content || '')
-    .split('\n')
-    .filter((p) => p.trim() !== '')
-    .map((p) => `<p class="text-sm sm:text-base text-slate-700 leading-relaxed">${escapeHtml(p.trim())}</p>`)
-    .join('');
-
-  body.innerHTML = `
-    <div class="aspect-[16/9] w-full overflow-hidden bg-amber-50">
-      ${buildNewsMediaHTML(post.image, post.fallbackImg, post.title, true)}
-    </div>
-    <div class="p-6 sm:p-8 space-y-4">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 border border-amber-200 text-[#DC2626]">${escapeHtml(meta.label)}</span>
-        ${post.is_featured ? '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#451A03] text-[#FDE68A]"><i class="fa-solid fa-star text-[10px] mr-1"></i>Nổi bật</span>' : ''}
-        ${eventBadge ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${escapeHtml(eventBadge.label)}</span>` : ''}
-        <span class="text-xs text-slate-500 font-medium">${escapeHtml(post.date)}</span>
-        <span class="text-xs text-slate-500 font-medium">· ${escapeHtml(post.author)}</span>
-      </div>
-      <h3 class="font-display font-extrabold text-xl sm:text-2xl text-[#451A03] leading-snug">${escapeHtml(post.title)}</h3>
-      ${
-        formattedEventDate || locationText
-          ? `
-        <div class="p-4 rounded-2xl bg-[#FFFBEB] border border-amber-200/80 space-y-1.5 text-sm text-[#451A03]">
-          ${formattedEventDate ? `<p class="flex items-center gap-2 font-semibold"><i class="fa-regular fa-clock text-[#F97316]"></i><span>Thời gian: ${escapeHtml(formattedEventDate)}</span></p>` : ''}
-          ${locationText ? `<p class="flex items-start gap-2 text-slate-700"><i class="fa-solid fa-location-dot text-[#F97316] mt-0.5"></i><span>Địa điểm: ${escapeHtml(locationText)}</span></p>` : ''}
-        </div>
-      `
-          : ''
-      }
-      <div class="space-y-3 pt-2 border-t border-slate-100">
-        ${paragraphs}
-      </div>
-      <div class="pt-4 mt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-        <a href="${escapeAttr(ZALO_URL)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0054CC] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-colors">
-          <span class="w-4 h-4 rounded-full bg-white text-[#0068FF] text-[9px] font-bold flex items-center justify-center">Z</span>
-          <span>Hỏi thêm qua Zalo</span>
-        </a>
-        <a href="#dang-ky-form" data-action="close-news-modal" class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition-colors">
-          <span>Đăng ký học ngay</span>
-          <i class="fa-solid fa-arrow-right text-xs"></i>
-        </a>
-      </div>
-    </div>
-  `;
-
-  openModal(newsModalEl, { lockScroll: true });
-  animateModalOpen(newsModalEl);
+  if (!postId) return;
+  window.location.href = `news.html?id=${encodeURIComponent(postId)}`;
 }
 
 export function closeNewsDetailModal() {

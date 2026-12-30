@@ -1,6 +1,7 @@
 // Sources: origin/huuandev:js/pages/news.page.js; docs/02_REQUIREMENTS.md#FR-004
 import '../shared/styles/main.css';
 import { NewsAPI } from '../shared/api/news.api.js';
+import { defaultStaticNewsPosts } from '../shared/data/fallback-news.data.js';
 import { formatNewsDate } from '../shared/utils/date.js';
 import { escapeHtml, openModal } from '../shared/utils/dom.js';
 import { buildNewsMediaHTML } from '../shared/utils/media-url.js';
@@ -81,7 +82,8 @@ function renderNewsArticle(post, allPosts) {
       otherSection.classList.remove('hidden');
       otherGrid.innerHTML = others.map((item) => {
         const itemMeta = ARTICLE_CATEGORY_META[item.category] || ARTICLE_CATEGORY_META['su-kien'];
-        const href = `news.html?id=db-${encodeURIComponent(item.id)}`;
+        const linkId = /^\d+$/.test(String(item.id)) ? `db-${item.id}` : String(item.id);
+        const href = `news.html?id=${encodeURIComponent(linkId)}`;
         return `
           <a href="${href}"
             class="group flex flex-col cursor-pointer">
@@ -132,9 +134,16 @@ async function initNewsArticlePage() {
     console.warn('[news-article] Không tải được bài viết từ Supabase:', err);
   }
 
-  const found = numericId
-    ? allPosts.find((item) => String(item.id) === String(numericId))
-    : allPosts[0];
+  const staticFallbackPosts = defaultStaticNewsPosts.map((item) => ({
+    ...item,
+    media_url: item.image || item.fallbackImg || '',
+    created_at: item.created_at || item.date || ''
+  }));
+  const combinedPosts = [...allPosts, ...staticFallbackPosts];
+
+  const found = rawId
+    ? combinedPosts.find((item) => String(item.id) === String(numericId) || String(item.id) === rawId)
+    : combinedPosts[0];
 
   if (!found) {
     document.getElementById('news-loading')?.classList.add('hidden');
@@ -142,7 +151,7 @@ async function initNewsArticlePage() {
     return;
   }
 
-  renderNewsArticle(found, allPosts);
+  renderNewsArticle(found, combinedPosts);
 }
 
 if (document.readyState === 'loading') {
