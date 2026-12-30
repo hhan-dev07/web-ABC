@@ -626,7 +626,7 @@
       <!-- Thanh trượt ngang Giáo viên (mờ dần 2 bên kiểu DOL, kéo/vuốt ngang để xem thêm) -->
       <div class="relative mb-20">
         <!-- Lớp mờ chuyển sắc bên trái -->
-        <div aria-hidden="true"
+        <div id="teachers-fade-left" aria-hidden="true"
           class="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 md:w-28 lg:w-36 bg-gradient-to-r from-white via-white/75 to-transparent z-10">
         </div>
 
@@ -636,11 +636,11 @@
         </div>
 
         <!-- Lớp mờ chuyển sắc bên phải -->
-        <div aria-hidden="true"
+        <div id="teachers-fade-right" aria-hidden="true"
           class="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 md:w-28 lg:w-36 bg-gradient-to-l from-white via-white/75 to-transparent z-10">
         </div>
 
-        <p class="text-center text-xs text-slate-400 mt-3 select-none">
+        <p id="teachers-scroll-hint" class="text-center text-xs text-slate-400 mt-3 select-none">
           <i class="fa-solid fa-arrows-left-right mr-1.5"></i>Kéo hoặc vuốt ngang để xem thêm giáo viên • Bấm vào thẻ để
           xem hồ sơ chi tiết
         </p>

@@ -13,6 +13,10 @@ const ACTIVE_FILTER_CLASS =
   'teacher-filter-btn shrink-0 whitespace-nowrap px-2 sm:px-6 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-sm tracking-tight sm:tracking-normal font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
 const INACTIVE_FILTER_CLASS =
   'teacher-filter-btn shrink-0 whitespace-nowrap px-2 sm:px-6 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-sm tracking-tight sm:tracking-normal font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
+const TEACHERS_CAROUSEL_CLASS =
+  'w-full max-w-full min-w-0 flex gap-5 lg:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-3 px-10 sm:px-16 lg:px-24 no-scrollbar cursor-grab active:cursor-grabbing select-none';
+const TEACHERS_EXPANDED_GRID_CLASS =
+  'w-full max-w-full min-w-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 py-3';
 
 const HONOR_BOOK_PER_PAGE = 4;
 
@@ -97,7 +101,7 @@ function syncActiveTeacherCard() {
   const cards = Array.from(grid.querySelectorAll('.teacher-card'));
   if (cards.length === 0) return;
 
-  if (!isTouchOrCompactViewport()) {
+  if (isTeachersExpanded || !isTouchOrCompactViewport()) {
     cards.forEach((c) => c.classList.remove('is-active'));
     return;
   }
@@ -210,6 +214,15 @@ export function renderTeachersGrid() {
   const grid = document.getElementById('teachers-grid');
   if (!grid) return;
 
+  const fadeLeft = document.getElementById('teachers-fade-left');
+  const fadeRight = document.getElementById('teachers-fade-right');
+  const scrollHint = document.getElementById('teachers-scroll-hint');
+
+  grid.className = isTeachersExpanded ? TEACHERS_EXPANDED_GRID_CLASS : TEACHERS_CAROUSEL_CLASS;
+  fadeLeft?.classList.toggle('hidden', isTeachersExpanded);
+  fadeRight?.classList.toggle('hidden', isTeachersExpanded);
+  scrollHint?.classList.toggle('hidden', isTeachersExpanded);
+
   const staffTeachers = teachers.filter((t) => !t.isPinned);
   const filtered = currentTeacherFilter === 'all'
     ? staffTeachers
@@ -217,7 +230,7 @@ export function renderTeachersGrid() {
 
   if (filtered.length === 0) {
     grid.innerHTML = `
-      <div class="w-full shrink-0 text-center py-12 bg-[#FFFBEB] rounded-3xl border border-amber-200 px-4">
+      <div class="${isTeachersExpanded ? 'col-span-full' : 'w-full shrink-0'} text-center py-12 bg-[#FFFBEB] rounded-3xl border border-amber-200 px-4">
         <p class="text-slate-600 text-sm font-medium">Chưa có giáo viên nào trong bộ môn này.</p>
       </div>
     `;
@@ -225,6 +238,10 @@ export function renderTeachersGrid() {
     updateTeachersMoreButton(0, staffTeachers.length);
     return;
   }
+
+  const cardClass = isTeachersExpanded
+    ? 'teacher-card w-full cursor-pointer flex flex-col focus:outline-none focus:ring-2 focus:ring-[#DC2626] rounded-3xl'
+    : 'teacher-card first:ml-auto last:mr-auto snap-center shrink-0 w-[72vw] max-w-[17rem] sm:w-[15rem] md:w-[15.75rem] lg:w-[16.5rem] cursor-pointer flex flex-col focus:outline-none focus:ring-2 focus:ring-[#DC2626] rounded-3xl';
 
   grid.innerHTML = filtered
     .map((teacher) => {
@@ -239,7 +256,7 @@ export function renderTeachersGrid() {
           data-teacher-detail="${escapeAttr(teacher.id)}"
           role="button"
           tabindex="0"
-          class="teacher-card first:ml-auto last:mr-auto snap-center shrink-0 w-[72vw] max-w-[17rem] sm:w-[15rem] md:w-[15.75rem] lg:w-[16.5rem] cursor-pointer flex flex-col focus:outline-none focus:ring-2 focus:ring-[#DC2626] rounded-3xl"
+          class="${cardClass}"
         >
           <div class="teacher-card-frame relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-amber-50/70 shadow-sm border border-slate-200/70 transition-all duration-300">
             <img
@@ -512,7 +529,7 @@ function setupTeachersDragAndTouch() {
   let didDrag = false;
 
   grid.addEventListener('mousedown', (e) => {
-    if (e.button !== 0) return;
+    if (isTeachersExpanded || e.button !== 0) return;
     isDown = true;
     didDrag = false;
     startX = e.pageX - grid.offsetLeft;
