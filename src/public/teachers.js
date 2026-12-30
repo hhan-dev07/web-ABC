@@ -223,7 +223,14 @@ export function renderTeachersGrid() {
   fadeRight?.classList.toggle('hidden', isTeachersExpanded);
   scrollHint?.classList.toggle('hidden', isTeachersExpanded);
 
-  const staffTeachers = teachers.filter((t) => !t.isPinned);
+  const pinnedNames = new Set(
+    teachers
+      .filter((t) => t.isPinned)
+      .map((t) => String(t.name || '').trim().toLowerCase())
+  );
+  const staffTeachers = teachers.filter(
+    (t) => !t.isPinned && !pinnedNames.has(String(t.name || '').trim().toLowerCase())
+  );
   const filtered = currentTeacherFilter === 'all'
     ? staffTeachers
     : staffTeachers.filter((t) => t.category === currentTeacherFilter);
@@ -604,7 +611,7 @@ async function fetchTeachers() {
           fallbackImg: theme.fallbackImg
         };
       });
-      teachers = [...dbTeachers, ...defaultStaticTeachers];
+      teachers = dbTeachers;
     } else {
       teachers = [...defaultStaticTeachers];
     }

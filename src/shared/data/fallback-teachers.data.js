@@ -2,6 +2,7 @@
 export const defaultStaticTeachers = [
   {
     id: 'gv-leader',
+    isPinned: true,
     category: 'chu-dep',
     subjectLabel: 'Giám Đốc Điều Hành Trung Tâm ABC',
     badge: '22+ Năm Kinh Nghiệm',
