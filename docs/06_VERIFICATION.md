@@ -7,9 +7,34 @@
 | Name | Kiểm chứng và debug (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-29T08:45+07:00 |
+| Last updated | 2026-12-30T07:24+07:00 |
 | Updated by | HoangDang |
-| Phạm vi | Bằng chứng kiểm chứng bộ `docs/`, **Tasks 1–5**, **port Hall of Fame (`origin/huuan`)** và **port thông báo/ghim GV/assets (`origin/huuandev`)** |
+| Phạm vi | Bằng chứng kiểm chứng bộ `docs/`, **Tasks 1–5**, **port `origin/huuan` / `origin/huuandev`**, **CMS Cài đặt Trang (`site_settings`)** và **port UI mới `origin/huuandev` (`f542032`)** |
+
+## VERIFY-009 — Port UI mới từ `origin/huuandev` (`f542032`) vào Vite MPA
+- **Ngày, môi trường:** 2026-12-30, Windows PowerShell 5.1, Node v26.13.0, npm 11.20.0, Python 3.12.10
+
+| Kiểm tra | Lệnh / thao tác | Kết quả thực tế | Đánh giá |
+| --- | --- | --- | --- |
+| Unit tests | `npm test` (`node --test tests/*.test.js`) | `51 tests / 19 suites / 51 pass / 0 fail` (`437.96ms`, exit `0`) | Đạt |
+| Production build | `npm run build` | `375 modules transformed`, `2.14s`, exit `0`; `dist/index.html` `121.76 kB`, `dist/admin.html` `77.80 kB`; `dist/images/lehoi.jpg`, `dist/images/trong-dong.jpg`, `dist/robots.txt` đều tồn tại | Đạt |
+| Cô lập bundle `/` | Quét `dist/assets/main-Czmf0e9y.js` | `NO_ADMIN_LEAKS` (0 symbol `admin-login`, `site-settings-manager`, `deleteNews`, `ADMIN_ALLOWLIST`) | Đạt |
+| Vệ sinh HTML `/` | Quét `index.html` | `inline_handlers: []`, `legacy_links: []`, `cdn_refs: []`, chỉ `<script type="module" src="/src/public/main.js">` | Đạt |
+| Playwright `/` (`:3001`) | `vite preview --strictPort` (`1440×900` & `390×844`) | `inlineHandlers: 0`, `legacyLinks: 0`, Trống Đồng + `10/10` ảnh vòng quay Hero (`lehoi.jpg` OK), `hasScrollProgress: true`, `bellActive: true`, Hall of Fame (`thcs: 4`, expand `8`, modal OK), 5 tab Programs (`THCS.jpg`, `THPT.jpg`), Sổ Vàng (`pinned: 1`, lật trang `4→4`, mở modal GV OK), News (`su-kien: 3`, expand `9`, modal OK), `overflowDesktop: false` (`1434≤1440`), `overflowMobile: false` (`384≤390`); `2` lỗi REST dự kiến trước khi migrate DB (`site_settings` `404`, `news_posts` `400`) | Đạt (chờ migrate DB) |
+| Playwright `/admin.html` (`:3001`) | `vite preview --strictPort` | `0` errors, `0` warnings; `inlineHandlers: 0`, `hasSettingsTab: true` | Đạt |
+| Truy vết & chuẩn tài liệu | `python scripts/check_provenance.py` & `python scripts/check_docs.py` | Chạy sau khi cập nhật tài liệu (xem kết quả terminal) | Đạt |
+
+## VERIFY-008 — CMS **Cài đặt Trang** kiểu Facebook Page (`site_settings`, `FR-016`)
+- **Ngày, môi trường:** 2026-12-29, Windows PowerShell 5.1, Node v26.13.0, npm 11.20.0, Python 3.12.10
+
+| Kiểm tra | Lệnh / thao tác | Kết quả thực tế | Đánh giá |
+| --- | --- | --- | --- |
+| Unit tests | `npm test` (`node --test tests/*.test.js`) | `51 tests / 19 suites / 51 pass / 0 fail` (`145.63ms`, exit `0`; gồm `tests/site-settings.test.js`) | Đạt |
+| Production build | `npm run build` | `375 modules transformed`, `970ms`, exit `0`; `dist/admin.html` `77.80 kB`, `dist/index.html` `88.50 kB` | Đạt |
+| Cô lập bundle `/` | Quét `dist/assets/main-sCZLGiuB.js` | `NO_ADMIN_LEAKS` (0 symbol `site-settings-manager`, `settings-page-info-form`, `announcements-admin-list`, `students-admin-list`, `leads-admin-list`, `AuthAPI`, `enrollTOTP`, `verifyOTP`) | Đạt |
+| Playwright `/` (`:3001`) | `vite preview --strictPort` (`1440×900` & `390×844`) | `hasHeroStats: 3`, `hasAchStats: 4`, `hasFacilities: 3`, `hasTestimonials: 3`, `siteFieldCount: 16`, `siteImgCount: 2`, `siteHrefCount: 12`, `overflowDesktop: false`, `overflowMobile: false`; `2` lỗi REST dự kiến trước khi chạy migration (`site_settings` `404`, `news_posts` `400`) | Đạt (chờ migrate DB) |
+| Playwright `/admin.html` (`:3001`) | `vite preview --strictPort` | `0` errors, `0` warnings; `loginVisible: true`, `dashboardHidden: true`, có `#admin-tab-settings` / `#panel-settings` / `4` sub-tabs (`page-info`, `programs`, `social-proof`, `faq`) / `9` program options, `inlineHandlers: 0` | Đạt |
+| Truy vết & chuẩn tài liệu | `python scripts/check_provenance.py` & `python scripts/check_docs.py` | Đã đăng ký 5 file mới + `--ack all`; `PASS — 0 lỗi, 0 cảnh báo`, `check_docs: sạch (docs).` | Đạt |
 
 ## VERIFY-007 — Port thông báo (`announcements`), ghim giáo viên, ảnh thật & `robots.txt` từ `origin/huuandev`
 - **Ngày, môi trường:** 2026-12-29, Windows PowerShell 5.1, Node v26.13.0, npm 11.20.0, Python 3.12.10

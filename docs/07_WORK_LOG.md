@@ -7,9 +7,14 @@
 | Name | Nhật ký và thói quen (`web-ABC`) |
 | Created date | 2026-12-23 |
 | Created by | HoangDang |
-| Last updated | 2026-12-29T08:45+07:00 |
+| Last updated | 2026-12-30T07:24+07:00 |
 | Updated by | HoangDang |
 | Phạm vi | Nhật ký ngắn gọn các buổi làm việc và bàn giao ngữ cảnh (Chế độ Lite) |
+
+## Buổi 2026-12-30 — Port UI mới từ `origin/huuandev` (`f542032`)
+- **Phạm vi:** Import `images/lehoi.jpg`; hợp nhất CSS + token màu ấm từ `huuandev` vào `src/shared/styles/main.css`; chuyển đổi `origin/huuandev:index.html` sang Vite MPA `index.html` (0 CDN, 0 inline handler, 0 link `news.html`/`teacher.html`, giữ hooks `data-site-href`/`data-site-field` cho `FR-016` & `scroll-progress-bar`); cập nhật `src/shared/data/programs.data.js` (`fullFrame: true`) và `src/public/{programs,students,teachers,news-events,announcements,chatbox,lightbox,site-settings,navbar,main}.js` (bổ sung Sổ Vàng lật trang, vòng ảnh Hero 10 ảnh, Bảng vàng ruy-băng, overlay giáo viên mobile/hover).
+- **Bảo toàn:** Giữ nguyên toàn bộ thay đổi chưa commit của `FR-016` (`site_settings` CMS), `admin.html`, `src/admin/**` và `backend/schema.sql`.
+- **Kiểm chứng (`VERIFY-009`):** `npm test` (`51/51 PASS`), `npm run build` (`2.14s`, `NO_ADMIN_LEAKS`), Playwright `/` (`1440×900` & `390×844`) và `/admin.html` PASS (0 lỗi JS, 0 overflow, 0 inline handler). Chưa commit/push.
 
 ## Buổi 2026-12-23 (Đợt 2) — Triển khai Tasks 1–5 bằng 5 Subagent độc lập
 - **Đầu việc:** `TASK-001`–`TASK-005` (`runs/2026-12-23/02_vite_mpa_build/EXEC.md`)
@@ -17,6 +22,11 @@
 - **Bằng chứng kiểm tra:** `npm test` (32/32 PASS), `npm run build` (exit 0, 1.08s), `check_provenance.py` (`PASS — 0 lỗi`), Playwright `/` & `/admin.html` PASS.
 - **Chưa làm (Task 6 — HoangDang tự thực hiện):** Chạy `schema.sql` trên Supabase (sau khi check kiểu `id` + `pg_policies` cũ), đổi mật khẩu Gmail cũ, khóa Cloudinary preset, xử lý `video/videotestapp.zip`, deploy `dist/`.
 - **Cập nhật Motion UI (08:53):** Nâng cấp `src/public/animations.js` (kèm hooks ở `index.html`, `main.css`, `programs.js`, `teachers.js`, `news-events.js`, `chatbox.js`) theo presets `motion.dev/ui` bằng gói `motion` v12 vanilla JS sẵn có (scroll progress bar, parallax badge `10.000+`, number counter, bento stagger reveal, spring hover/press, card cascade, chat popover & message enter). Verified: `npm test` 32/32, `npm run build` 972ms, Playwright scroll/counter/reducedMotion PASS (0 JS runtime error).
+
+## Buổi 2026-12-29 (Đợt 2) — Clean code + CMS **Cài đặt Trang** (`site_settings`)
+- **Clean code (đã commit 3 commit trên `develop`):** `231e01e` (`shared`), `6dcb4b1` (`admin`), `0f56020` (`public`) — gom helper Supabase/Storage/DOM, bỏ code lặp, `44/44 PASS`.
+- **CMS không cần code (`FR-016` / `AC-012`):** Thêm bảng `site_settings` trong `backend/schema.sql`, `src/shared/{data/site-settings.data,api/site-settings.api}.js`, `src/public/site-settings.js`, `src/admin/site-settings-manager.js`, `tests/site-settings.test.js`; cập nhật `index.html`, `admin.html` (tab thứ 6 **Cài đặt Trang** với 4 sub-tab), `src/public/{main,navbar,programs,chatbox}.js`, `src/admin/{main,backup}.js`.
+- **Kiểm chứng (`VERIFY-008`):** `npm test` (`51/51 PASS`), `npm run build` (`970ms`, `NO_ADMIN_LEAKS`), Playwright `/` & `/admin.html` PASS (chờ chạy `backend/schema.sql` tạo `site_settings`).
 
 ## Buổi 2026-12-29 — Gỡ kẹt merge & port chọn lọc `origin/huuandev`
 - **Nguyên nhân lỗi merge:** `origin/huuandev` (`dc14034`, 10 commit mới) đi trên kiến trúc `js/` cũ nên kẹt 15 file xung đột khi merge thẳng vào `develop` (Vite MPA).
