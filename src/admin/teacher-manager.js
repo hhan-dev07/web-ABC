@@ -8,7 +8,8 @@ import { isSafeUrl } from '../shared/utils/media-url.js';
 const TEACHER_CAT_LABELS = {
   'chu-dep': { text: 'Luyện chữ đẹp & Tiểu học', badge: 'bg-amber-100 text-amber-800' },
   'van-hoa': { text: 'Văn hóa (Toán – Văn – Anh – Lý)', badge: 'bg-blue-100 text-blue-800' },
-  'nang-khieu': { text: 'Tin học IC3 & Năng khiếu', badge: 'bg-emerald-100 text-emerald-800' }
+  'nang-khieu': { text: 'Tin học IC3 & Năng khiếu', badge: 'bg-emerald-100 text-emerald-800' },
+  'tro-giang': { text: 'Trợ giảng', badge: 'bg-purple-100 text-purple-800' }
 };
 
 let cachedTeachers = [];
@@ -130,6 +131,16 @@ export async function loadTeachersAdmin() {
           <h3 class="font-bold text-slate-800 text-sm">${escapeHtml(teacher.name)}</h3>
           <p class="text-xs font-medium text-amber-700 mt-0.5">${escapeHtml(teacher.subject_label)} • ${escapeHtml(teacher.degree)}</p>
           <p class="text-xs text-slate-500 line-clamp-2 mt-1">${escapeHtml(teacher.summary)}</p>
+          <div class="flex flex-wrap items-center gap-2 mt-2">
+            <a href="teacher.html?id=${encodeURIComponent(`gv-db-${teacher.id}`)}" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200/80 transition">
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> Xem trang Profile riêng
+            </a>
+            <button type="button" data-teacher-action="copy-link" data-teacher-id="${safeId}"
+              class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+              <i class="fa-regular fa-copy text-[10px]"></i> Copy link
+            </button>
+          </div>
         </div>
         <div class="flex items-center gap-1 shrink-0">
           <button type="button" data-teacher-action="edit" data-teacher-id="${safeId}" title="Sửa hồ sơ giáo viên"
@@ -254,6 +265,15 @@ export function initTeacherManager({ onDataChanged } = {}) {
       startEditTeacher(teacherId);
     } else if (action === 'delete') {
       deleteTeacher(teacherId);
+    } else if (action === 'copy-link') {
+      const profileUrl = new URL(`teacher.html?id=${encodeURIComponent(`gv-db-${teacherId}`)}`, window.location.href).href;
+      navigator.clipboard?.writeText(profileUrl).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fa-solid fa-check text-emerald-600 text-[10px]"></i> Đã copy';
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      }).catch(() => {
+        window.prompt('Sao chép đường dẫn Profile giáo viên:', profileUrl);
+      });
     }
   });
 }

@@ -36,7 +36,7 @@
 - Bấm **Xem trước** để kiểm tra bố cục (gồm badge, ngày giờ, địa điểm) trước khi lưu/xuất bản. Khi thay ảnh/video hoặc xóa bài, file cũ trên Supabase Storage tự được xóa.
 
 ## 4. Tab 2 — Quản lý Đội ngũ Giáo viên (`teachers`)
-- Điền nhóm (`chu-dep`, `van-hoa`, `nang-khieu`), thứ tự hiển thị (`sort_order` nhỏ lên trước), họ tên, bộ môn, nhãn, bằng cấp, tóm tắt, tiểu sử.
+- Điền nhóm (`chu-dep`, `van-hoa`, `nang-khieu`, `tro-giang`), thứ tự hiển thị (`sort_order` nhỏ lên trước), họ tên, bộ môn, nhãn, bằng cấp, tóm tắt, tiểu sử.
 - Ảnh chân dung tự nén **WebP** (`maxWidth=900`, `quality=0.85`).
 - Bấm **Xem trước** trước khi lưu; hỗ trợ sửa/xóa ngay trong danh sách.
 

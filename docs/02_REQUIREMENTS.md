@@ -24,7 +24,7 @@
 
 ### FR-003 — Danh sách đội ngũ giáo viên & cơ sở vật chất
 - Người sử dụng: Phụ huynh / học sinh.
-- Mô tả: Tải danh sách giáo viên từ Supabase (`teachers`, ưu tiên **`is_pinned` giảm dần**, sau đó `sort_order` tăng dần, `created_at` giảm dần — tự fallback bỏ `is_pinned` nếu DB chưa migrate), ghép lên trước danh sách mẫu dự phòng; hiển thị **skeleton loading** khi chờ dữ liệu; hỗ trợ lọc nhóm (`all`, `chu-dep`, `van-hoa`, `nang-khieu`), carousel ngang, modal chi tiết giáo viên (hiển thị **`quote`** và **`highlights`** nếu có) và lightbox ảnh cơ sở vật chất.
+- Mô tả: Tải danh sách giáo viên từ Supabase (`teachers`, ưu tiên **`is_pinned` giảm dần**, sau đó `sort_order` tăng dần, `created_at` giảm dần — tự fallback bỏ `is_pinned` nếu DB chưa migrate), ghép lên trước danh sách mẫu dự phòng; hiển thị **skeleton loading** khi chờ dữ liệu; hỗ trợ lọc nhóm (`all`, `chu-dep`, `van-hoa`, `nang-khieu`, `tro-giang`), carousel ngang, modal chi tiết giáo viên (hiển thị **`quote`** và **`highlights`** nếu có) và lightbox ảnh cơ sở vật chất.
 - Trường hợp lỗi: Mất kết nối Supabase vẫn hiển thị danh sách tĩnh dự phòng.
 
 ### FR-004 — Tin tức & Sự kiện đa phương tiện (hỗ trợ trạng thái & ghim)

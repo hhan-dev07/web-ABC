@@ -599,22 +599,26 @@
       <!-- Khung hiển thị đầu: Các giáo viên được ghim (tick Ghim trong trang Admin) -->
       <div id="pinned-teachers-wrap" class="max-w-3xl mx-auto mb-12 space-y-6 hidden"></div>
 
-      <!-- Thanh lọc Bộ môn Giáo viên (3 mục hàng ngang trên cả Mobile & Desktop) -->
+      <!-- Thanh lọc Bộ môn Giáo viên (4 mục 1 hàng ngang trong khung pill trên cả Mobile & Desktop) -->
       <div class="w-full max-w-full mb-8 flex justify-center">
         <div
-          class="max-w-full overflow-x-auto no-scrollbar inline-flex flex-nowrap items-center gap-0.5 p-1 rounded-full bg-slate-50 border border-slate-200/90 shadow-sm"
+          class="w-full sm:w-auto max-w-full overflow-x-auto no-scrollbar inline-flex flex-nowrap items-center justify-between sm:justify-center gap-0.5 p-1 rounded-full bg-slate-50 border border-slate-200/90 shadow-sm"
           role="tablist" aria-label="Lọc bộ môn giáo viên">
           <button type="button" id="teacher-filter-chu-dep" data-teacher-filter="chu-dep"
-            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer">
+            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2 sm:px-6 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-sm tracking-tight sm:tracking-normal font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer">
             Luyện chữ &amp; Tiểu học
           </button>
           <button type="button" id="teacher-filter-van-hoa" data-teacher-filter="van-hoa"
-            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2 sm:px-6 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-sm tracking-tight sm:tracking-normal font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
             Văn hóa
           </button>
           <button type="button" id="teacher-filter-nang-khieu" data-teacher-filter="nang-khieu"
-            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2 sm:px-6 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-sm tracking-tight sm:tracking-normal font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
             Tin học &amp; Năng khiếu
+          </button>
+          <button type="button" id="teacher-filter-tro-giang" data-teacher-filter="tro-giang"
+            class="teacher-filter-btn shrink-0 whitespace-nowrap px-2 sm:px-6 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-sm tracking-tight sm:tracking-normal font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer">
+            Trợ giảng
           </button>
         </div>
       </div>

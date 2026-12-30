@@ -63,7 +63,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
-        admin: path.resolve(__dirname, 'admin.html')
+        admin: path.resolve(__dirname, 'admin.html'),
+        teacher: path.resolve(__dirname, 'teacher.html'),
+        news: path.resolve(__dirname, 'news.html')
       }
     }
   }

@@ -150,6 +150,15 @@ export function mapTeacherTheme(category) {
       fallbackImg: 'https://placehold.co/600x450/43A047/FFFFFF?text=Giao+Vien+Nang+Khieu+ABC'
     };
   }
+  if (category === 'tro-giang') {
+    return {
+      badgeClass: 'bg-purple-600 text-white',
+      themeColor: 'text-purple-700',
+      boxBg: 'bg-purple-50/70 border-purple-100 text-slate-800',
+      icon: 'fa-solid fa-chalkboard-user text-purple-600',
+      fallbackImg: 'https://placehold.co/600x450/7C3AED/FFFFFF?text=Tro+Giang+ABC'
+    };
+  }
   return {
     badgeClass: 'bg-gradient-to-r from-[#F59E0B] to-[#EA580C] text-white',
     themeColor: 'text-[#F97316]',

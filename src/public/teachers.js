@@ -10,9 +10,9 @@ import { isSafeUrl } from '../shared/utils/media-url.js';
 import { animateActivePill, animateModalOpen } from './animations.js';
 
 const ACTIVE_FILTER_CLASS =
-  'teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
+  'teacher-filter-btn shrink-0 whitespace-nowrap px-2 sm:px-6 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-sm tracking-tight sm:tracking-normal font-extrabold bg-white text-[#DC2626] shadow-sm border border-slate-200/80 transition-all cursor-pointer';
 const INACTIVE_FILTER_CLASS =
-  'teacher-filter-btn shrink-0 whitespace-nowrap px-2.5 sm:px-6 py-2 rounded-full text-[11px] sm:text-sm font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
+  'teacher-filter-btn shrink-0 whitespace-nowrap px-2 sm:px-6 py-1.5 sm:py-2 rounded-full text-[10px] sm:text-sm tracking-tight sm:tracking-normal font-bold text-slate-500 hover:text-[#451A03] border border-transparent transition-all cursor-pointer';
 
 const HONOR_BOOK_PER_PAGE = 4;
 
