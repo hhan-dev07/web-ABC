@@ -224,7 +224,7 @@ async function fetchNews() {
           fallbackImg: 'https://placehold.co/700x450/F97316/FFFFFF?text=Tin+Tuc+Trung+Tam+ABC'
         }));
 
-      newsPosts = prioritizePosts([...dbPosts, ...defaultStaticNewsPosts]);
+      newsPosts = prioritizePosts(dbPosts);
     } else {
       newsPosts = [...defaultStaticNewsPosts];
     }

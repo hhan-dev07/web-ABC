@@ -364,39 +364,49 @@
       </div>
     </div>
 
-    <!-- Thẻ trắng bo góc lớn nổi ở trung tâm dưới (Chọn nhanh 3 khối học) -->
-    <div class="relative z-20 max-w-3xl mx-auto px-3 sm:px-6 mt-6 sm:mt-8 lg:mt-11">
+    <!-- Thẻ trắng bo góc gọn nổi ở trung tâm dưới (Chọn nhanh 4 khối học — luôn 1 hàng ngang cả Mobile & PC) -->
+    <div class="relative z-20 max-w-2xl mx-auto px-2.5 sm:px-6 mt-5 sm:mt-7 lg:mt-9">
       <div
-        class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-[#FDE68A]/90 shadow-[0_20px_50px_-15px_rgba(120,53,15,0.14)] overflow-hidden">
-        <div class="grid grid-cols-3 divide-x divide-[#F3E8D2]">
-          <!-- Khối 1: Tiểu học -->
-          <a href="#chuong-trinh" data-program-tab="tieu-hoc"
-            class="group p-3 py-4 sm:p-6 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
+        class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-[#FDE68A]/90 shadow-[0_16px_42px_-14px_rgba(120,53,15,0.14)] overflow-hidden">
+        <div class="grid grid-cols-4 divide-x divide-[#F3E8D2]">
+          <!-- Khối 1: Tiền Tiểu học -->
+          <a href="#chuong-trinh" data-program-tab="luyen-chu"
+            class="group px-1 py-2.5 sm:px-3.5 sm:py-4 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
-              class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
+              class="inline-flex items-center px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[9.5px] sm:text-xs tracking-tight sm:tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
+              Tiền Tiểu học
+            </span>
+            <p class="font-sans font-bold text-[10px] sm:text-sm text-[#451A03] mt-1.5 sm:mt-2 leading-tight tracking-tight sm:tracking-normal">Khối Tiền Tiểu học</p>
+          </a>
+
+          <!-- Khối 2: Tiểu học -->
+          <a href="#chuong-trinh" data-program-tab="tieu-hoc"
+            class="group px-1 py-2.5 sm:px-3.5 sm:py-4 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
+            <span
+              class="inline-flex items-center px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[9.5px] sm:text-xs tracking-tight sm:tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
               Tiểu học
             </span>
-            <p class="font-sans font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối Tiểu học</p>
+            <p class="font-sans font-bold text-[10px] sm:text-sm text-[#451A03] mt-1.5 sm:mt-2 leading-tight tracking-tight sm:tracking-normal">Khối Tiểu học</p>
           </a>
 
-          <!-- Khối 2: THCS -->
+          <!-- Khối 3: THCS -->
           <a href="#chuong-trinh" data-program-tab="van-hoa-6-9"
-            class="group p-3 py-4 sm:p-6 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
+            class="group px-1 py-2.5 sm:px-3.5 sm:py-4 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
-              class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
+              class="inline-flex items-center px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[9.5px] sm:text-xs tracking-tight sm:tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
               THCS
             </span>
-            <p class="font-sans font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối THCS</p>
+            <p class="font-sans font-bold text-[10px] sm:text-sm text-[#451A03] mt-1.5 sm:mt-2 leading-tight tracking-tight sm:tracking-normal">Khối THCS</p>
           </a>
 
-          <!-- Khối 3: THPT -->
+          <!-- Khối 4: THPT -->
           <a href="#chuong-trinh" data-program-tab="luyen-thi-thpt"
-            class="group p-3 py-4 sm:p-6 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
+            class="group px-1 py-2.5 sm:px-3.5 sm:py-4 text-center hover:bg-[#FFFBEB]/70 transition-colors flex flex-col items-center justify-center min-w-0">
             <span
-              class="inline-flex items-center px-2.5 sm:px-4 py-0.5 sm:py-1.5 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[11px] sm:text-sm tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
+              class="inline-flex items-center px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#FFF7ED] text-[#9A3412] border border-[#FED7AA] font-sans font-bold text-[9.5px] sm:text-xs tracking-tight sm:tracking-wide group-hover:bg-[#DC2626] group-hover:text-white group-hover:border-[#DC2626] transition-colors whitespace-nowrap">
               THPT
             </span>
-            <p class="font-sans font-bold text-xs sm:text-base text-[#451A03] mt-2 sm:mt-3 leading-tight">Khối THPT</p>
+            <p class="font-sans font-bold text-[10px] sm:text-sm text-[#451A03] mt-1.5 sm:mt-2 leading-tight tracking-tight sm:tracking-normal">Khối THPT</p>
           </a>
         </div>
       </div>

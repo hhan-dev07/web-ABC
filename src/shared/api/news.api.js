@@ -5,6 +5,12 @@ import {
   unavailableResult
 } from './supabase.client.js';
 
+function stripExtendedNewsColumns(payload) {
+  if (!payload || typeof payload !== 'object') return payload;
+  const { status, is_featured, event_date, location, ...legacyPayload } = payload;
+  return legacyPayload;
+}
+
 export const NewsAPI = {
   async getPublic(category = 'all') {
     if (!supabaseClient) return unavailableResult();
@@ -76,12 +82,16 @@ export const NewsAPI = {
 
   async create(payload) {
     if (!supabaseClient) return unavailableResult();
-    return await supabaseClient.from('news_posts').insert([payload]);
+    const res = await supabaseClient.from('news_posts').insert([payload]);
+    if (!isMissingColumnError(res.error)) return res;
+    return await supabaseClient.from('news_posts').insert([stripExtendedNewsColumns(payload)]);
   },
 
   async update(id, payload) {
     if (!supabaseClient) return unavailableResult();
-    return await supabaseClient.from('news_posts').update(payload).eq('id', id);
+    const res = await supabaseClient.from('news_posts').update(payload).eq('id', id);
+    if (!isMissingColumnError(res.error)) return res;
+    return await supabaseClient.from('news_posts').update(stripExtendedNewsColumns(payload)).eq('id', id);
   },
 
   async delete(id) {

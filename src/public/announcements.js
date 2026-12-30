@@ -100,9 +100,6 @@ export function openAnnouncementModal(id) {
     .map((p) => `<p class="text-sm sm:text-[15px] text-[#5C5147] leading-relaxed">${escapeHtml(p)}</p>`)
     .join('');
 
-  const isExternalCta = /^https?:\/\//i.test(item.ctaLink);
-  const ctaAttrs = isExternalCta ? ' target="_blank" rel="noopener noreferrer"' : ' data-action="close-announcement-modal"';
-
   body.innerHTML = `
     ${item.imageUrl ? `
       <div class="relative w-full bg-[#FAF8F4] overflow-hidden flex items-center justify-center border-b border-[#E7DFD3]">
@@ -139,18 +136,11 @@ export function openAnnouncementModal(id) {
       </div>
 
       <div class="pt-5 mt-4 border-t border-[#E7DFD3] flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2.5">
-          <a href="${escapeAttr(item.ctaLink)}"${ctaAttrs}
-            class="inline-flex items-center gap-2 bg-[#C2410C] hover:bg-[#EA580C] text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-full transition-colors">
-            <span>${escapeHtml(item.ctaLabel)}</span>
-            <i class="fa-solid fa-arrow-right text-[10px]"></i>
-          </a>
-          <a href="${escapeAttr(ZALO_URL)}" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0054CC] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition-colors">
-            <span class="w-4 h-4 rounded-full bg-white text-[#0068FF] text-[9px] font-bold flex items-center justify-center">Z</span>
-            <span>Nhắn Zalo</span>
-          </a>
-        </div>
+        <a href="${escapeAttr(ZALO_URL)}" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-[#0068FF] hover:bg-[#0054CC] text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-full transition-colors">
+          <span class="w-4 h-4 rounded-full bg-white text-[#0068FF] text-[9px] font-bold flex items-center justify-center">Z</span>
+          <span>Nhắn Zalo</span>
+        </a>
 
         <button type="button" data-action="close-announcement-modal"
           class="px-4 py-2.5 rounded-full bg-[#FAF8F4] hover:bg-[#F3EDE2] text-[#1F1610] border border-[#E7DFD3] font-medium text-xs sm:text-sm transition-colors cursor-pointer">
