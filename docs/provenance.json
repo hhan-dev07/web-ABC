@@ -6,37 +6,37 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-007"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-010"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-011"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403"
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9"
         }
       ],
       "method": "ai-assisted",
@@ -110,6 +110,33 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -118,11 +145,11 @@
       "sources": [
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2"
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-004"
         }
       ],
@@ -172,6 +199,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/database/schema.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -180,12 +224,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-001"
         },
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e"
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499"
         }
       ],
       "method": "ai-assisted",
@@ -235,6 +279,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/home-modules.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -243,17 +304,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-015"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "8-bảng-announcements"
         }
       ],
@@ -269,6 +330,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -277,12 +356,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-007"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -332,6 +411,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -340,12 +436,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-011"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -395,6 +491,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -403,17 +516,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "3-bảng-leads"
         }
       ],
@@ -465,6 +578,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -473,37 +604,37 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-007"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-010"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-011"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-012"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -578,6 +709,33 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -586,17 +744,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-009"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -648,6 +806,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -656,17 +832,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-009"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-010"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "3-lỗi--trùng-lặp-sẽ-xử-lý-ở-task-004"
         }
       ],
@@ -721,6 +897,59 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/admin/site-settings-manager.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
+          "section": "FR-016"
+        },
+        {
+          "path": "docs/architecture/admin-modules.md",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
+          "section": "1-danh-sách-module-dự-kiến-srcadmin"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
+          "section": "9-bảng-site_settings"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T09:18:34+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -729,12 +958,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-008"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         }
       ],
@@ -784,6 +1013,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -792,17 +1038,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-014"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "7-bảng-top_students"
         }
       ],
@@ -836,6 +1082,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -844,17 +1108,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-010"
         },
         {
           "path": "docs/architecture/admin-modules.md",
-          "sha256": "3a854bbd2d923549f653d90908783b6998dce7bbc3aa20b5448fa32365af0403",
+          "sha256": "beff014f53b141db9a009d11509ac70f854a4701269146986a4c578a02d112e9",
           "section": "1-danh-sách-module-dự-kiến-srcadmin"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "2-bảng-teachers"
         }
       ],
@@ -906,6 +1170,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/architecture/admin-modules.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -914,12 +1196,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-013"
         }
       ],
@@ -970,6 +1252,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -978,12 +1277,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-015"
         }
       ],
@@ -999,6 +1298,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1007,12 +1323,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-005"
         }
       ],
@@ -1063,6 +1379,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1071,12 +1404,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-006"
         }
       ],
@@ -1127,6 +1460,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1135,12 +1485,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-003"
         }
       ],
@@ -1191,6 +1541,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1199,17 +1566,17 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-001"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-013"
         }
       ],
@@ -1265,6 +1632,25 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1273,12 +1659,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-001"
         }
       ],
@@ -1329,6 +1715,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1337,12 +1740,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-004"
         }
       ],
@@ -1393,6 +1796,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1401,12 +1821,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-002"
         }
       ],
@@ -1457,6 +1877,52 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
+        }
+      ]
+    },
+    {
+      "path": "src/public/site-settings.js",
+      "sources": [
+        {
+          "path": "docs/architecture/home-modules.md",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
+          "section": "1-danh-sách-module-srcpublic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
+          "section": "FR-016"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T09:18:34+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1465,12 +1931,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-014"
         }
       ],
@@ -1503,6 +1969,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1511,12 +1994,12 @@
       "sources": [
         {
           "path": "docs/architecture/home-modules.md",
-          "sha256": "42d482862f99465813a6143fbc2e88011f9affe54dab61b11dff367c785ff39e",
+          "sha256": "4125ebf9fa633fab020361b86708416b7ccd7e0603541f77f76c167d8fcf6499",
           "section": "1-danh-sách-module-dự-kiến-srcpublic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-003"
         }
       ],
@@ -1567,6 +2050,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/home-modules.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1575,17 +2075,17 @@
       "sources": [
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "8-bảng-announcements"
         },
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-015"
         }
       ],
@@ -1601,6 +2101,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/database/schema.md",
+            "docs/architecture/shared-core.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1609,7 +2127,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         }
       ],
@@ -1633,6 +2151,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -1641,12 +2167,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "3-bảng-leads"
         }
       ],
@@ -1672,6 +2198,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -1680,12 +2215,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "4-storage-bucket-news-media"
         }
       ],
@@ -1711,6 +2246,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -1719,12 +2263,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -1750,6 +2294,49 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        }
+      ]
+    },
+    {
+      "path": "src/shared/api/site-settings.api.js",
+      "sources": [
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
+          "section": "9-bảng-site_settings"
+        },
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
+          "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
+          "section": "FR-016"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T09:18:34+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1758,17 +2345,17 @@
       "sources": [
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "7-bảng-top_students"
         },
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-014"
         }
       ],
@@ -1802,6 +2389,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/database/schema.md",
+            "docs/architecture/shared-core.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1810,7 +2415,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         }
       ],
@@ -1834,6 +2439,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -1842,12 +2455,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "2-srcsharedapi-nơi-duy-nhất-gọi-mạng--baas"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "2-bảng-teachers"
         }
       ],
@@ -1873,6 +2486,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -1881,7 +2503,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "1-srcsharedconfigenvjs"
         }
       ],
@@ -1905,6 +2527,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -1913,12 +2543,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-015"
         }
       ],
@@ -1934,6 +2564,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -1942,12 +2589,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -1973,6 +2620,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -1981,12 +2637,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-014"
         }
       ],
@@ -2019,6 +2675,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -2027,7 +2700,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -2051,6 +2724,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -2059,7 +2740,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -2083,6 +2764,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -2091,7 +2780,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
         }
       ],
@@ -2115,6 +2804,43 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        }
+      ]
+    },
+    {
+      "path": "src/shared/data/site-settings.data.js",
+      "sources": [
+        {
+          "path": "docs/architecture/shared-core.md",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
+          "section": "3-srcshareddata-dữ-liệu-tĩnh-thuần-không-chứa-logic"
+        },
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
+          "section": "FR-016"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T09:18:34+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -2123,7 +2849,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "5-srcsharedstylesmaincss"
         },
         {
@@ -2152,6 +2878,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -2160,12 +2894,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "1-bảng-news_posts"
         }
       ],
@@ -2191,6 +2925,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -2199,7 +2942,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         }
       ],
@@ -2223,6 +2966,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -2231,7 +2982,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
@@ -2260,6 +3011,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -2268,7 +3027,7 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
@@ -2297,6 +3056,14 @@
             "docs/architecture/shared-core.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -2305,12 +3072,12 @@
       "sources": [
         {
           "path": "docs/architecture/shared-core.md",
-          "sha256": "005e6f22cdbd54104640dd1632bf99367d6df847391a7c482a7b59fef0869b59",
+          "sha256": "9855b51efded594537832397bab38cb0608bb9bfbfb71d3aa35856060103ab69",
           "section": "4-srcsharedutils-hàm-thuần-dùng-chung"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "3-bảng-leads"
         }
       ],
@@ -2336,6 +3103,15 @@
             "docs/database/schema.md"
           ],
           "note": "Synced spec for announcements, teacher pinning, and schema from origin/huuandev"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/architecture/shared-core.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
         }
       ]
     },
@@ -2344,12 +3120,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "AC-004"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-004"
         }
       ],
@@ -2402,6 +3178,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -2410,17 +3204,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-004"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-005"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "AC-003"
         }
       ],
@@ -2478,6 +3272,26 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -2486,17 +3300,17 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-015"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-005"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "8-bảng-announcements"
         }
       ],
@@ -2513,6 +3327,25 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -2521,12 +3354,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "AC-008"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-012"
         }
       ],
@@ -2579,6 +3412,24 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -2587,12 +3438,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "AC-005"
         },
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-006"
         }
       ],
@@ -2645,6 +3496,53 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
+        }
+      ]
+    },
+    {
+      "path": "tests/site-settings.test.js",
+      "sources": [
+        {
+          "path": "docs/02_REQUIREMENTS.md",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
+          "section": "FR-016"
+        },
+        {
+          "path": "docs/database/schema.md",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
+          "section": "9-bảng-site_settings"
+        }
+      ],
+      "method": "ai-assisted",
+      "created_by": "HoangDang",
+      "recorded_at": "2026-12-29T09:18:35+07:00",
+      "note": "",
+      "reviews": [
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },
@@ -2653,12 +3551,12 @@
       "sources": [
         {
           "path": "docs/02_REQUIREMENTS.md",
-          "sha256": "f3eb8e5c9c51e33277ddc1a3c2deb048b291aaff18b63977c2980325c566410c",
+          "sha256": "e278baa9a7c917a5472491b2c5ca71650af0b82abe32d88fa77fa58e5abe275c",
           "section": "FR-014"
         },
         {
           "path": "docs/database/schema.md",
-          "sha256": "7c94a651d10a3f748924dc7fbca95e4224eb0731c8145cdd78b2f96f94c3b5a2",
+          "sha256": "67849a4c7c45e35d9570a00477e762fd8be9a6525ce7b1e24cecb75f35361cd9",
           "section": "7-bảng-top_students"
         }
       ],
@@ -2691,6 +3589,23 @@
             "docs/02_REQUIREMENTS.md"
           ],
           "note": "Recorded VERIFY-007 evidence"
+        },
+        {
+          "at": "2026-12-29T09:18:35+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md",
+            "docs/database/schema.md"
+          ],
+          "note": "Added FR-016 site_settings CMS"
+        },
+        {
+          "at": "2026-12-29T09:20:02+07:00",
+          "by": "HoangDang",
+          "sources_changed": [
+            "docs/02_REQUIREMENTS.md"
+          ],
+          "note": "Recorded VERIFY-008 evidence"
         }
       ]
     },

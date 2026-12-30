@@ -1,4 +1,4 @@
--- Sources: docs/database/schema.md; docs/02_REQUIREMENTS.md#FR-004; docs/02_REQUIREMENTS.md#FR-014; docs/02_REQUIREMENTS.md#FR-015
+-- Sources: docs/database/schema.md; docs/02_REQUIREMENTS.md#FR-004; docs/02_REQUIREMENTS.md#FR-014; docs/02_REQUIREMENTS.md#FR-015; docs/02_REQUIREMENTS.md#FR-016
 -- =============================================================================
 -- TRUNG TAM ABC (web-ABC) - Supabase Reference Schema, RLS (aal2) & RPC
 -- =============================================================================
@@ -15,7 +15,7 @@
 --      snapshot. Inspect remaining policies before/after running:
 --        SELECT schemaname, tablename, policyname, cmd, roles, qual, with_check
 --        FROM pg_policies
---        WHERE tablename IN ('news_posts', 'teachers', 'leads', 'top_students', 'announcements')
+--        WHERE tablename IN ('news_posts', 'teachers', 'leads', 'top_students', 'announcements', 'site_settings')
 --           OR (schemaname = 'storage' AND tablename = 'objects');
 --   4. Confirm every admin account in the whitelist has MFA (TOTP / aal2)
 --      enrolled before running, otherwise admin CRUD will be blocked.
@@ -145,6 +145,15 @@ CREATE TABLE IF NOT EXISTS public.announcements (
 );
 
 -- -----------------------------------------------------------------------------
+-- 4C. TABLE: public.site_settings (No-code Page CMS - FR-016)
+-- -----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS public.site_settings (
+  key        text PRIMARY KEY,
+  value      jsonb NOT NULL DEFAULT '{}'::jsonb,
+  updated_at timestamptz NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+-- -----------------------------------------------------------------------------
 -- 5. INDEXES
 -- -----------------------------------------------------------------------------
 CREATE INDEX IF NOT EXISTS idx_news_posts_public_feed
@@ -173,6 +182,7 @@ ALTER TABLE public.teachers     ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.leads        ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.top_students  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.announcements ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.site_settings ENABLE ROW LEVEL SECURITY;
 
 -- -----------------------------------------------------------------------------
 -- 7. POLICIES: public.news_posts
@@ -447,6 +457,50 @@ CREATE POLICY "announcements_admin_delete_aal2"
   );
 
 -- -----------------------------------------------------------------------------
+-- 10C. POLICIES: public.site_settings (No-code Page CMS)
+-- -----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "site_settings_public_select" ON public.site_settings;
+CREATE POLICY "site_settings_public_select"
+  ON public.site_settings
+  FOR SELECT
+  TO anon, authenticated
+  USING (true);
+
+DROP POLICY IF EXISTS "site_settings_admin_insert_aal2" ON public.site_settings;
+CREATE POLICY "site_settings_admin_insert_aal2"
+  ON public.site_settings
+  FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    (SELECT auth.jwt() ->> 'aal') = 'aal2'
+    AND (SELECT auth.jwt() ->> 'email') = ANY (ARRAY['hohuuan070626@gmail.com', 'tuyensinhabc.edu@gmail.com'])
+  );
+
+DROP POLICY IF EXISTS "site_settings_admin_update_aal2" ON public.site_settings;
+CREATE POLICY "site_settings_admin_update_aal2"
+  ON public.site_settings
+  FOR UPDATE
+  TO authenticated
+  USING (
+    (SELECT auth.jwt() ->> 'aal') = 'aal2'
+    AND (SELECT auth.jwt() ->> 'email') = ANY (ARRAY['hohuuan070626@gmail.com', 'tuyensinhabc.edu@gmail.com'])
+  )
+  WITH CHECK (
+    (SELECT auth.jwt() ->> 'aal') = 'aal2'
+    AND (SELECT auth.jwt() ->> 'email') = ANY (ARRAY['hohuuan070626@gmail.com', 'tuyensinhabc.edu@gmail.com'])
+  );
+
+DROP POLICY IF EXISTS "site_settings_admin_delete_aal2" ON public.site_settings;
+CREATE POLICY "site_settings_admin_delete_aal2"
+  ON public.site_settings
+  FOR DELETE
+  TO authenticated
+  USING (
+    (SELECT auth.jwt() ->> 'aal') = 'aal2'
+    AND (SELECT auth.jwt() ->> 'email') = ANY (ARRAY['hohuuan070626@gmail.com', 'tuyensinhabc.edu@gmail.com'])
+  );
+
+-- -----------------------------------------------------------------------------
 -- 11. STORAGE POLICIES: bucket `news-media`
 -- -----------------------------------------------------------------------------
 INSERT INTO storage.buckets (id, name, public)
@@ -560,9 +614,9 @@ GRANT  EXECUTE ON FUNCTION public.get_system_stats() TO authenticated;
 -- -----------------------------------------------------------------------------
 -- 13. API ROLE GRANTS & POSTGREST SCHEMA RELOAD
 -- -----------------------------------------------------------------------------
-GRANT SELECT ON TABLE public.news_posts, public.teachers, public.top_students, public.announcements TO anon;
+GRANT SELECT ON TABLE public.news_posts, public.teachers, public.top_students, public.announcements, public.site_settings TO anon;
 GRANT INSERT ON TABLE public.leads TO anon;
-GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.news_posts, public.teachers, public.leads, public.top_students, public.announcements TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.news_posts, public.teachers, public.leads, public.top_students, public.announcements, public.site_settings TO authenticated;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 
 NOTIFY pgrst, 'reload schema';

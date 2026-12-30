@@ -2,6 +2,7 @@
 import { AnnouncementsAPI } from '../shared/api/announcements.api.js';
 import { LeadsAPI } from '../shared/api/leads.api.js';
 import { NewsAPI } from '../shared/api/news.api.js';
+import { SiteSettingsAPI } from '../shared/api/site-settings.api.js';
 import { StudentsAPI } from '../shared/api/students.api.js';
 import { TeachersAPI } from '../shared/api/teachers.api.js';
 import { triggerBlobDownload } from '../shared/utils/dom.js';
@@ -11,14 +12,16 @@ export async function exportBackupJSON() {
   let teachersRes;
   let studentsRes;
   let announcementsRes;
+  let settingsRes;
   let leadsRes;
 
   try {
-    [newsRes, teachersRes, studentsRes, announcementsRes, leadsRes] = await Promise.all([
+    [newsRes, teachersRes, studentsRes, announcementsRes, settingsRes, leadsRes] = await Promise.all([
       NewsAPI.getAll('all', 'all'),
       TeachersAPI.getAll('all'),
       StudentsAPI.getAll('all'),
       AnnouncementsAPI.getAll(false),
+      SiteSettingsAPI.getAll(),
       LeadsAPI.getAll('all')
     ]);
   } catch (err) {
@@ -38,6 +41,7 @@ export async function exportBackupJSON() {
     teachers: teachersRes.data || [],
     top_students: studentsRes.error ? [] : (studentsRes.data || []),
     announcements: announcementsRes.error ? [] : (announcementsRes.data || []),
+    site_settings: settingsRes.error ? [] : (settingsRes.data || []),
     leads: leadsRes.error ? [] : (leadsRes.data || [])
   };
 
@@ -46,6 +50,9 @@ export async function exportBackupJSON() {
   }
   if (announcementsRes.error) {
     backupPayload.announcements_error = announcementsRes.error.message || 'Không thể tải bảng announcements.';
+  }
+  if (settingsRes.error) {
+    backupPayload.site_settings_error = settingsRes.error.message || 'Không thể tải bảng site_settings.';
   }
   if (leadsRes.error) {
     backupPayload.leads_error = leadsRes.error.message || 'Không thể tải bảng leads.';
@@ -60,6 +67,7 @@ export async function exportBackupJSON() {
   const warnings = [];
   if (studentsRes.error) warnings.push(`bảng top_students (${studentsRes.error.message})`);
   if (announcementsRes.error) warnings.push(`bảng announcements (${announcementsRes.error.message})`);
+  if (settingsRes.error) warnings.push(`bảng site_settings (${settingsRes.error.message})`);
   if (leadsRes.error) warnings.push(`bảng leads (${leadsRes.error.message})`);
   if (warnings.length > 0) {
     alert('Đã xuất backup bài viết & giáo viên. Lưu ý: chưa tải được ' + warnings.join(', ') + '.');
