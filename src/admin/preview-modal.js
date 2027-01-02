@@ -219,6 +219,22 @@ export function openTeacherPreview() {
   if (summaryEl) summaryEl.textContent = summaryVal || '(Chưa nhập tóm tắt ngắn)';
   if (bioEl) bioEl.textContent = bioVal || '(Chưa nhập tiểu sử chi tiết)';
 
+  const previewGalleryEl = document.getElementById('preview-teacher-gallery');
+  if (previewGalleryEl) {
+    const allUrls = Array.from(document.querySelectorAll('#teacher-gallery-preview img'))
+      .map((img) => img.getAttribute('src') || '')
+      .filter((src) => src && (src.startsWith('blob:') || isSafeUrl(src)));
+    if (allUrls.length > 0) {
+      previewGalleryEl.innerHTML = allUrls
+        .map((url) => `<img src="${escapeAttr(url)}" alt="Khoảnh khắc lớp học" class="aspect-[4/3] w-full rounded-xl object-cover border border-amber-100" />`)
+        .join('');
+      previewGalleryEl.classList.remove('hidden');
+    } else {
+      previewGalleryEl.innerHTML = '';
+      previewGalleryEl.classList.add('hidden');
+    }
+  }
+
   openModal(modal);
 }
 
@@ -227,6 +243,11 @@ export function closeTeacherPreview() {
   closeModal(modal);
   const avatarEl = document.getElementById('preview-teacher-avatar');
   if (avatarEl) avatarEl.innerHTML = '';
+  const previewGalleryEl = document.getElementById('preview-teacher-gallery');
+  if (previewGalleryEl) {
+    previewGalleryEl.innerHTML = '';
+    previewGalleryEl.classList.add('hidden');
+  }
   revokeTeacherObjectUrl();
 }
 

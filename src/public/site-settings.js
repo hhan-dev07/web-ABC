@@ -93,7 +93,7 @@ function applyPageInfo(info) {
 
 function applySocialProof(socialProof) {
   const facilityEl = document.getElementById('facility-carousel');
-  if (facilityEl && Array.isArray(socialProof.facilities)) {
+  if (facilityEl && facilityEl.dataset.managedBy !== 'facilities' && Array.isArray(socialProof.facilities)) {
     facilityEl.innerHTML = socialProof.facilities
       .map((item) => `
         <button type="button"

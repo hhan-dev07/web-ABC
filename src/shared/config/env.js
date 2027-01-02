@@ -16,6 +16,10 @@ export const APP_LINKS = {
 
 export const ZALO_URL = 'https://zalo.me/0903932858';
 export const HOTLINE = '0903932858';
+export const GOOGLE_SCRIPT_URL = (
+  metaEnv.VITE_GOOGLE_SCRIPT_URL ||
+  'https://script.google.com/macros/s/AKfycbytKX5aUU9Iz8i-A7jVClnaFrERoxNeQrHO8xXAjm9Ai3V1qTyfL7NuvK28ZYEgxm2cmw/exec'
+).trim();
 
 if (typeof window !== 'undefined' && (!SUPABASE_URL || !SUPABASE_ANON_KEY)) {
   console.warn('[env] Missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY. Supabase features will fall back to static data.');

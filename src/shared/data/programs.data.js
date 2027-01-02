@@ -4,10 +4,10 @@ export const programData = {
     badge: 'Chuẩn Bộ GD&ĐT • Thế mạnh truyền thống ABC',
     badgeClass: 'bg-amber-100 text-[#78350F] border-amber-200',
     title: 'Luyện Chữ Đẹp & Củng Cố Kiến Thức',
-    description: 'Không chỉ rèn chữ đẹp, chương trình còn kết hợp củng cố Tiếng Việt và Toán để con viết đúng, làm bài cẩn thận và tự tin hơn.',
+    description: 'Không chỉ rèn chữ đẹp, chương trình còn kết hợp củng cố Tư duy ngôn từ và Toán để con viết đúng, làm bài cẩn thận và tự tin hơn.',
     outcomes: [
       'Luyện chữ đẹp: Đúng mẫu, nét thanh – đậm đều, giữ vở sạch & tư thế ngồi chuẩn.',
-      'Tiếng Việt: Tập chép, nghe viết, luyện từ và câu, đọc hiểu & đặt câu mạch lạc.',
+      'Tư duy ngôn từ: Tập chép, nghe viết, luyện từ và câu, đọc hiểu & đặt câu mạch lạc.',
       'Toán học: Vững cộng – trừ – nhân – chia, giải toán có lời văn & trình bày rõ ràng.',
       'Rèn nề nếp: Hình thành tính kiên trì, cẩn thận và chủ động khi làm bài.'
     ],

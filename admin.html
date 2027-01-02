@@ -199,6 +199,21 @@
           <i class="fa-solid fa-trophy"></i>
           <span>Bảng Vàng học sinh</span>
         </button>
+        <button type="button" id="admin-tab-reviews" data-admin-tab="reviews"
+          class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-heart"></i>
+          <span>Cảm nhận PH</span>
+        </button>
+        <button type="button" id="admin-tab-experiences" data-admin-tab="experiences"
+          class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-photo-film"></i>
+          <span>Trải nghiệm</span>
+        </button>
+        <button type="button" id="admin-tab-facilities" data-admin-tab="facilities"
+          class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
+          <i class="fa-solid fa-building"></i>
+          <span>Cơ sở vật chất</span>
+        </button>
         <button type="button" id="admin-tab-announcements" data-admin-tab="announcements"
           class="flex-1 min-w-[140px] py-3 px-4 rounded-xl font-bold text-sm bg-amber-50/70 hover:bg-amber-100 text-amber-900 flex items-center justify-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-bullhorn"></i>
@@ -478,6 +493,17 @@
               <p id="teacher-compress-status" class="text-xs text-emerald-700 font-medium mt-1 hidden"></p>
             </div>
 
+            <div class="p-3.5 bg-amber-50/40 rounded-xl border border-amber-200/70 space-y-2">
+              <label for="teacher-gallery-files" class="block text-sm font-medium text-slate-700">
+                <i class="fa-solid fa-images text-amber-600 mr-1"></i> Khoảnh khắc lớp học cùng học sinh (chọn nhiều ảnh)
+              </label>
+              <input type="file" id="teacher-gallery-files" accept="image/*" multiple
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+              <p class="text-[11px] text-slate-500">• Chọn 1 hoặc nhiều ảnh lớp học (tự nén WebP), hiển thị trên trang Profile riêng của Thầy/Cô.</p>
+              <p id="teacher-gallery-status" class="text-xs text-emerald-700 font-medium hidden"></p>
+              <div id="teacher-gallery-preview" class="grid grid-cols-3 gap-2 pt-1 hidden"></div>
+            </div>
+
             <div class="flex flex-col sm:flex-row gap-2.5">
               <button type="button" id="btn-preview-teacher"
                 class="sm:w-2/5 bg-amber-50 hover:bg-amber-100 text-[#78350F] border border-amber-300 font-semibold py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
@@ -731,6 +757,285 @@
         </section>
       </div>
 
+      <!-- ==================== TAB 4B: QUẢN LÝ CẢM NHẬN PHỤ HUYNH (VIDEO / LINK) ==================== -->
+      <div id="panel-reviews" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="review-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-heart text-amber-500"></i> Thêm Cảm Nhận Phụ Huynh
+            </h2>
+            <button type="button" id="cancel-edit-review-btn"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+              Hủy sửa
+            </button>
+          </div>
+
+          <form id="review-form" class="space-y-4">
+            <input type="hidden" id="edit-review-id" value="" />
+            <input type="hidden" id="edit-review-old-url" value="" />
+            <input type="hidden" id="edit-review-old-path" value="" />
+
+            <div>
+              <label for="review-parent-name" class="block text-sm font-medium text-slate-700 mb-1">Tên phụ huynh *</label>
+              <input type="text" id="review-parent-name" required placeholder="VD: Chị Nguyễn Thu Hương"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="review-student-info" class="block text-sm font-medium text-slate-700 mb-1">Thông tin bé / Lớp</label>
+                <input type="text" id="review-student-info" placeholder="VD: Phụ huynh bé Minh • Lớp 4"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <div>
+                <label for="review-program-tag" class="block text-sm font-medium text-slate-700 mb-1">Chương trình học</label>
+                <input type="text" id="review-program-tag" placeholder="VD: Luyện chữ đẹp / THCS"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label for="review-quote" class="block text-sm font-medium text-slate-700 mb-1">Lời cảm nhận (tùy chọn)</label>
+              <textarea id="review-quote" rows="3" placeholder="Chia sẻ ngắn của phụ huynh (có thể để trống nếu chỉ đăng video)..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-2.5">
+              <label for="review-media-file" class="block text-sm font-medium text-slate-700">
+                <i class="fa-solid fa-clapperboard text-amber-600 mr-1"></i> Tải Video (≤100MB) hoặc Ảnh cảm nhận
+              </label>
+              <input type="file" id="review-media-file" accept="image/*,video/*"
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                • Chọn <strong>Video</strong>: tự tải thẳng lên Cloudinary để phát mượt trên web.<br />
+                • Chọn <strong>Ảnh</strong>: tự nén WebP siêu nhẹ lưu vào Supabase.
+              </p>
+              <p id="review-edit-media-hint" class="text-xs text-amber-700 hidden"></p>
+              <p id="review-upload-status" class="text-xs text-emerald-700 font-medium hidden"></p>
+
+              <div class="pt-1">
+                <label for="review-media-link" class="block text-xs font-medium text-slate-700 mb-1">
+                  Hoặc dán link Video YouTube / Shorts / Google Drive / MP4:
+                </label>
+                <input type="url" id="review-media-link" placeholder="https://youtu.be/... hoặc link Google Drive / Cloudinary"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-amber-400 outline-none text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label for="review-external-link" class="block text-sm font-medium text-slate-700 mb-1">
+                Đường link bài viết / Facebook / TikTok gốc (tùy chọn)
+              </label>
+              <input type="url" id="review-external-link" placeholder="https://www.facebook.com/... hoặc https://www.tiktok.com/..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div>
+                <label for="review-sort-order" class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
+                <input type="number" id="review-sort-order" value="10" min="1"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <label class="flex items-center gap-2 text-sm font-medium text-slate-700 mt-5 cursor-pointer select-none">
+                <input type="checkbox" id="review-is-active" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+                <span>Hiển thị trên web</span>
+              </label>
+            </div>
+
+            <button type="submit" id="submit-review-btn"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu cảm nhận phụ huynh
+            </button>
+          </form>
+        </section>
+
+        <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-comments text-amber-500"></i> Danh Sách Cảm Nhận Phụ Huynh
+            </h2>
+          </div>
+
+          <div id="reviews-schema-banner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900"></div>
+
+          <div id="reviews-admin-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải danh sách cảm nhận...</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 4C: QUẢN LÝ ẢNH & VIDEO TRẢI NGHIỆM THỰC TẾ ==================== -->
+      <div id="panel-experiences" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="experience-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-photo-film text-amber-500"></i> Thêm Ảnh / Video Trải Nghiệm
+            </h2>
+            <button type="button" id="cancel-edit-experience-btn"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+              Hủy sửa
+            </button>
+          </div>
+
+          <form id="experience-form" class="space-y-4">
+            <input type="hidden" id="edit-experience-id" value="" />
+            <input type="hidden" id="edit-experience-old-url" value="" />
+            <input type="hidden" id="edit-experience-old-path" value="" />
+
+            <div>
+              <label for="experience-title" class="block text-sm font-medium text-slate-700 mb-1">Tiêu đề hiển thị trên ảnh/video *</label>
+              <input type="text" id="experience-title" required placeholder="VD: Hội chợ Tài chính – Kỹ năng sống ABC"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="experience-subtitle" class="block text-sm font-medium text-slate-700 mb-1">Mô tả chi tiết (hiện khi bấm phóng to)</label>
+              <textarea id="experience-subtitle" rows="2" placeholder="Mô tả ngắn hoạt động trải nghiệm của các em..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-2.5">
+              <label for="experience-media-file" class="block text-sm font-medium text-slate-700">
+                <i class="fa-solid fa-clapperboard text-amber-600 mr-1"></i> Tải Ảnh (WebP) hoặc Video (≤100MB Cloudinary)
+              </label>
+              <input type="file" id="experience-media-file" accept="image/*,video/*"
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+              <p id="experience-edit-media-hint" class="text-xs text-amber-700 hidden"></p>
+              <p id="experience-upload-status" class="text-xs text-emerald-700 font-medium hidden"></p>
+
+              <div class="pt-1">
+                <label for="experience-media-link" class="block text-xs font-medium text-slate-700 mb-1">
+                  Hoặc dán link Video (YouTube / Shorts / Drive / MP4) hoặc link Ảnh:
+                </label>
+                <input type="url" id="experience-media-link" placeholder="https://youtu.be/... hoặc link ảnh/video"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-amber-400 outline-none text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label for="experience-external-link" class="block text-sm font-medium text-slate-700 mb-1">
+                Đường link xem thêm (Facebook / TikTok / YouTube gốc — tùy chọn)
+              </label>
+              <input type="url" id="experience-external-link" placeholder="https://www.facebook.com/..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div>
+                <label for="experience-sort-order" class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
+                <input type="number" id="experience-sort-order" value="10" min="1"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <label class="flex items-center gap-2 text-sm font-medium text-slate-700 mt-5 cursor-pointer select-none">
+                <input type="checkbox" id="experience-is-active" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+                <span>Hiển thị trên web</span>
+              </label>
+            </div>
+
+            <button type="submit" id="submit-experience-btn"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu trải nghiệm
+            </button>
+          </form>
+        </section>
+
+        <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-images text-amber-500"></i> Danh Sách Ảnh &amp; Video Trải Nghiệm
+            </h2>
+          </div>
+
+          <div id="experiences-schema-banner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900"></div>
+
+          <div id="experiences-admin-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải danh sách trải nghiệm...</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== TAB 4D: QUẢN LÝ HÌNH ẢNH CƠ SỞ VẬT CHẤT (4 ẢNH/HÀNG x 2 HÀNG) ==================== -->
+      <div id="panel-facilities" class="hidden grid-cols-1 lg:grid-cols-12 gap-6">
+        <section class="lg:col-span-5 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm h-fit">
+          <div class="flex items-center justify-between mb-4">
+            <h2 id="facility-form-heading" class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-building text-amber-500"></i> Thêm Ảnh Cơ Sở Vật Chất
+            </h2>
+            <button type="button" id="cancel-edit-facility-btn"
+              class="hidden text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer">
+              Hủy sửa
+            </button>
+          </div>
+
+          <form id="facility-form" class="space-y-4">
+            <input type="hidden" id="edit-facility-id" value="" />
+            <input type="hidden" id="edit-facility-old-url" value="" />
+            <input type="hidden" id="edit-facility-old-path" value="" />
+
+            <div>
+              <label for="facility-title" class="block text-sm font-medium text-slate-700 mb-1">Tiêu đề hiển thị trên ảnh *</label>
+              <input type="text" id="facility-title" required placeholder="VD: Phòng học bàn ghế chống gù & ánh sáng chống cận"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+            </div>
+
+            <div>
+              <label for="facility-description" class="block text-sm font-medium text-slate-700 mb-1">Mô tả ngắn (hiện khi bấm phóng to ảnh)</label>
+              <textarea id="facility-description" rows="2" placeholder="VD: Không gian thoáng mát, trang bị máy lạnh & camera an ninh..."
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm"></textarea>
+            </div>
+
+            <div class="p-3.5 bg-amber-50/60 rounded-xl border border-amber-200/70 space-y-2.5">
+              <label for="facility-image-file" class="block text-sm font-medium text-slate-700">
+                <i class="fa-solid fa-image text-amber-600 mr-1"></i> Tải ảnh từ máy tính (tự nén WebP siêu nhẹ)
+              </label>
+              <input type="file" id="facility-image-file" accept="image/*"
+                class="w-full text-sm text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-amber-500 file:text-white file:font-medium hover:file:bg-amber-600 cursor-pointer" />
+              <p id="facility-edit-image-hint" class="text-xs text-amber-700 hidden"></p>
+              <p id="facility-upload-status" class="text-xs text-emerald-700 font-medium hidden"></p>
+
+              <div class="pt-1">
+                <label for="facility-image-link" class="block text-xs font-medium text-slate-700 mb-1">
+                  Hoặc dán đường link ảnh (nếu không tải tệp):
+                </label>
+                <input type="url" id="facility-image-link" placeholder="https://..."
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white focus:ring-2 focus:ring-amber-400 outline-none text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 items-center">
+              <div>
+                <label for="facility-sort-order" class="block text-sm font-medium text-slate-700 mb-1">Thứ tự hiển thị</label>
+                <input type="number" id="facility-sort-order" value="10" min="1"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-400 outline-none text-sm" />
+              </div>
+              <label class="flex items-center gap-2 text-sm font-medium text-slate-700 mt-5 cursor-pointer select-none">
+                <input type="checkbox" id="facility-is-active" checked class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
+                <span>Hiển thị trên web</span>
+              </label>
+            </div>
+
+            <button type="submit" id="submit-facility-btn"
+              class="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold py-3 rounded-xl transition shadow flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-floppy-disk"></i> Lưu ảnh cơ sở vật chất
+            </button>
+          </form>
+        </section>
+
+        <section class="lg:col-span-7 bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-images text-amber-500"></i> Danh Sách Ảnh Cơ Sở Vật Chất
+            </h2>
+          </div>
+
+          <div id="facilities-schema-banner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-900"></div>
+
+          <div id="facilities-admin-list" class="space-y-3">
+            <p class="text-sm text-slate-500 text-center py-8">Đang tải ảnh cơ sở vật chất...</p>
+          </div>
+        </section>
+      </div>
+
       <!-- ==================== TAB 5: QUẢN LÝ LEADS ĐĂNG KÝ ==================== -->
       <div id="panel-leads" class="hidden">
         <section class="bg-white p-6 rounded-2xl border border-amber-100 shadow-sm">
@@ -739,7 +1044,7 @@
               <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
                 <i class="fa-solid fa-address-book text-amber-500"></i> Danh Sách Phụ Huynh Đăng Ký (Leads)
               </h2>
-              <p class="text-xs text-slate-500 mt-0.5">Theo dõi trạng thái liên hệ, lưu ghi chú chăm sóc và xuất CSV mở bằng Excel.</p>
+              <p class="text-xs text-slate-500 mt-0.5">Theo dõi trạng thái liên hệ và lưu ghi chú chăm sóc phụ huynh.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="filter-lead-status" aria-label="Lọc lead theo trạng thái"
@@ -749,10 +1054,6 @@
                 <option value="contacted">Đã liên hệ</option>
                 <option value="enrolled">Đã ghi danh</option>
               </select>
-              <button type="button" id="btn-export-leads-csv"
-                class="px-3.5 py-2 text-sm bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold transition shadow-sm flex items-center gap-1.5 cursor-pointer">
-                <i class="fa-solid fa-file-csv"></i> Xuất CSV
-              </button>
             </div>
           </div>
 
@@ -1117,7 +1418,8 @@
       </div>
 
       <p id="preview-teacher-summary" class="text-sm font-semibold text-slate-700 bg-amber-50/70 border border-amber-200/70 rounded-2xl p-3.5 mb-4"></p>
-      <div id="preview-teacher-bio" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-6"></div>
+      <div id="preview-teacher-bio" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line mb-4"></div>
+      <div id="preview-teacher-gallery" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 mb-6"></div>
 
       <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 pt-4">
         <button type="button" data-close-modal="teacher-preview"

@@ -5,11 +5,14 @@ import { isSafeUrl } from '../shared/utils/media-url.js';
 import { initAnimations } from './animations.js';
 import { closeAnnouncementModal, initAnnouncements } from './announcements.js';
 import { initChatbox } from './chatbox.js';
+import { closeExperienceModal, initExperiences } from './experiences.js';
+import { initFacilities } from './facilities.js';
 import { initLeadForm } from './lead-form.js';
 import { closeFacilityLightbox, initLightbox } from './lightbox.js';
 import { closeAppModal, initNavbar } from './navbar.js';
 import { closeNewsDetailModal, initNewsEvents } from './news-events.js';
 import { initPrograms } from './programs.js';
+import { initParentReviews } from './reviews.js';
 import { initSiteSettings } from './site-settings.js';
 import { closeStudentDetail, initStudents } from './students.js';
 import { closeHonorBook, closeTeacherDetail, initTeachers } from './teachers.js';
@@ -45,6 +48,9 @@ function bootstrap() {
   initPrograms();
   initTeachers();
   initStudents();
+  initParentReviews();
+  initFacilities();
+  initExperiences();
   initNewsEvents();
   initChatbox();
   initLeadForm();
@@ -59,7 +65,8 @@ function bootstrap() {
     closeTeacherDetail,
     closeStudentDetail,
     closeAppModal,
-    closeFacilityLightbox
+    closeFacilityLightbox,
+    closeExperienceModal
   ]);
 }
 

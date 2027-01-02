@@ -13,8 +13,87 @@ const TEACHER_CAT_LABELS = {
 };
 
 let cachedTeachers = [];
+let currentTeacherGallery = [];
+let pendingTeacherGalleryFiles = [];
+let removedGalleryPaths = [];
 let onDataChangedCallback = null;
 let listenersBound = false;
+
+function clearPendingGalleryFiles() {
+  for (const item of pendingTeacherGalleryFiles) {
+    if (item?.objectUrl) URL.revokeObjectURL(item.objectUrl);
+  }
+  pendingTeacherGalleryFiles = [];
+}
+
+function normalizeTeacherGallery(raw) {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((item) => {
+      if (typeof item === 'string' && item.trim()) {
+        return { url: item.trim(), path: '', caption: '' };
+      }
+      if (item && typeof item === 'object' && item.url) {
+        return {
+          url: String(item.url).trim(),
+          path: String(item.path || '').trim(),
+          caption: String(item.caption || '').trim()
+        };
+      }
+      return null;
+    })
+    .filter((item) => item && isSafeUrl(item.url));
+}
+
+function renderTeacherGalleryPreview() {
+  const previewEl = document.getElementById('teacher-gallery-preview');
+  const statusEl = document.getElementById('teacher-gallery-status');
+  if (!previewEl) return;
+
+  const totalCount = currentTeacherGallery.length + pendingTeacherGalleryFiles.length;
+  if (totalCount === 0) {
+    previewEl.innerHTML = '';
+    previewEl.classList.add('hidden');
+    if (statusEl) {
+      statusEl.textContent = '';
+      statusEl.classList.add('hidden');
+    }
+    return;
+  }
+
+  if (statusEl) {
+    statusEl.textContent = `Đã chọn ${totalCount} ảnh lớp học (bấm nút × trên từng ảnh để xóa nếu chọn nhầm).`;
+    statusEl.classList.remove('hidden');
+  }
+
+  const savedHtml = currentTeacherGallery.map(
+    (item, idx) => `
+      <div class="relative aspect-[4/3] rounded-xl overflow-hidden border border-amber-200 bg-white group">
+        <img src="${escapeAttr(item.url)}" alt="Khoảnh khắc lớp học ${idx + 1}" class="w-full h-full object-cover" />
+        <button type="button" data-remove-gallery-type="saved" data-remove-gallery-idx="${idx}" title="Xóa ảnh này"
+          class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600/95 hover:bg-red-700 text-white text-[11px] flex items-center justify-center shadow cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    `
+  );
+
+  const pendingHtml = pendingTeacherGalleryFiles.map(
+    (item, idx) => `
+      <div class="relative aspect-[4/3] rounded-xl overflow-hidden border-2 border-emerald-400 bg-white group">
+        <img src="${escapeAttr(item.objectUrl)}" alt="Ảnh mới chọn ${idx + 1}" class="w-full h-full object-cover" />
+        <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-emerald-600/90 text-white text-[9px] font-bold">Mới</span>
+        <button type="button" data-remove-gallery-type="pending" data-remove-gallery-idx="${idx}" title="Xóa ảnh mới chọn này"
+          class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600/95 hover:bg-red-700 text-white text-[11px] flex items-center justify-center shadow cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    `
+  );
+
+  previewEl.classList.remove('hidden');
+  previewEl.innerHTML = [...savedHtml, ...pendingHtml].join('');
+}
 
 export function resetTeacherForm() {
   document.getElementById('teacher-form')?.reset();
@@ -25,8 +104,14 @@ export function resetTeacherForm() {
   const pinCheckbox = document.getElementById('teacher-is-pinned');
   if (pinCheckbox) pinCheckbox.checked = false;
 
+  currentTeacherGallery = [];
+  clearPendingGalleryFiles();
+  removedGalleryPaths = [];
+  renderTeacherGalleryPreview();
+
   document.getElementById('teacher-edit-image-hint')?.classList.add('hidden');
   document.getElementById('teacher-compress-status')?.classList.add('hidden');
+  document.getElementById('teacher-gallery-status')?.classList.add('hidden');
 
   const heading = document.getElementById('teacher-form-heading');
   const submitBtn = document.getElementById('submit-teacher-btn');
@@ -54,6 +139,10 @@ function startEditTeacher(id) {
   setInputValue('teacher-bio', teacher.bio || '');
   setInputValue('teacher-quote', teacher.quote || '');
   setInputValue('teacher-highlights', parseTeacherHighlights(teacher.highlights).join('\n'));
+  currentTeacherGallery = normalizeTeacherGallery(teacher.gallery_images);
+  clearPendingGalleryFiles();
+  removedGalleryPaths = [];
+  renderTeacherGalleryPreview();
 
   const hint = document.getElementById('teacher-edit-image-hint');
   if (hint) {
@@ -83,6 +172,11 @@ async function deleteTeacher(id) {
   }
 
   await MediaAPI.safeRemoveFromSupabase(teacher.file_path, 'xóa giáo viên');
+  for (const g of normalizeTeacherGallery(teacher.gallery_images)) {
+    if (g.path) {
+      await MediaAPI.safeRemoveFromSupabase(g.path, 'xóa ảnh khoảnh khắc giáo viên');
+    }
+  }
 
   const editingId = document.getElementById('edit-teacher-id')?.value || '';
   if (String(editingId) === String(teacher.id)) {
@@ -178,6 +272,8 @@ async function handleTeacherFormSubmit(event) {
   const highlights = parseTeacherHighlights(document.getElementById('teacher-highlights')?.value || '');
   const is_pinned = Boolean(document.getElementById('teacher-is-pinned')?.checked);
   const imageFile = document.getElementById('teacher-image')?.files?.[0] || null;
+  const galleryFiles = pendingTeacherGalleryFiles.map((item) => item.file);
+  const galleryStatusEl = document.getElementById('teacher-gallery-status');
 
   if (btn) {
     btn.disabled = true;
@@ -185,6 +281,7 @@ async function handleTeacherFormSubmit(event) {
   }
 
   let newlyUploadedPath = null;
+  const newlyUploadedGalleryPaths = [];
   let shouldDeleteOldPath = false;
 
   try {
@@ -203,30 +300,55 @@ async function handleTeacherFormSubmit(event) {
       shouldDeleteOldPath = Boolean(oldPath && oldPath !== uploaded.filePath);
     }
 
+    const finalGallery = [...currentTeacherGallery];
+    if (galleryFiles.length > 0) {
+      for (let i = 0; i < galleryFiles.length; i++) {
+        if (galleryStatusEl) {
+          galleryStatusEl.textContent = `Đang nén & tải ảnh khoảnh khắc (${i + 1}/${galleryFiles.length})...`;
+          galleryStatusEl.classList.remove('hidden');
+        }
+        const uploaded = await MediaAPI.uploadImageToSupabase(galleryFiles[i], 'teachers/gallery', 1200, 0.82);
+        newlyUploadedGalleryPaths.push(uploaded.filePath);
+        finalGallery.push({ url: uploaded.publicUrl, path: uploaded.filePath, caption: '' });
+      }
+      if (galleryStatusEl) {
+        galleryStatusEl.textContent = `Đã tải xong ${galleryFiles.length} ảnh khoảnh khắc lớp học!`;
+      }
+    }
+
     const basePayload = { category, sort_order, name, subject_label, badge, degree, summary, bio, image_url, file_path };
-    const fullPayload = { ...basePayload, is_pinned, quote, highlights };
+    const fullPayload = { ...basePayload, is_pinned, quote, highlights, gallery_images: finalGallery };
     let usedLegacyFallback = false;
 
     let { error } = editId ? await TeachersAPI.update(editId, fullPayload) : await TeachersAPI.create(fullPayload);
-    if (error && /is_pinned|quote|highlights/i.test(error.message || '')) {
+    if (error && /is_pinned|quote|highlights|gallery_images/i.test(error.message || '')) {
       usedLegacyFallback = true;
       ({ error } = editId ? await TeachersAPI.update(editId, basePayload) : await TeachersAPI.create(basePayload));
     }
     if (error) {
       await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
+      for (const p of newlyUploadedGalleryPaths) {
+        await MediaAPI.safeRemoveFromSupabase(p, 'dọn ảnh khoảnh khắc mồ côi');
+      }
       newlyUploadedPath = null;
+      newlyUploadedGalleryPaths.length = 0;
       throw error;
     }
 
-    // DB write succeeded; safe to remove old Storage file now
+    // DB write succeeded; safe to remove old Storage files now
     newlyUploadedPath = null;
+    newlyUploadedGalleryPaths.length = 0;
     if (shouldDeleteOldPath && oldPath) {
       await MediaAPI.safeRemoveFromSupabase(oldPath, 'xóa ảnh cũ sau cập nhật');
     }
+    for (const removedPath of removedGalleryPaths) {
+      await MediaAPI.safeRemoveFromSupabase(removedPath, 'xóa ảnh khoảnh khắc đã gỡ');
+    }
+    removedGalleryPaths = [];
 
     alert(
       usedLegacyFallback
-        ? 'Đã lưu thông tin cơ bản của giáo viên. Lưu ý: DB chưa có cột is_pinned/quote/highlights — hãy chạy migration trong backend/schema.sql.'
+        ? 'Đã lưu thông tin cơ bản của giáo viên. Lưu ý: DB chưa có cột is_pinned/quote/highlights/gallery_images — hãy chạy migration trong backend/schema.sql.'
         : (editId ? 'Cập nhật hồ sơ giáo viên thành công!' : 'Thêm giáo viên mới thành công!')
     );
     resetTeacherForm();
@@ -234,6 +356,9 @@ async function handleTeacherFormSubmit(event) {
     await loadTeachersAdmin();
   } catch (err) {
     await MediaAPI.safeRemoveFromSupabase(newlyUploadedPath, 'dọn ảnh mồ côi');
+    for (const p of newlyUploadedGalleryPaths) {
+      await MediaAPI.safeRemoveFromSupabase(p, 'dọn ảnh khoảnh khắc mồ côi');
+    }
     alert('Có lỗi xảy ra: ' + (err?.message || err));
   } finally {
     if (btn) {
@@ -253,6 +378,39 @@ export function initTeacherManager({ onDataChanged } = {}) {
   document.getElementById('teacher-form')?.addEventListener('submit', handleTeacherFormSubmit);
   document.getElementById('cancel-edit-teacher-btn')?.addEventListener('click', resetTeacherForm);
   document.getElementById('filter-teacher-cat')?.addEventListener('change', loadTeachersAdmin);
+
+  document.getElementById('teacher-gallery-files')?.addEventListener('change', (event) => {
+    const input = event.target;
+    const files = Array.from(input?.files || []).filter((f) => f && f.type.startsWith('image/'));
+    if (files.length === 0) return;
+    for (const file of files) {
+      pendingTeacherGalleryFiles.push({
+        file,
+        objectUrl: URL.createObjectURL(file)
+      });
+    }
+    input.value = '';
+    renderTeacherGalleryPreview();
+  });
+
+  document.getElementById('teacher-gallery-preview')?.addEventListener('click', (event) => {
+    const removeBtn = event.target.closest('button[data-remove-gallery-idx]');
+    if (!removeBtn) return;
+    const type = removeBtn.dataset.removeGalleryType || 'saved';
+    const idx = Number.parseInt(removeBtn.dataset.removeGalleryIdx || '-1', 10);
+    if (idx < 0) return;
+
+    if (type === 'pending') {
+      if (idx >= pendingTeacherGalleryFiles.length) return;
+      const [removed] = pendingTeacherGalleryFiles.splice(idx, 1);
+      if (removed?.objectUrl) URL.revokeObjectURL(removed.objectUrl);
+    } else {
+      if (idx >= currentTeacherGallery.length) return;
+      const [removed] = currentTeacherGallery.splice(idx, 1);
+      if (removed?.path) removedGalleryPaths.push(removed.path);
+    }
+    renderTeacherGalleryPreview();
+  });
 
   document.getElementById('teachers-admin-list')?.addEventListener('click', (event) => {
     const btn = event.target.closest('button[data-teacher-action]');

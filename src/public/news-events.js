@@ -207,7 +207,7 @@ async function fetchNews() {
 
     if (Array.isArray(data) && data.length > 0) {
       const dbPosts = data
-        .filter((row) => row.status !== 'draft')
+        .filter((row) => row.status !== 'draft' && String(row.title || '').trim().length > 0)
         .map((row) => ({
           id: `db-${row.id}`,
           category: row.category || 'su-kien',
